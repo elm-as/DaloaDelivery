@@ -20,6 +20,15 @@ import toast from 'react-hot-toast';
 import { isCurfewActive } from '../utils/security';
 import { friendlyError } from '../lib/messages';
 import { getNetAmount } from '../lib/formatUtils';
+import { distanceKm, driverGainFor, runMinutes } from '../lib/pricing';
+
+const GOAL_KEY = 'driver_daily_goal';
+const GOAL_CHOICES = [4, 6, 8, 10, 12, 15];
+
+function readGoal(): number {
+  const n = Number(typeof window !== 'undefined' ? window.localStorage.getItem(GOAL_KEY) : null);
+  return GOAL_CHOICES.includes(n) ? n : 8;
+}
 
 export default function DashboardLivreur() {
   const navigate = useNavigate();
@@ -44,6 +53,9 @@ export default function DashboardLivreur() {
   const [pendingOrders, setPendingOrders] = useState<DeliveryRequest[]>([]);
   const [deliveredOrders, setDeliveredOrders] = useState<DeliveryRequest[]>([]);
   const [todayEarnings, setTodayEarnings] = useState(0);
+  const [todayRuns, setTodayRuns] = useState(0);
+  const [goal, setGoal] = useState(readGoal);
+  const [goalOpen, setGoalOpen] = useState(false);
   const [showEarningsModal, setShowEarningsModal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [toggling, setToggling] = useState(false);
@@ -135,8 +147,9 @@ export default function DashboardLivreur() {
 
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      const earnings = delivered
-        .filter(o => new Date(o.delivered_at || o.created_at) >= today)
+      const todays = delivered.filter(o => new Date(o.delivered_at || o.created_at) >= today);
+      setTodayRuns(todays.length);
+      const earnings = todays
         .reduce((sum, o) => sum + getNetAmount(o.proposed_price || 0), 0); // part livreur, comme le versement
       setTodayEarnings(Math.round(earnings));
     } catch {
@@ -362,7 +375,7 @@ export default function DashboardLivreur() {
                 {profile.is_available ? 'En ligne' : 'Hors ligne'}
               </p>
               <p className="text-xs text-gray-600">
-                {profile.is_available ? 'Vous recevez les nouvelles courses' : 'Touchez pour recevoir des courses'}
+                {profile.is_available ? (profile.coverage_zones?.length ? profile.coverage_zones.slice(0, 3).join(', ') : 'Tout Daloa') : 'Touchez pour gagner de l’argent'}
               </p>
             </div>
             {toggling ? (
@@ -412,6 +425,40 @@ export default function DashboardLivreur() {
           </button>
         </div>
 
+        {/* Objectif du jour : choisi par le livreur, gardé sur cet appareil */}
+        <div className="rounded-2xl border border-gray-100 bg-white p-4">
+          <button type="button" onClick={() => setGoalOpen((v) => !v)} className="flex w-full items-center justify-between gap-3 text-left">
+            <span className="font-bold text-gray-900">Objectif du jour</span>
+            <span className="text-sm text-gray-600 tabular-nums">{todayRuns} course{todayRuns > 1 ? 's' : ''} sur {goal}</span>
+          </button>
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-gray-100">
+            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${Math.min(100, Math.round((todayRuns / goal) * 100))}%` }} />
+          </div>
+          <p className={`mt-2 text-sm ${todayRuns >= goal ? 'font-semibold text-emerald-700' : 'text-gray-600'}`}>
+            {todayRuns >= goal
+              ? 'Objectif atteint, bravo !'
+              : `Encore ${goal - todayRuns} course${goal - todayRuns > 1 ? 's' : ''} : environ +${(Math.round(((goal - todayRuns) * (todayRuns > 0 && todayEarnings > 0 ? todayEarnings / todayRuns : driverGainFor(5))) / 50) * 50).toLocaleString('fr-FR')} F`}
+          </p>
+          {goalOpen && (
+            <div className="mt-3 grid grid-cols-6 gap-2">
+              {GOAL_CHOICES.map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => {
+                    setGoal(n);
+                    window.localStorage.setItem(GOAL_KEY, String(n));
+                    setGoalOpen(false);
+                  }}
+                  className={`h-11 rounded-xl border text-sm font-bold ${n === goal ? 'border-primary bg-primary-50 text-primary-700' : 'border-gray-200 text-gray-800'}`}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
         {/* Courses Section */}
         <div className="pt-2">
           <div className="flex items-center justify-between mb-3">
@@ -436,17 +483,14 @@ export default function DashboardLivreur() {
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#FFE0B2] text-[#E65100] text-[10px] font-black uppercase tracking-wider mb-2">
                   <span className="w-2 h-2 rounded-full bg-[#FF9800] animate-pulse" />
-                  Sécurité Nocturne Active
+                  22 h 30 à 5 h 30
                 </div>
                 <h3 className="text-base font-black text-gray-900 mb-1 tracking-tight">
-                  Couvre-feu de sécurité (22h30 à 05h30)
+                  Pause de nuit
                 </h3>
                 <p className="text-xs text-gray-600 font-medium leading-relaxed max-w-md mx-auto">
-                  Les attributions de courses sont automatiquement suspendues durant la nuit pour protéger les livreurs et les marchandises à Daloa.
+                  Les courses reprennent à 5 h 30.
                 </p>
-                <div className="mt-4 pt-3 border-t border-[#FFE0B2] flex items-center justify-center gap-2 text-[11px] text-[#E65100] font-bold">
-                  <span>✨ Reposez-vous et reprenez dès 05h30 en toute sécurité.</span>
-                </div>
               </div>
             </div>
           ) : (
@@ -498,9 +542,9 @@ export default function DashboardLivreur() {
                         <div className="w-16 h-16 bg-gray-50 rounded-2xl flex items-center justify-center mx-auto mb-3 text-gray-300">
                           <Package className="w-8 h-8" />
                         </div>
-                        <h3 className="font-black text-gray-900 text-base mb-1">Aucune course pour le moment</h3>
+                        <h3 className="font-black text-gray-900 text-base mb-1">Pas de course pour l’instant</h3>
                         <p className="text-xs text-gray-500 max-w-sm mx-auto leading-relaxed">
-                          Restez en ligne, les nouvelles livraisons dans vos zones apparaîtront ici automatiquement avec une alerte sonore.
+                          On vous prévient dès qu’une arrive.
                         </p>
                         <button
                           onClick={handleRefresh}
@@ -516,6 +560,13 @@ export default function DashboardLivreur() {
                           order.pickup_location?.toLowerCase().includes(z.toLowerCase()) ||
                           order.dropoff_location?.toLowerCase().includes(z.toLowerCase())
                         );
+
+                        const km = distanceKm(
+                          { lat: order.pickup_lat, lng: order.pickup_lng },
+                          { lat: order.dropoff_lat, lng: order.dropoff_lng },
+                        );
+                        const shops = order.is_grouped ? Math.max(1, order.group_total_stops || 2) : 1;
+                        const minutes = km != null ? runMinutes(km, shops) : null;
 
                         return (
                           <motion.div
@@ -552,15 +603,15 @@ export default function DashboardLivreur() {
                                         </span>
                                       )}
                                     </div>
-                                    <div className="flex items-center gap-1 text-[11px] text-gray-500 mt-0.5">
+                                    <div className="flex items-center gap-1 text-xs text-gray-500 mt-0.5">
                                       <Clock className="w-3 h-3" />
-                                      <span>Disponible immédiatement</span>
+                                      <span>{minutes != null ? `Environ ${minutes} min · ${km!.toFixed(1).replace('.', ',')} km` : 'Disponible maintenant'}</span>
                                     </div>
                                   </div>
                                 </div>
-                                <div className="bg-gradient-to-br from-primary to-primary-600 text-white px-3.5 py-2 rounded-2xl text-center shadow-sm">
-                                  <span className="text-lg font-black leading-none block">{getNetAmount(order.proposed_price)}</span>
-                                  <span className="text-[9px] font-bold opacity-90 uppercase">FCFA net</span>
+                                <div className="text-right">
+                                  <span className="block text-xl font-black leading-none text-emerald-700 tabular-nums">+{getNetAmount(order.proposed_price).toLocaleString('fr-FR')} F</span>
+                                  <span className="text-[11px] font-semibold text-gray-500">pour vous</span>
                                 </div>
                               </div>
 

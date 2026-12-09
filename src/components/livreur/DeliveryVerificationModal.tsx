@@ -61,7 +61,7 @@ export default function DeliveryVerificationModal({
         const { data: siblings } = await supabase
           .from('orders')
           .select('id, status, total_amount, seller:seller_id(shop_name, full_name)')
-          .eq('delivery_group_id', row.delivery_group_id);
+          .eq('delivery_group_id' as any, row.delivery_group_id);
         items = ((siblings as any[]) || [])
           .filter((o) => ['in_transit', 'picked_up'].includes(o.status))
           .map((o) => ({ id: o.id, shop: String(o.seller?.shop_name || o.seller?.full_name || 'Boutique').trim(), amount: Number(o.total_amount) || 0 }));

@@ -1,3 +1,4 @@
+import { DRIVER_COMMISSION_RATE } from './pricing';
 import {
   Clock, PackageCheck, Truck, Navigation, CheckCircle2,
   XCircle, AlertTriangle, Timer, LucideIcon
@@ -61,12 +62,12 @@ export function formatPrice(amount: number): string {
 
 // Part du livreur : prix − arrondi(prix × 10 %), exactement comme le versement
 // réel (create_delivery_payout). `arrondi(prix × 0,9)` donnait parfois 1 F d'écart.
-export function getNetAmount(amount: number, rate: number = 0.10): number {
+export function getNetAmount(amount: number, rate: number = DRIVER_COMMISSION_RATE): number {
   return amount - Math.round(amount * rate);
 }
 
 // Prix net après commission (par défaut 10%)
-export function formatPriceNet(amount: number, rate: number = 0.10): string {
+export function formatPriceNet(amount: number, rate: number = DRIVER_COMMISSION_RATE): string {
   return formatPrice(getNetAmount(amount, rate));
 }
 
