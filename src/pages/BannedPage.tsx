@@ -175,7 +175,7 @@ export default function BannedPage() {
               {!showAppealForm ? (
                 <button
                   onClick={() => setShowAppealForm(true)}
-                  className="w-full py-3.5 px-4 bg-grey-900 hover:bg-black text-white font-medium rounded-2xl text-sm transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-4 bg-[#FF9800] hover:bg-[#F57C00] text-white font-medium rounded-2xl text-sm transition-all flex items-center justify-center gap-2"
                 >
                   <ShieldCheck size={18} />
                   Contester ce bannissement

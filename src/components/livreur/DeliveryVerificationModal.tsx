@@ -201,13 +201,13 @@ export default function DeliveryVerificationModal({
             {step === 'otp' && (
               <form onSubmit={handleOtpSubmit}>
                 {buyerPhone && (
-                  <div className="flex items-center gap-3 p-3 bg-indigo-50 rounded-xl mb-5 border border-indigo-100">
-                    <div className="w-9 h-9 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0">
-                      <Phone className="w-4 h-4 text-indigo-600" />
+                  <div className="flex items-center gap-3 p-3 bg-[#E5F0FF] rounded-xl mb-5 border border-blue-200">
+                    <div className="w-9 h-9 rounded-full bg-[#E5F0FF] flex items-center justify-center flex-shrink-0">
+                      <Phone className="w-4 h-4 text-[#0066CC]" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[10px] font-bold text-indigo-500 uppercase tracking-wider">Destinataire à contacter</p>
-                      <a href={`tel:${buyerPhone}`} className="text-[15px] font-bold text-indigo-800 hover:underline">
+                      <p className="text-[10px] font-bold text-[#0066CC] uppercase tracking-wider">Destinataire à contacter</p>
+                      <a href={`tel:${buyerPhone}`} className="text-[15px] font-bold text-[#0066CC] hover:underline">
                         {buyerPhone}
                       </a>
                     </div>

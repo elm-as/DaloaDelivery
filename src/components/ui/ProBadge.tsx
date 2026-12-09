@@ -128,7 +128,7 @@ export const ProBadge: React.FC<ProBadgeProps> = ({
       aria-label={title}
       className={cx(
         'inline-flex items-center rounded-full font-black tracking-wider text-white flex-shrink-0 select-none shadow-xs',
-        'bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 border border-blue-500/30',
+        'bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 border border-blue-500/30',
         s.box,
         className
       )}

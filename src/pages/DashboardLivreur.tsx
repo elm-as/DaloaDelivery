@@ -426,25 +426,25 @@ export default function DashboardLivreur() {
           </div>
 
           {isCurfewActive() ? (
-            <div className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-gray-900 rounded-3xl p-6 text-center border border-indigo-800/40 shadow-xl text-white mt-2">
-              <div className="absolute top-0 right-0 w-36 h-36 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-32 h-32 bg-indigo-500/10 rounded-full blur-xl pointer-events-none" />
+            <div className="relative overflow-hidden bg-[#FFF4E6] rounded-3xl p-6 text-center border border-[#FFE0B2] shadow-sm text-gray-900 mt-2">
+              <div className="absolute top-0 right-0 w-36 h-36 bg-[#FFE0B2]/40 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute bottom-0 left-0 w-32 h-32 bg-[#FFE0B2]/40 rounded-full blur-xl pointer-events-none" />
               
               <div className="relative z-10">
-                <div className="w-14 h-14 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center mx-auto mb-3 text-amber-400 border border-white/15 shadow-inner">
+                <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mx-auto mb-3 text-[#E65100] border border-[#FFE0B2]">
                   <Moon className="w-7 h-7" />
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[10px] font-black uppercase tracking-wider mb-2">
-                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#FFE0B2] text-[#E65100] text-[10px] font-black uppercase tracking-wider mb-2">
+                  <span className="w-2 h-2 rounded-full bg-[#FF9800] animate-pulse" />
                   Sécurité Nocturne Active
                 </div>
-                <h3 className="text-base font-black text-white mb-1 tracking-tight">
+                <h3 className="text-base font-black text-gray-900 mb-1 tracking-tight">
                   Couvre-feu de sécurité (22h30 à 05h30)
                 </h3>
-                <p className="text-xs text-gray-300 font-medium leading-relaxed max-w-md mx-auto">
+                <p className="text-xs text-gray-600 font-medium leading-relaxed max-w-md mx-auto">
                   Les attributions de courses sont automatiquement suspendues durant la nuit pour protéger les livreurs et les marchandises à Daloa.
                 </p>
-                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-center gap-2 text-[11px] text-amber-200/90 font-bold">
+                <div className="mt-4 pt-3 border-t border-[#FFE0B2] flex items-center justify-center gap-2 text-[11px] text-[#E65100] font-bold">
                   <span>✨ Reposez-vous et reprenez dès 05h30 en toute sécurité.</span>
                 </div>
               </div>
@@ -542,7 +542,7 @@ export default function DashboardLivreur() {
                                         </span>
                                       )}
                                       {order.is_grouped && (
-                                        <span className="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full text-[10px] font-black border border-indigo-200">
+                                        <span className="inline-flex items-center gap-1 bg-[#E5F0FF] text-[#0066CC] px-2 py-0.5 rounded-full text-[10px] font-black border border-blue-200">
                                           📦 Groupée ({order.group_total_stops || 2} arrêts)
                                         </span>
                                       )}

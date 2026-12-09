@@ -123,10 +123,10 @@ export const InstallPrompt: React.FC = () => {
             exit={{ y: 100, opacity: 0 }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
           >
-            <div className="bg-gray-900/95 backdrop-blur-xl text-white rounded-2xl p-3.5 shadow-2xl border border-gray-800 flex items-center justify-between gap-3">
+            <div className="bg-white/95 backdrop-blur-xl text-gray-900 rounded-2xl p-3.5 shadow-2xl border border-gray-200 flex items-center justify-between gap-3">
               {/* Logo Officiel DaloaDelivery */}
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-12 h-12 rounded-xl bg-gray-800 border border-gray-700/60 p-1.5 shadow-md flex items-center justify-center shrink-0 overflow-hidden">
+                <div className="w-12 h-12 rounded-xl bg-[#FFF4E6] border border-[#FFE0B2] p-1.5 shadow-md flex items-center justify-center shrink-0 overflow-hidden">
                   <img
                     src="/logo.png"
                     alt="DaloaDelivery Logo"
@@ -138,12 +138,12 @@ export const InstallPrompt: React.FC = () => {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <h4 className="font-black text-sm text-white leading-tight">DaloaDelivery</h4>
-                    <span className="bg-[#FF6B00]/20 text-[#FF6B00] text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#FF6B00]/30">
+                    <h4 className="font-black text-sm text-gray-900 leading-tight">DaloaDelivery</h4>
+                    <span className="bg-[#FF9800]/20 text-[#FF9800] text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#FF9800]/30">
                       Livreur
                     </span>
                   </div>
-                  <p className="text-xs text-gray-400 mt-0.5 truncate">
+                  <p className="text-xs text-gray-500 mt-0.5 truncate">
                     {isIOS ? 'Ajouter à l\'écran d\'accueil' : 'Installer l\'application coursier'}
                   </p>
                 </div>
@@ -153,14 +153,14 @@ export const InstallPrompt: React.FC = () => {
                 <button
                   onClick={handleInstall}
                   disabled={isInstalling}
-                  className="px-3.5 py-2 bg-[#FF6B00] hover:bg-[#e05e00] active:scale-95 text-white font-black text-xs rounded-xl shadow-lg shadow-[#FF6B00]/25 transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 bg-[#FF9800] hover:bg-[#F57C00] active:scale-95 text-white font-black text-xs rounded-xl shadow-lg shadow-[#FF9800]/25 transition-all flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>{isInstalling ? '...' : 'Installer'}</span>
                 </button>
                 <button
                   onClick={handleDismiss}
-                  className="p-1.5 rounded-full hover:bg-gray-800 text-gray-400 hover:text-white transition-colors"
+                  className="p-1.5 rounded-full hover:bg-gray-100 text-gray-500 hover:text-gray-900 transition-colors"
                   aria-label="Fermer"
                 >
                   <X className="w-4 h-4" />
@@ -180,59 +180,59 @@ export const InstallPrompt: React.FC = () => {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: '100%', opacity: 0 }}
               transition={{ type: 'spring', damping: 25, stiffness: 250 }}
-              className="bg-gray-900 text-white rounded-t-3xl sm:rounded-3xl p-6 w-full max-w-md shadow-2xl relative border border-gray-800"
+              className="bg-white text-gray-900 rounded-t-3xl sm:rounded-3xl p-6 w-full max-w-md shadow-2xl relative border border-gray-200"
             >
               <button
                 onClick={() => setShowGuideModal(false)}
-                className="absolute top-4 right-4 p-2 rounded-full bg-gray-800 text-gray-400 hover:text-white"
+                className="absolute top-4 right-4 p-2 rounded-full bg-gray-100 text-gray-500 hover:text-gray-900"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-gray-800 border border-gray-700/60 p-2 shadow-sm flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-[#FFF4E6] border border-[#FFE0B2] p-2 shadow-sm flex items-center justify-center">
                   <img src="/logo.png" alt="DaloaDelivery" className="w-full h-full object-contain" />
                 </div>
                 <div>
-                  <h3 className="font-black text-lg text-white">Installer DaloaDelivery</h3>
-                  <p className="text-xs text-gray-400">Application coursier sur votre écran d'accueil</p>
+                  <h3 className="font-black text-lg text-gray-900">Installer DaloaDelivery</h3>
+                  <p className="text-xs text-gray-500">Application coursier sur votre écran d'accueil</p>
                 </div>
               </div>
 
               <div className="space-y-4 my-6">
                 {isIOS ? (
                   <>
-                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-gray-800/80 border border-gray-700/50">
-                      <div className="w-7 h-7 rounded-lg bg-[#FF6B00] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8F9FA] border border-gray-200">
+                      <div className="w-7 h-7 rounded-lg bg-[#FF9800] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                         1
                       </div>
-                      <div className="text-xs text-gray-300">
-                        <p className="font-semibold text-white mb-0.5 flex items-center gap-1.5">
-                          Appuyez sur Partager <Share2 className="w-3.5 h-3.5 inline text-[#FF6B00]" />
+                      <div className="text-xs text-gray-600">
+                        <p className="font-semibold text-gray-900 mb-0.5 flex items-center gap-1.5">
+                          Appuyez sur Partager <Share2 className="w-3.5 h-3.5 inline text-[#FF9800]" />
                         </p>
                         <p>Dans la barre en bas de votre navigateur Safari, touchez l'icône de partage.</p>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-gray-800/80 border border-gray-700/50">
-                      <div className="w-7 h-7 rounded-lg bg-[#FF6B00] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8F9FA] border border-gray-200">
+                      <div className="w-7 h-7 rounded-lg bg-[#FF9800] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                         2
                       </div>
-                      <div className="text-xs text-gray-300">
-                        <p className="font-semibold text-white mb-0.5 flex items-center gap-1.5">
-                          Sélectionnez « Sur l'écran d'accueil » <PlusSquare className="w-3.5 h-3.5 inline text-[#FF6B00]" />
+                      <div className="text-xs text-gray-600">
+                        <p className="font-semibold text-gray-900 mb-0.5 flex items-center gap-1.5">
+                          Sélectionnez « Sur l'écran d'accueil » <PlusSquare className="w-3.5 h-3.5 inline text-[#FF9800]" />
                         </p>
                         <p>Faites défiler le menu vers le bas et appuyez sur l'option.</p>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-gray-800/80 border border-gray-700/50">
-                      <div className="w-7 h-7 rounded-lg bg-[#FF6B00] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8F9FA] border border-gray-200">
+                      <div className="w-7 h-7 rounded-lg bg-[#FF9800] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                         3
                       </div>
-                      <div className="text-xs text-gray-300">
-                        <p className="font-semibold text-white mb-0.5 flex items-center gap-1.5">
-                          Appuyez sur « Ajouter » <CheckCircle2 className="w-3.5 h-3.5 inline text-emerald-400" />
+                      <div className="text-xs text-gray-600">
+                        <p className="font-semibold text-gray-900 mb-0.5 flex items-center gap-1.5">
+                          Appuyez sur « Ajouter » <CheckCircle2 className="w-3.5 h-3.5 inline text-emerald-600" />
                         </p>
                         <p>Confirmez pour installer l'application sur votre iPhone.</p>
                       </div>
@@ -240,22 +240,22 @@ export const InstallPrompt: React.FC = () => {
                   </>
                 ) : (
                   <>
-                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-gray-800/80 border border-gray-700/50">
-                      <div className="w-7 h-7 rounded-lg bg-[#FF6B00] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8F9FA] border border-gray-200">
+                      <div className="w-7 h-7 rounded-lg bg-[#FF9800] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                         1
                       </div>
-                      <div className="text-xs text-gray-300">
-                        <p className="font-semibold text-white mb-0.5">Ouvrez le menu Chrome</p>
+                      <div className="text-xs text-gray-600">
+                        <p className="font-semibold text-gray-900 mb-0.5">Ouvrez le menu Chrome</p>
                         <p>Appuyez sur les 3 points verticaux en haut à droite.</p>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-gray-800/80 border border-gray-700/50">
-                      <div className="w-7 h-7 rounded-lg bg-[#FF6B00] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                    <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F8F9FA] border border-gray-200">
+                      <div className="w-7 h-7 rounded-lg bg-[#FF9800] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                         2
                       </div>
-                      <div className="text-xs text-gray-300">
-                        <p className="font-semibold text-white mb-0.5">Sélectionnez « Installer l'application »</p>
+                      <div className="text-xs text-gray-600">
+                        <p className="font-semibold text-gray-900 mb-0.5">Sélectionnez « Installer l'application »</p>
                         <p>L'icône DaloaDelivery sera immédiatement ajoutée à votre écran d'accueil.</p>
                       </div>
                     </div>
@@ -268,7 +268,7 @@ export const InstallPrompt: React.FC = () => {
                   setShowGuideModal(false);
                   handleDismiss();
                 }}
-                className="w-full py-3 rounded-xl bg-[#FF6B00] text-white font-black text-sm active:scale-95 transition-transform"
+                className="w-full py-3 rounded-xl bg-[#FF9800] text-white font-black text-sm active:scale-95 transition-transform"
               >
                 C'est compris
               </button>

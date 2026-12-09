@@ -29,7 +29,7 @@ export function LivreurHeaderCard({ livreur }: LivreurHeaderCardProps) {
         className={`px-4 pt-8 pb-12 rounded-b-[36px] lg:rounded-3xl relative overflow-hidden text-white shadow-sm transition-colors ${
           livreur.is_available
             ? 'bg-gradient-to-br from-primary via-primary-600 to-primary-700'
-            : 'bg-gradient-to-br from-gray-700 via-gray-800 to-gray-900'
+            : 'bg-gradient-to-br from-gray-500 to-gray-600'
         }`}
       >
         <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />
@@ -125,7 +125,7 @@ export function LivreurHeaderCard({ livreur }: LivreurHeaderCardProps) {
             transition={{ delay: 0.15 }}
             className="bg-white rounded-2xl p-3 text-center shadow-sm border border-gray-100 hover:shadow-md transition-all"
           >
-            <p className="text-xl font-black text-indigo-600 leading-tight tabular-nums">
+            <p className="text-xl font-black text-[#0066CC] leading-tight tabular-nums">
               {livreur.total_reviews}
             </p>
             <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider mt-0.5">Avis</p>

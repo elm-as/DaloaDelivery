@@ -137,13 +137,13 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
 
       {/* 3. Frise Livraison Groupée Multi-Marchands (F06) */}
       {order.is_grouped && order.grouped_stops && order.grouped_stops.length > 0 && (
-        <div className="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-3.5 space-y-3">
+        <div className="rounded-2xl border border-blue-200 bg-[#E5F0FF]/50 p-3.5 space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-xs font-black text-indigo-950">
-              <Layers className="h-4 w-4 text-indigo-600" />
+            <div className="flex items-center gap-1.5 text-xs font-black text-gray-900">
+              <Layers className="h-4 w-4 text-[#0066CC]" />
               <span>Course Groupée Multi-Marchands</span>
             </div>
-            <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-extrabold text-indigo-800 tabular-nums">
+            <span className="rounded-full bg-[#E5F0FF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0066CC] tabular-nums">
               {order.group_completed_stops || 0}/{order.group_total_stops || order.grouped_stops.length} arrêts
             </span>
           </div>
@@ -157,7 +157,7 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
               return (
                 <div
                   key={`${stop.seller_id}-${stopNumber}`}
-                  className="rounded-xl border border-indigo-100 bg-white p-2.5 space-y-2"
+                  className="rounded-xl border border-blue-200 bg-white p-2.5 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
@@ -203,7 +203,7 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
                         type="button"
                         disabled={confirmingSellerId === stop.seller_id}
                         onClick={() => handleConfirmStop(stop.seller_id, stopNumber)}
-                        className="h-8 rounded-lg bg-indigo-600 px-3 text-[11px] font-extrabold text-white hover:bg-indigo-700 disabled:opacity-50"
+                        className="h-8 rounded-lg bg-[#0066CC] px-3 text-[11px] font-extrabold text-white hover:bg-[#0052A3] disabled:opacity-50"
                       >
                         {confirmingSellerId === stop.seller_id ? '...' : 'Valider retrait'}
                       </button>

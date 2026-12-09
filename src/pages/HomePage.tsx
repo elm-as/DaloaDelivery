@@ -291,16 +291,16 @@ export default function HomePage() {
         </div>
 
         {/* Banner CTA Espace Livreur */}
-        <div className="bg-gradient-to-br from-gray-900 via-gray-800 to-black rounded-3xl p-5 shadow-lg text-white relative overflow-hidden border border-gray-800">
-          <div className="absolute right-0 bottom-0 opacity-10 pointer-events-none">
-            <Truck className="w-36 h-36 -mb-8 -mr-8 text-white" />
+        <div className="bg-[#FFF4E6] rounded-3xl p-5 shadow-sm text-gray-900 relative overflow-hidden border border-[#FFE0B2]">
+          <div className="absolute right-0 bottom-0 opacity-[0.07] pointer-events-none">
+            <Truck className="w-36 h-36 -mb-8 -mr-8 text-[#E65100]" />
           </div>
           <div className="relative z-10">
-            <div className="inline-block bg-primary/20 text-primary-300 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider mb-2 border border-primary/30">
+            <div className="inline-block bg-white text-[#E65100] px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider mb-2 border border-[#FFE0B2]">
               Opportunité
             </div>
-            <h3 className="font-black text-base sm:text-lg mb-1 text-white">Vous êtes coursier à Daloa ?</h3>
-            <p className="text-gray-300 text-xs mb-3.5 max-w-sm leading-relaxed">
+            <h3 className="font-black text-base sm:text-lg mb-1 text-gray-900">Vous êtes coursier à Daloa ?</h3>
+            <p className="text-gray-600 text-xs mb-3.5 max-w-sm leading-relaxed">
               Rejoignez le réseau DaloaDelivery, recevez des courses directement sur votre téléphone et touchez 90% des frais de livraison.
             </p>
             <div className="flex gap-2.5">
@@ -312,7 +312,7 @@ export default function HomePage() {
               </button>
               <button 
                 onClick={() => navigate('/login')}
-                className="flex-1 bg-white/10 hover:bg-white/15 text-white py-2.5 rounded-xl text-xs font-bold active:scale-95 transition-all text-center border border-white/15"
+                className="flex-1 bg-white hover:bg-gray-50 text-gray-900 py-2.5 rounded-xl text-xs font-bold active:scale-95 transition-all text-center border border-gray-200"
               >
                 Espace livreur
               </button>

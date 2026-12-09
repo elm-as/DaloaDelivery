@@ -23,8 +23,8 @@ export const PendingOrderCard = ({
     >
       <div className="p-4 pb-3">
         {order.is_private && (
-          <div className="mb-3 px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 text-purple-800 text-xs font-bold flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-purple-600" />
+          <div className="mb-3 px-3 py-1.5 rounded-xl bg-[#E5F0FF] border border-blue-200 text-[#0066CC] text-xs font-bold flex items-center gap-1.5">
+            <Lock className="w-3.5 h-3.5 text-[#0066CC]" />
             <span>Commande Privée (Vendeur Affilié)</span>
           </div>
         )}

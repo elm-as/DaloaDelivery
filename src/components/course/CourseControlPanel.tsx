@@ -165,12 +165,12 @@ export const CourseControlPanel: React.FC<CourseControlPanelProps> = ({
       <div className="pt-2 space-y-3">
         {isAwaitingPickup && (
           curfew ? (
-            <div className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-gray-900 rounded-2xl p-4 text-center border border-indigo-800/40 text-white shadow-md">
-              <div className="flex items-center justify-center gap-2 mb-1.5 text-amber-400">
+            <div className="relative overflow-hidden bg-[#FFF4E6] rounded-2xl p-4 text-center border border-[#FFE0B2] text-gray-900 shadow-sm">
+              <div className="flex items-center justify-center gap-2 mb-1.5 text-[#E65100]">
                 <Moon className="w-4 h-4" />
                 <span className="font-black text-xs uppercase tracking-wider">Couvre-feu Actif (22h30 à 05h30)</span>
               </div>
-              <p className="text-xs text-gray-300 font-medium leading-relaxed">
+              <p className="text-xs text-gray-600 font-medium leading-relaxed">
                 L'acceptation des nouvelles courses est suspendue la nuit à Daloa pour votre sécurité. Reprise dès 05h30.
               </p>
             </div>
@@ -193,7 +193,7 @@ export const CourseControlPanel: React.FC<CourseControlPanelProps> = ({
             </div>
             <button
               onClick={onOpenNavigation}
-              className="w-full h-13 bg-grey-900 hover:bg-grey-800 text-white rounded-2xl font-bold text-sm active:scale-98 transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full h-13 bg-white border border-gray-200 hover:bg-gray-50 text-gray-900 rounded-2xl font-bold text-sm active:scale-98 transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
             >
               <Navigation className="w-4 h-4 text-primary" />
               Naviguer vers le point de retrait (GPS)
@@ -224,9 +224,9 @@ export const CourseControlPanel: React.FC<CourseControlPanelProps> = ({
           <>
             <button
               onClick={onOpenNavigation}
-              className="w-full h-13 bg-grey-900 hover:bg-grey-800 text-white rounded-2xl font-bold text-sm active:scale-98 transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full h-13 bg-white border border-gray-200 hover:bg-gray-50 text-gray-900 rounded-2xl font-bold text-sm active:scale-98 transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Navigation className="w-4 h-4 text-secondary" />
+              <Navigation className="w-4 h-4 text-[#0066CC]" />
               Naviguer vers le client (GPS)
             </button>
             <button

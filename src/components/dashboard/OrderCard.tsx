@@ -113,7 +113,7 @@ export const OrderCard = ({ order, idx, handleAcceptOrder, handlePickupVerificat
                 <a 
                   href={`tel:${order.buyer_phone}`} 
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-indigo-600 hover:text-indigo-800 hover:underline"
+                  className="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-[#0066CC] hover:text-[#0066CC] hover:underline"
                 >
                   <Phone className="w-3 h-3" />
                   {order.buyer_phone}
@@ -131,10 +131,10 @@ export const OrderCard = ({ order, idx, handleAcceptOrder, handlePickupVerificat
               <button
                 type="button"
                 onClick={handleOpenNavigation}
-                className="py-3 px-4 bg-gray-900 text-white rounded-2xl text-xs font-black active:scale-[0.97] transition-all flex items-center justify-center gap-1.5 shadow-sm hover:bg-black"
+                className="py-3 px-4 bg-white border border-gray-200 text-gray-900 rounded-2xl text-xs font-black active:scale-[0.97] transition-all flex items-center justify-center gap-1.5 hover:bg-gray-50"
                 title="Lancer l'itinéraire Google Maps"
               >
-                <Navigation className="w-4 h-4 text-amber-400" />
+                <Navigation className="w-4 h-4 text-[#0066CC]" />
                 <span>GPS</span>
               </button>
             )}

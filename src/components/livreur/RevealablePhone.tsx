@@ -46,7 +46,7 @@ export const RevealablePhone: React.FC<RevealablePhoneProps> = ({
           className ??
           (compact
             ? 'inline-flex items-center gap-1.5 rounded-xl bg-gray-100 px-2.5 py-1.5 text-[11px] font-bold tracking-wider text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-700'
-            : 'flex w-full items-center justify-center gap-2 rounded-2xl bg-gray-900 py-3 text-xs font-black uppercase tracking-wider text-white shadow-sm transition-all hover:bg-black active:scale-95')
+            : 'flex w-full items-center justify-center gap-2 rounded-2xl border border-[#FFE0B2] bg-[#FFF4E6] py-3 text-xs font-black uppercase tracking-wider text-[#E65100] transition-all hover:border-[#FF9800] active:scale-95')
         }
       >
         <Eye className={compact ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
@@ -84,7 +84,7 @@ export const RevealablePhone: React.FC<RevealablePhoneProps> = ({
       </a>
       <a
         href={`tel:${phone}`}
-        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gray-900 py-3 text-xs font-black uppercase tracking-wider text-white shadow-sm transition-all hover:bg-black active:scale-95"
+        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-700 py-3 text-xs font-black uppercase tracking-wider text-white shadow-sm transition-all hover:bg-emerald-800 active:scale-95"
       >
         <Phone className="h-4 w-4" />
         Appeler {phone}
