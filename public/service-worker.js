@@ -1,7 +1,7 @@
 // Service Worker pour PWA DaloaDelivery
 // Mode Network-First avec fallback cache pour l'App Shell
 // Important: Ne JAMAIS mettre en cache les requêtes API Supabase (cross-origin)
-const CACHE_NAME = 'daloa-delivery-cache-v2';
+const CACHE_NAME = 'daloa-delivery-cache-v3';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -45,6 +45,10 @@ self.addEventListener('fetch', (event) => {
   try {
     const u = new URL(request.url);
     if (u.origin !== self.location.origin) {
+      return;
+    }
+    // version.json sert à détecter une nouvelle version : toujours aller au réseau, sans cache.
+    if (u.pathname === '/version.json') {
       return;
     }
     // Ignorer en mode dev Vite

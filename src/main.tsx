@@ -4,14 +4,18 @@ import { BrowserRouter } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { SupabaseProvider } from './contexts/SupabaseContext';
 import App from './App';
+import { ErrorBoundary } from './components/layout/ErrorBoundary';
+import StatusPill from './components/layout/StatusPill';
 import 'leaflet/dist/leaflet.css';
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <ErrorBoundary>
     <BrowserRouter>
       <SupabaseProvider>
         <App />
+        <StatusPill />
         <Toaster
           position="top-right"
           toastOptions={{
@@ -26,5 +30,6 @@ createRoot(document.getElementById('root')!).render(
         />
       </SupabaseProvider>
     </BrowserRouter>
+    </ErrorBoundary>
   </StrictMode>
 );
