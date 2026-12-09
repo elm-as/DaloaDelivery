@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Package, User, Search, Truck } from 'lucide-react';
+import { Home, Package, User, Search, Truck, Wallet } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useSupabase } from '../../hooks/useSupabase';
 
@@ -13,7 +13,8 @@ export function BottomNavBar() {
   // Different nav items depending on context
   const dashboardNav = [
     { label: 'Accueil', path: '/dashboard', icon: Home, exact: true },
-    { label: 'Livraisons', path: '/livraisons', icon: Package },
+    { label: 'Livraisons', path: '/dashboard/commandes', icon: Package },
+    { label: 'Gains', path: '/dashboard/gains', icon: Wallet },
     { label: 'Profil', path: '/dashboard/profil', icon: User },
   ];
 

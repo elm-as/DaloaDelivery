@@ -5,6 +5,7 @@ import AnnuairePage from './pages/AnnuairePage';
 import InscriptionLivreur from './pages/InscriptionLivreur';
 import DashboardLivreur from './pages/DashboardLivreur';
 import DashboardProfil from './pages/DashboardProfil';
+import GainsPage from './pages/GainsPage';
 import DashboardCommandes from './pages/DashboardCommandes';
 import LivreurDetailPage from './pages/LivreurDetailPage';
 import LoginPage from './pages/LoginPage';
@@ -70,6 +71,7 @@ export default function App() {
         <Route path="/inscription" element={<Navigate to="/devenir-livreur" replace />} />
         
         <Route path="/dashboard" element={<DashboardLivreur />} />
+        <Route path="/dashboard/gains" element={<GainsPage />} />
         <Route path="/dashboard/profil" element={<DashboardProfil />} />
         <Route path="/dashboard/profil/payout" element={<PayoutSetupPage />} />
         <Route path="/dashboard/profil/verification" element={<VerificationPage />} />

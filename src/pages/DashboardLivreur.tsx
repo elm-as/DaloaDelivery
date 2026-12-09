@@ -6,7 +6,6 @@ import {
   MapPin, Package, Clock, ChevronRight, Moon,
   Navigation, RefreshCw, LogOut
 } from 'lucide-react';
-import { EarningsModal } from '../components/dashboard/EarningsModal';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { DeliveryMap } from '../components/ui/DeliveryMap';
 import { supabase } from '../lib/supabase';
@@ -51,12 +50,10 @@ export default function DashboardLivreur() {
   }, [user?.id, profile?.id]);
 
   const [pendingOrders, setPendingOrders] = useState<DeliveryRequest[]>([]);
-  const [deliveredOrders, setDeliveredOrders] = useState<DeliveryRequest[]>([]);
   const [todayEarnings, setTodayEarnings] = useState(0);
   const [todayRuns, setTodayRuns] = useState(0);
   const [goal, setGoal] = useState(readGoal);
   const [goalOpen, setGoalOpen] = useState(false);
-  const [showEarningsModal, setShowEarningsModal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [toggling, setToggling] = useState(false);
   const [locating, setLocating] = useState(false);
@@ -143,7 +140,7 @@ export default function DashboardLivreur() {
       pendingOrderIdsRef.current = new Set(sortedOrders.map(o => o.id));
 
       const delivered = myOrders.filter(o => o.status === 'delivered');
-      setDeliveredOrders(delivered);
+
 
       const today = new Date();
       today.setHours(0, 0, 0, 0);
@@ -405,7 +402,7 @@ export default function DashboardLivreur() {
 
         {/* Gains, note et GPS sur une seule bande */}
         <div className="grid grid-cols-3 divide-x divide-gray-100 rounded-2xl border border-gray-100 bg-white">
-          <button type="button" onClick={() => setShowEarningsModal(true)} className="px-3 py-3 text-left hover:bg-gray-50 rounded-l-2xl">
+          <button type="button" onClick={() => navigate('/dashboard/gains')} className="px-3 py-3 text-left hover:bg-gray-50 rounded-l-2xl">
             <p className="text-[11px] text-gray-500">Aujourd’hui</p>
             <p className="text-base font-bold tabular-nums text-gray-900">{todayEarnings.toLocaleString('fr-FR')} F</p>
           </button>
@@ -659,11 +656,6 @@ export default function DashboardLivreur() {
         </div>
       </div>
       {/* Modal Historique des gains */}
-      <EarningsModal
-        show={showEarningsModal}
-        onClose={() => setShowEarningsModal(false)}
-        deliveredOrders={deliveredOrders}
-      />
     </div>
   );
 }

@@ -190,6 +190,7 @@ export function AppBar() {
 
   const getTitle = () => {
     if (location.pathname === '/dashboard') return 'Tableau de bord';
+    if (location.pathname === '/dashboard/gains') return 'Gains';
     if (location.pathname === '/dashboard/commandes' || location.pathname === '/livraisons') return 'Mes livraisons';
     if (location.pathname === '/dashboard/profil') return 'Mon profil';
     if (location.pathname === '/annuaire') return 'Annuaire';
