@@ -31,6 +31,13 @@ export default function DeliveryVerificationModal({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [cashAmount, setCashAmount] = useState<number | null>(null);
   const [requiresOtp, setRequiresOtp] = useState<boolean>(true);
+  // Tournée multi-boutiques : ce que transporte le livreur, et ce que le client refuse.
+  const [groupItems, setGroupItems] = useState<Array<{ id: string; shop: string; amount: number }>>([]);
+  const [refused, setRefused] = useState<string[]>([]);
+  const [refusalReason, setRefusalReason] = useState('');
+  const [showRefusal, setShowRefusal] = useState(false);
+  const REFUSAL_REASONS = ['Article abîmé', 'Pas conforme à l’annonce', 'Mauvaise taille', 'Ne veut plus cet article'];
+  const keptAmount = groupItems.filter((i) => !refused.includes(i.id)).reduce((sum, i) => sum + i.amount, 0);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -38,7 +45,7 @@ export default function DeliveryVerificationModal({
     (async () => {
       const { data } = await supabase
         .from('delivery_assignments')
-        .select('is_express, payer_role, delivery_price, orders:order_id(payment_method, total_amount)')
+        .select('is_express, payer_role, delivery_price, delivery_group_id, orders:order_id(payment_method, total_amount)')
         .eq('id', assignmentId)
         .maybeSingle();
       if (!active) return;
@@ -46,6 +53,21 @@ export default function DeliveryVerificationModal({
       const row = data as any;
       const order = Array.isArray(row?.orders) ? row?.orders[0] : row?.orders;
       const isExpress = Boolean(row?.is_express);
+      setRefused([]);
+      setRefusalReason('');
+      setShowRefusal(false);
+      let items: Array<{ id: string; shop: string; amount: number }> = [];
+      if (row?.delivery_group_id) {
+        const { data: siblings } = await supabase
+          .from('orders')
+          .select('id, status, total_amount, seller:seller_id(shop_name, full_name)')
+          .eq('delivery_group_id', row.delivery_group_id);
+        items = ((siblings as any[]) || [])
+          .filter((o) => ['in_transit', 'picked_up'].includes(o.status))
+          .map((o) => ({ id: o.id, shop: String(o.seller?.shop_name || o.seller?.full_name || 'Boutique').trim(), amount: Number(o.total_amount) || 0 }));
+      }
+      if (!active) return;
+      setGroupItems(items);
 
       if (isExpress) {
         setRequiresOtp(true);
@@ -57,7 +79,7 @@ export default function DeliveryVerificationModal({
         }
       } else if (order && order.payment_method && order.payment_method !== 'online') {
         setRequiresOtp(false);
-        setCashAmount(Number(order.total_amount) || 0);
+        setCashAmount(items.length ? items.reduce((sum, i) => sum + i.amount, 0) : Number(order.total_amount) || 0);
         setStep('photo');
       } else {
         setRequiresOtp(true);
@@ -110,16 +132,19 @@ export default function DeliveryVerificationModal({
       const photoUrl = urlData.publicUrl;
       const position = await positionPromise;
 
-      await deliveryAssignmentService.verifyDelivery(
+      const result = await deliveryAssignmentService.verifyDelivery(
         assignmentId,
         otp,
         photoUrl,
         position?.coords.latitude ?? null,
-        position?.coords.longitude ?? null
+        position?.coords.longitude ?? null,
+        refused.length ? refused : undefined,
+        refused.length ? refusalReason : undefined
       );
 
       haptic('success');
-      const done = cashAmount != null ? 'Livraison et encaissement validés !' : 'Livraison validée avec succès !';
+      const back = result.returns.length ? ` À rapporter : ${result.returns.join(', ')}.` : '';
+      const done = (cashAmount != null ? 'Livraison et encaissement validés !' : 'Livraison validée avec succès !') + back;
       // Pendant les fêtes, un petit mot de l'équipe pour le livreur.
       toast.success(isFestiveSeason() ? `${done} ${festiveGreeting()} et merci 🎄` : done);
       onSuccess();
@@ -245,8 +270,54 @@ export default function DeliveryVerificationModal({
                   <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
                     <p className="font-bold">Encaissement espèces à la remise</p>
                     <p className="mt-0.5">
-                      Encaissez {cashAmount.toLocaleString('fr-FR')} FCFA auprès du destinataire.
+                      Encaissez {(groupItems.length ? keptAmount : cashAmount).toLocaleString('fr-FR')} FCFA auprès du destinataire.
                     </p>
+                  </div>
+                )}
+                {groupItems.length > 1 && (
+                  <div className="mb-4 rounded-xl border border-grey-200 p-3 text-sm">
+                    <button
+                      type="button"
+                      onClick={() => setShowRefusal((v) => !v)}
+                      className="w-full min-h-[44px] text-left font-bold text-grey-900"
+                    >
+                      Le client refuse un article ?
+                    </button>
+                    {showRefusal && (
+                      <div className="mt-2 space-y-2">
+                        {groupItems.map((item) => {
+                          const on = refused.includes(item.id);
+                          return (
+                            <label key={item.id} className={`flex min-h-[44px] items-center gap-3 rounded-lg border px-3 ${on ? 'border-primary bg-primary-50' : 'border-grey-200'}`}>
+                              <input
+                                type="checkbox"
+                                checked={on}
+                                onChange={() => setRefused((p) => (on ? p.filter((x) => x !== item.id) : [...p, item.id]))}
+                              />
+                              <span className="flex-1 font-semibold text-grey-900">{item.shop}</span>
+                              <span className="tabular-nums text-grey-500">{item.amount.toLocaleString('fr-FR')} F</span>
+                            </label>
+                          );
+                        })}
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          {REFUSAL_REASONS.map((r) => (
+                            <button
+                              type="button"
+                              key={r}
+                              onClick={() => setRefusalReason(r)}
+                              className={`min-h-[36px] rounded-full border px-3 text-xs ${refusalReason === r ? 'border-primary bg-primary-50 text-primary' : 'border-grey-200 text-grey-700'}`}
+                            >
+                              {r}
+                            </button>
+                          ))}
+                        </div>
+                        {refused.length >= groupItems.length ? (
+                          <p className="text-xs font-semibold text-red-600">Il refuse tout : utilisez plutôt le signalement de refus client.</p>
+                        ) : refused.length > 0 ? (
+                          <p className="text-xs text-grey-600">Ces articles repartent avec vous chez leur boutique.</p>
+                        ) : null}
+                      </div>
+                    )}
                   </div>
                 )}
                 <div className="mb-4">

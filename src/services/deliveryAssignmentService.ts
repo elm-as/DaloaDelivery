@@ -207,18 +207,40 @@ export const deliveryAssignmentService = {
     return true;
   },
 
-  async verifyDelivery(assignmentId: string, otp: string, photo_url: string, gps_lat: number | null, gps_lng: number | null) {
-    const { data, error } = await supabase.rpc('verify_delivery', {
+  async verifyDelivery(
+    assignmentId: string,
+    otp: string,
+    photo_url: string,
+    gps_lat: number | null,
+    gps_lng: number | null,
+    refusedOrderIds?: string[],
+    refusalReason?: string
+  ) {
+    const { data, error } = await (supabase as any).rpc('verify_delivery', {
       p_assignment_id: assignmentId,
       p_otp: otp,
       p_photo_url: photo_url,
       p_gps_lat: gps_lat as unknown as number,
       p_gps_lng: gps_lng as unknown as number,
+      ...(refusedOrderIds?.length ? { p_refused_order_ids: refusedOrderIds, p_refusal_reason: refusalReason || 'Refusé par le client' } : {}),
     });
 
     if (error) throw error;
+    const res = data as any;
+    if (res && res.success === false && res.reason === 'stops_pending') {
+      throw new Error('Il reste des boutiques à collecter. Collectez-les ou signalez le problème sur l’arrêt.');
+    }
+    if (res && res.success === false && res.reason === 'all_refused') {
+      throw new Error('Le client refuse tout : utilisez le signalement de refus client.');
+    }
+    if (res && res.success === false && res.reason === 'reason_required') {
+      throw new Error('Choisissez pourquoi le client refuse l’article.');
+    }
     assertRpcSuccess(data as unknown as VerificationResult);
-    return this.getById(assignmentId);
+    return {
+      assignment: await this.getById(assignmentId),
+      returns: (Array.isArray(res?.returns) ? res.returns : []).map((r: any) => String(r.shop_name || 'Boutique').trim()) as string[],
+    };
   },
 
   async updateStatus(assignmentId: string, status: DeliveryAssignment['status']) {

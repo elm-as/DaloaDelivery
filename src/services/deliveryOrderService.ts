@@ -10,7 +10,8 @@ export interface GroupedSellerStop {
   district?: string | null;
   address?: string | null;
   pickup_address?: string | null;
-  status: 'pending' | 'picked_up';
+  status: 'pending' | 'picked_up' | 'cancelled';
+  cancel_reason?: string | null;
   picked_up_at?: string | null;
 }
 
@@ -330,7 +331,7 @@ export const deliveryOrderService = {
     });
     if (error) throw error;
     if (!data?.success) {
-      throw new Error(data?.message || data?.reason || 'Impossible de valider cet arrêt marchand');
+      throw new Error(data?.error || data?.message || data?.reason || 'Impossible de valider cet arrêt marchand');
     }
     return data as {
       success: boolean;
@@ -339,6 +340,25 @@ export const deliveryOrderService = {
       all_picked_up?: boolean;
       all_completed?: boolean;
     };
+  },
+
+  /** Boutique impossible à collecter : elle sort de la tournée, le reste continue. */
+  async skipGroupedPickupStop(
+    assignmentId: string,
+    sellerId: string,
+    reason: 'shop_closed' | 'item_missing' | 'seller_unreachable' | 'item_damaged'
+  ) {
+    const { data, error } = await (supabase as any).rpc('skip_grouped_pickup_stop', {
+      p_assignment_id: assignmentId,
+      p_seller_id: sellerId,
+      p_reason: reason,
+      p_notes: null,
+    });
+    if (error) throw error;
+    if (!data?.success) {
+      throw new Error(data?.reason === 'invalid_status' ? 'Cette boutique est déjà collectée ou retirée.' : 'Signalement impossible.');
+    }
+    return data as { completed_stops: number; total_stops: number; all_completed: boolean; run_cancelled: boolean; refunded: boolean };
   },
 
   async reportCodRefusal(orderId: string, reason: string, notes?: string) {

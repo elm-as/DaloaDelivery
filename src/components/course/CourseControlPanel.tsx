@@ -45,15 +45,19 @@ export const CourseControlPanel: React.FC<CourseControlPanelProps> = ({
 }) => {
   const netEarnings = getNetAmount(order.proposed_price);
   const isAwaitingPickup = order.status === 'awaiting_pickup';
-  const isAccepted = order.status === 'accepted';
-  const isInTransit = order.status === 'picked_up' || order.status === 'in_transit';
+  // Tournée multi-boutiques : on reste en collecte tant qu'une boutique n'est pas passée.
+  const isGroupedRun = Boolean(order.is_grouped && order.grouped_stops && order.grouped_stops.length > 0);
+  const isAccepted = order.status === 'accepted' || (isGroupedRun && order.status === 'picked_up');
+  const isInTransit = isGroupedRun
+    ? order.status === 'in_transit'
+    : order.status === 'picked_up' || order.status === 'in_transit';
   const isActive = ['accepted', 'picked_up', 'in_transit'].includes(order.status);
   const curfew = isCurfewActive();
   const hasPendingGroupedStops = Boolean(
     order.is_grouped &&
       order.grouped_stops &&
       order.grouped_stops.length > 0 &&
-      (order.group_completed_stops || 0) < (order.group_total_stops || order.grouped_stops.length)
+      (order.group_completed_stops || 0) < (order.group_total_stops ?? order.grouped_stops.length)
   );
 
   return (

@@ -34,6 +34,43 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
 }) => {
   const [stopOtpBySeller, setStopOtpBySeller] = useState<Record<string, string>>({});
   const [confirmingSellerId, setConfirmingSellerId] = useState<string | null>(null);
+  const [problemSellerId, setProblemSellerId] = useState<string | null>(null);
+  const SKIP_REASONS = [
+    { id: 'shop_closed', label: 'Boutique fermée' },
+    { id: 'item_missing', label: 'Article absent' },
+    { id: 'seller_unreachable', label: 'Vendeur injoignable' },
+    { id: 'item_damaged', label: 'Article abîmé' },
+  ] as const;
+  const CANCEL_LABELS: Record<string, string> = {
+    'pickup_failed:shop_closed': 'Boutique fermée',
+    'pickup_failed:item_missing': 'Article absent',
+    'pickup_failed:seller_unreachable': 'Vendeur injoignable',
+    'pickup_failed:item_damaged': 'Article abîmé',
+    seller_unavailable: 'Annulée par le vendeur',
+    buyer_cancelled: 'Annulée par le client',
+  };
+  const isCollecting = ['accepted', 'picked_up'].includes(order.status);
+
+  const handleSkipStop = async (sellerId: string, reason: (typeof SKIP_REASONS)[number]['id']) => {
+    setConfirmingSellerId(sellerId);
+    try {
+      const res = await deliveryOrderService.skipGroupedPickupStop(order.id, sellerId, reason);
+      haptic('medium');
+      toast.success(
+        res.run_cancelled
+          ? 'Plus aucune boutique à collecter : tournée annulée, le client est prévenu.'
+          : res.all_completed
+            ? 'Boutique retirée. Tout le reste est collecté, en route vers le client.'
+            : `Boutique retirée. Le client est prévenu${res.refunded ? ' et remboursé' : ''}.`
+      );
+      setProblemSellerId(null);
+      onOrderUpdated();
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : 'Signalement impossible');
+    } finally {
+      setConfirmingSellerId(null);
+    }
+  };
   const [showRefusalBox, setShowRefusalBox] = useState(false);
   const [refusalReason, setRefusalReason] = useState<string>('buyer_unreachable');
   const [refusalNotes, setRefusalNotes] = useState('');
@@ -151,6 +188,7 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
           <div className="space-y-2">
             {order.grouped_stops.map((stop, idx) => {
               const isPicked = stop.status === 'picked_up';
+              const isRemoved = stop.status === 'cancelled';
               const stopNumber = stop.stop_index ?? idx + 1;
               const sellerLabel = stop.shop_name || stop.seller_name || 'Marchand';
               const addressLabel = stop.address || stop.pickup_address || stop.district || 'Daloa';
@@ -161,10 +199,12 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-gray-900 truncate">
+                      <p className={`text-xs font-bold truncate ${isRemoved ? 'text-gray-400 line-through' : 'text-gray-900'}`}>
                         Arrêt {stopNumber} · {sellerLabel}
                       </p>
-                      <p className="text-[11px] text-gray-500 truncate">{addressLabel}</p>
+                      <p className="text-[11px] text-gray-500 truncate">
+                        {isRemoved ? CANCEL_LABELS[stop.cancel_reason || ''] || 'Retirée de la tournée' : addressLabel}
+                      </p>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
                       {stop.seller_phone && (
@@ -179,11 +219,15 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
                         <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2 py-1 text-[10px] font-black text-emerald-700">
                           <CheckCircle2 className="h-3 w-3" /> Récupéré
                         </span>
+                      ) : isRemoved ? (
+                        <span className="inline-flex items-center rounded-lg bg-gray-100 px-2 py-1 text-[10px] font-black text-gray-500">
+                          Retirée
+                        </span>
                       ) : null}
                     </div>
                   </div>
 
-                  {!isPicked && order.status === 'accepted' && (
+                  {!isPicked && !isRemoved && isCollecting && (
                     <div className="flex items-center gap-1.5 pt-1">
                       <input
                         type="text"
@@ -196,7 +240,7 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
                             [stop.seller_id]: e.target.value.replace(/\D/g, ''),
                           }))
                         }
-                        placeholder="OTP vendeur (si requis)"
+                        placeholder="Code de la boutique (6 chiffres)"
                         className="h-8 flex-1 rounded-lg border border-gray-200 px-2.5 text-xs font-mono"
                       />
                       <button
@@ -207,6 +251,33 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
                       >
                         {confirmingSellerId === stop.seller_id ? '...' : 'Valider retrait'}
                       </button>
+                      <button
+                        type="button"
+                        onClick={() => setProblemSellerId(problemSellerId === stop.seller_id ? null : stop.seller_id)}
+                        className="h-8 rounded-lg border border-gray-200 px-3 text-[11px] font-bold text-gray-700 hover:bg-gray-50"
+                      >
+                        Problème
+                      </button>
+                    </div>
+                  )}
+                  {problemSellerId === stop.seller_id && !isPicked && !isRemoved && isCollecting && (
+                    <div className="space-y-1.5 rounded-lg bg-gray-50 p-2">
+                      <p className="text-[11px] text-gray-600">
+                        La boutique sort de la tournée. Le client est prévenu et remboursé s’il a payé en ligne.
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {SKIP_REASONS.map((r) => (
+                          <button
+                            key={r.id}
+                            type="button"
+                            disabled={confirmingSellerId === stop.seller_id}
+                            onClick={() => handleSkipStop(stop.seller_id, r.id)}
+                            className="min-h-[36px] rounded-full border border-red-200 bg-white px-3 text-[11px] font-bold text-red-700 hover:bg-red-50 disabled:opacity-50"
+                          >
+                            {r.label}
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
