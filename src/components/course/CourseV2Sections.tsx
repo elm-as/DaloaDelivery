@@ -12,6 +12,7 @@ import {
 import toast from 'react-hot-toast';
 import { deliveryOrderService, type DeliveryRequest } from '../../services/deliveryOrderService';
 import { LoadingSpinner } from '../ui/LoadingSpinner';
+import { haptic } from '../../lib/haptics';
 
 interface CourseV2SectionsProps {
   order: DeliveryRequest;
@@ -54,6 +55,7 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
         otp
       );
       const allDone = Boolean(res.all_picked_up || res.all_completed);
+      haptic(allDone ? 'success' : 'medium');
       toast.success(
         allDone
           ? 'Tous les arrêts marchands sont récupérés ! En route vers le client.'

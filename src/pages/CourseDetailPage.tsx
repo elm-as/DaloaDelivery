@@ -12,6 +12,7 @@ import PickupVerificationModal from '../components/livreur/PickupVerificationMod
 import DeliveryVerificationModal from '../components/livreur/DeliveryVerificationModal';
 import { CourseMap } from '../components/course/CourseMap';
 import { CourseControlPanel } from '../components/course/CourseControlPanel';
+import { haptic } from '../lib/haptics';
 
 export default function CourseDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -147,6 +148,7 @@ export default function CourseDetailPage() {
       }
       const data = await deliveryOrderService.acceptRequest(order.id, profile.id);
       setOrder(data);
+      haptic('success');
       toast.success('Course acceptée ! Bonne route.');
     } catch (err: any) {
       toast.error(friendlyError(err, "Impossible d'accepter cette course"));

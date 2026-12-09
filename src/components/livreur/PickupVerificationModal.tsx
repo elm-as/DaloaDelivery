@@ -4,6 +4,7 @@ import { Shield, X, Phone } from 'lucide-react';
 import { deliveryAssignmentService } from '../../services/deliveryAssignmentService';
 import toast from 'react-hot-toast';
 import { friendlyError } from '../../lib/messages';
+import { haptic } from '../../lib/haptics';
 
 interface PickupVerificationModalProps {
   assignmentId: string;
@@ -27,11 +28,13 @@ export default function PickupVerificationModal({
     setLoading(true);
     try {
       await deliveryAssignmentService.verifyPickup(assignmentId, otp);
+      haptic('success');
       toast.success('Récupération validée avec succès !');
       onSuccess();
       onClose();
       setOtp('');
     } catch (error: any) {
+      haptic('error');
       toast.error(friendlyError(error, 'Code de retrait incorrect ou expiré'));
     } finally {
       setLoading(false);

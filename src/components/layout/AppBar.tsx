@@ -8,6 +8,7 @@ import { deliveryPersonService } from '../../services/deliveryPersonService';
 import { deliveryOrderService } from '../../services/deliveryOrderService';
 import { NotificationsSheet, type AppNotification } from './NotificationsSheet';
 import { LegalSheet } from './LegalSheet';
+import FestiveLogoAccent from './FestiveLogoAccent';
 
 export function AppBar() {
   const location = useLocation();
@@ -221,7 +222,10 @@ export function AppBar() {
             ) : null}
 
             <Link to="/" className="flex items-center gap-2 text-primary hover:text-primary-600 transition-colors">
-              <img src="/logo.png" alt="DaloaDelivery" className="w-6 h-6 object-contain" />
+              <span className="relative shrink-0">
+                <img src="/logo.png" alt="DaloaDelivery" className="w-6 h-6 object-contain" />
+                <FestiveLogoAccent />
+              </span>
               {isHome || !title ? (
                 <span className="text-lg font-bold">DaloaDelivery</span>
               ) : (

@@ -5,6 +5,8 @@ import { deliveryAssignmentService } from '../../services/deliveryAssignmentServ
 import { supabase } from '../../lib/supabase';
 import toast from 'react-hot-toast';
 import { friendlyError } from '../../lib/messages';
+import { haptic } from '../../lib/haptics';
+import { isFestiveSeason, festiveGreeting } from '../../lib/season';
 
 interface DeliveryVerificationModalProps {
   assignmentId: string;
@@ -116,11 +118,10 @@ export default function DeliveryVerificationModal({
         position?.coords.longitude ?? null
       );
 
-      toast.success(
-        cashAmount != null
-          ? 'Livraison et encaissement validés !'
-          : 'Livraison validée avec succès !'
-      );
+      haptic('success');
+      const done = cashAmount != null ? 'Livraison et encaissement validés !' : 'Livraison validée avec succès !';
+      // Pendant les fêtes, un petit mot de l'équipe pour le livreur.
+      toast.success(isFestiveSeason() ? `${done} ${festiveGreeting()} et merci 🎄` : done);
       onSuccess();
       onClose();
       setOtp('');
@@ -130,6 +131,7 @@ export default function DeliveryVerificationModal({
     } catch (error: any) {
       const msg = error?.message || '';
       if (msg.includes('OTP incorrect') || msg.includes('invalid_otp')) {
+        haptic('error');
         toast.error(friendlyError(error, 'Code OTP incorrect'));
         setStep('otp');
       } else {
