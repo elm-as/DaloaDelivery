@@ -28,7 +28,7 @@ export function LivreurHeaderCard({ livreur }: LivreurHeaderCardProps) {
       <div
         className={`px-4 pt-8 pb-12 rounded-b-[36px] lg:rounded-3xl relative overflow-hidden text-white shadow-sm transition-colors ${
           livreur.is_available
-            ? 'bg-gradient-to-br from-primary via-primary-600 to-primary-700'
+            ? 'bg-primary'
             : 'bg-gradient-to-br from-gray-500 to-gray-600'
         }`}
       >

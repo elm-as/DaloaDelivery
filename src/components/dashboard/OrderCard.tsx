@@ -77,7 +77,7 @@ export const OrderCard = ({ order, idx, handleAcceptOrder, handlePickupVerificat
               </div>
             </div>
           </div>
-          <div className="bg-gradient-to-br from-primary to-primary-600 text-white px-3.5 py-1.5 rounded-2xl text-center shadow-sm">
+          <div className="bg-primary text-white px-3.5 py-1.5 rounded-2xl text-center shadow-sm">
             <span className="text-base font-black leading-none block">{formatPrice(getNetAmount(order.delivery_price))}</span>
             <span className="text-[9px] font-bold opacity-90 mt-0.5 uppercase tracking-wider leading-none">Net</span>
           </div>

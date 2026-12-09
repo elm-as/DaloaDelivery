@@ -156,7 +156,7 @@ export const CourseMap: React.FC<CourseMapProps> = ({
         <div className="absolute top-4 right-4 z-[400]">
           <button
             onClick={onOpenNavigation}
-            className="px-4 py-2.5 bg-grey-900/90 hover:bg-grey-900 text-white rounded-xl font-bold text-xs shadow-lg backdrop-blur-xs flex items-center gap-2 active:scale-95 transition cursor-pointer"
+            className="px-4 py-2.5 bg-white hover:bg-gray-50 text-gray-900 border border-gray-200 rounded-xl font-bold text-xs shadow-lg backdrop-blur-xs flex items-center gap-2 active:scale-95 transition cursor-pointer"
           >
             <Navigation className="w-4 h-4 text-primary" />
             Lancer GPS (Moto)

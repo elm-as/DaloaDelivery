@@ -66,25 +66,25 @@ export default function HomePage() {
   return (
     <div className="pb-12 bg-gray-50 min-h-screen">
       {/* App Header Background */}
-      <div className="bg-gradient-to-br from-primary via-primary-600 to-primary-700 px-4 pt-6 pb-20 rounded-b-[36px] shadow-sm relative overflow-hidden text-white">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/3 blur-2xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/4 blur-xl pointer-events-none" />
+      <div className="bg-[#FFF4E6] border-b border-[#FFE0B2] px-4 pt-6 pb-20 rounded-b-[36px] relative overflow-hidden text-gray-900">
+        <div className="absolute top-0 right-0 w-48 h-48 bg-white rounded-full -translate-y-1/2 translate-x-1/3 blur-2xl pointer-events-none hidden" />
+        <div className="absolute bottom-0 left-0 w-32 h-32 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/4 blur-xl pointer-events-none hidden" />
         
         <div className="relative z-10 max-w-4xl mx-auto flex justify-between items-start">
           <div>
-            <div className="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider text-white mb-2">
+            <div className="inline-flex items-center gap-1.5 bg-white backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider text-gray-900 mb-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               Service Express Daloa
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-white leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-gray-900 leading-tight">
               Que souhaitez-vous<br />faire livrer ?
             </h1>
-            <p className="text-white/85 text-xs font-medium mt-1">Trouvez un livreur disponible à Daloa en quelques secondes.</p>
+            <p className="text-gray-600 text-xs font-medium mt-1">Trouvez un livreur disponible à Daloa en quelques secondes.</p>
           </div>
 
           <button 
             onClick={() => navigate('/login')}
-            className="w-10 h-10 bg-white/15 hover:bg-white/25 rounded-2xl flex items-center justify-center text-white backdrop-blur-md active:scale-95 transition-all border border-white/20 shadow-md"
+            className="w-10 h-10 bg-white hover:bg-white rounded-2xl flex items-center justify-center text-gray-900 backdrop-blur-md active:scale-95 transition-all border border-[#FFE0B2] shadow-md"
             title="Espace compte"
           >
             <User className="w-5 h-5" />

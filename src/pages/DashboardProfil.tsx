@@ -229,13 +229,13 @@ export default function DashboardProfil() {
   return (
     <div className="pb-16 max-w-4xl mx-auto">
       {/* Profile Hero Header */}
-      <div className="bg-gradient-to-br from-primary via-primary-600 to-primary-700 px-4 pt-6 pb-16 relative overflow-hidden text-white">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/3 blur-2xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/4 blur-xl pointer-events-none" />
+      <div className="bg-[#FFF4E6] border-b border-[#FFE0B2] px-4 pt-6 pb-16 relative overflow-hidden text-gray-900">
+        <div className="absolute top-0 right-0 w-48 h-48 bg-white rounded-full -translate-y-1/2 translate-x-1/3 blur-2xl pointer-events-none hidden" />
+        <div className="absolute bottom-0 left-0 w-32 h-32 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/4 blur-xl pointer-events-none hidden" />
         
         <div className="flex items-center gap-4 relative z-10">
           <div className="relative group">
-            <div className="w-20 h-20 rounded-3xl overflow-hidden bg-white/20 flex items-center justify-center border-2 border-white/40 shadow-xl group-hover:scale-105 transition-transform">
+            <div className="w-20 h-20 rounded-3xl overflow-hidden bg-white flex items-center justify-center border-2 border-[#FFE0B2] shadow-xl group-hover:scale-105 transition-transform">
               {profile.photo_url ? (
                 <img 
                   src={profile.photo_url} 
@@ -247,7 +247,7 @@ export default function DashboardProfil() {
                   }}
                 />
               ) : (
-                <User className="w-10 h-10 text-white/80" />
+                <User className="w-10 h-10 text-gray-600" />
               )}
             </div>
             <label 
@@ -266,24 +266,24 @@ export default function DashboardProfil() {
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xl sm:text-2xl font-black text-white truncate tracking-tight">{profile.name}</h2>
+              <h2 className="text-xl sm:text-2xl font-black text-gray-900 truncate tracking-tight">{profile.name}</h2>
               {profile.verification_status === 'approved' && (
-                <ProBadge size="sm" className="ring-2 ring-white/40" />
+                <ProBadge size="sm" className="ring-2 ring-[#FFE0B2]" />
               )}
             </div>
             <div className="flex items-center gap-2 mt-1">
               <div className="flex items-center gap-1">
                 <Star className="w-4 h-4 text-amber-300 fill-amber-300" />
-                <span className="text-sm font-black text-white">{profile.rating.toFixed(1)}</span>
+                <span className="text-sm font-black text-gray-900">{profile.rating.toFixed(1)}</span>
               </div>
-              <span className="text-white/40">·</span>
-              <span className="text-xs text-white/85 font-medium">{profile.total_reviews} avis clients</span>
+              <span className="text-gray-600">·</span>
+              <span className="text-xs text-gray-600 font-medium">{profile.total_reviews} avis clients</span>
             </div>
-            <div className="flex items-center gap-1.5 mt-1.5 text-xs text-white/80 font-medium">
-              <VehicleIcon className="w-3.5 h-3.5 text-white/90" />
+            <div className="flex items-center gap-1.5 mt-1.5 text-xs text-gray-600 font-medium">
+              <VehicleIcon className="w-3.5 h-3.5 text-gray-600" />
               <span>{profile.vehicle_type}</span>
               {profile.vehicle_details && (
-                <span className="text-white/60 truncate"> ({profile.vehicle_details})</span>
+                <span className="text-gray-600 truncate"> ({profile.vehicle_details})</span>
               )}
             </div>
           </div>

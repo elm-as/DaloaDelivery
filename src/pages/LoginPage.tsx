@@ -72,44 +72,44 @@ export default function LoginPage() {
     <div className="min-h-screen bg-grey-50 flex items-center justify-center p-4 py-8">
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
         {/* LEFT PANEL: Desktop Delivery Value Proposition */}
-        <div className="hidden lg:flex flex-col justify-between bg-gradient-to-br from-primary to-primary-700 rounded-3xl p-10 text-white min-h-[500px] relative overflow-hidden shadow-xl">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/3 blur-2xl" />
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/3 blur-xl" />
+        <div className="hidden lg:flex flex-col justify-between bg-[#FFF4E6] rounded-3xl p-10 text-gray-900 min-h-[500px] relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-white rounded-full -translate-y-1/2 translate-x-1/3 blur-2xl hidden" />
+          <div className="absolute bottom-0 left-0 w-48 h-48 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/3 blur-xl hidden" />
 
           <div className="relative z-10">
             <div className="flex items-center gap-3 mb-8">
               <div className="w-12 h-12 bg-white rounded-2xl p-2 shadow-md flex items-center justify-center">
                 <LogIn className="w-6 h-6 text-primary" />
               </div>
-              <span className="text-2xl font-black tracking-tight text-white">DaloaDelivery</span>
+              <span className="text-2xl font-black tracking-tight text-gray-900">DaloaDelivery</span>
             </div>
 
-            <h2 className="text-3xl font-black leading-tight text-white mb-4">
+            <h2 className="text-3xl font-black leading-tight text-gray-900 mb-4">
               Livrez & Gagnez en toute liberté à Daloa.
             </h2>
-            <p className="text-white/80 text-sm leading-relaxed mb-8">
+            <p className="text-gray-600 text-sm leading-relaxed mb-8">
               Accédez à vos livraisons assignées, suivez vos gains quotidiens et validez les livraisons par OTP en toute sécurité.
             </p>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/10">
-                <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-bold text-white text-lg">💰</div>
+              <div className="flex items-center gap-3 bg-white backdrop-blur-md p-3.5 rounded-2xl border border-[#FFE0B2]">
+                <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center font-bold text-gray-900 text-lg">💰</div>
                 <div>
-                  <h4 className="font-bold text-sm text-white">Rémunération Transparente</h4>
-                  <p className="text-xs text-white/80">Reversement direct de vos frais de livraison sur Wave ou MTN.</p>
+                  <h4 className="font-bold text-sm text-gray-900">Rémunération Transparente</h4>
+                  <p className="text-xs text-gray-600">Reversement direct de vos frais de livraison sur Wave ou MTN.</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/10">
-                <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-bold text-white text-lg">🛡️</div>
+              <div className="flex items-center gap-3 bg-white backdrop-blur-md p-3.5 rounded-2xl border border-[#FFE0B2]">
+                <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center font-bold text-gray-900 text-lg">🛡️</div>
                 <div>
-                  <h4 className="font-bold text-sm text-white">Sécurité Couvre-Feu (22h30)</h4>
-                  <p className="text-xs text-white/80">Courses suspendues la nuit pour protéger les livreurs et les colis.</p>
+                  <h4 className="font-bold text-sm text-gray-900">Sécurité Couvre-Feu (22h30)</h4>
+                  <p className="text-xs text-gray-600">Courses suspendues la nuit pour protéger les livreurs et les colis.</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="relative z-10 pt-6 border-t border-white/15 flex items-center justify-between text-xs text-white/70 font-medium">
+          <div className="relative z-10 pt-6 border-t border-[#FFE0B2] flex items-center justify-between text-xs text-gray-600 font-medium">
             <span>© 2026 DaloaDelivery, ElmasCore</span>
             <span>Support Livreurs: +225 01 00 00 00</span>
           </div>
