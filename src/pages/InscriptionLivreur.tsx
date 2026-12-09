@@ -11,6 +11,7 @@ import { AuthStep } from '../components/registration/AuthStep';
 import { PersonalInfoStep } from '../components/registration/PersonalInfoStep';
 import { ServiceInfoStep } from '../components/registration/ServiceInfoStep';
 import { RegistrationZonesModal } from '../components/registration/RegistrationZonesModal';
+import { RegistrationIntro } from '../components/registration/RegistrationIntro';
 import {
   type RegistrationFormData,
   initialRegistrationFormData,
@@ -20,6 +21,8 @@ export default function InscriptionLivreur() {
   const navigate = useNavigate();
   const { user, userProfile, loading: authLoading } = useSupabase();
   const [step, setStep] = useState(1);
+  // Page « Devenir livreur » (gains et temps) avant le formulaire.
+  const [showIntro, setShowIntro] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -206,26 +209,34 @@ export default function InscriptionLivreur() {
     );
   }
 
+  if (showIntro && step === 1) {
+    return (
+      <div className="min-h-screen bg-[#F8F9FA] pb-20">
+        <RegistrationIntro
+          onStart={() => setShowIntro(false)}
+          onLogin={() => navigate('/login')}
+          skipAccount={isLoggedIn}
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-grey-50 pb-20">
-      {/* Header avec jauge d'étapes */}
-      <div className="bg-primary px-4 pt-6 pb-20 rounded-b-[40px] shadow-sm relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
-        <div className="relative z-10 flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-primary-100 block mb-0.5">
-              Rejoindre la flotte
-            </span>
-            <h1 className="text-2xl font-black text-white">Devenir livreur</h1>
-          </div>
-          <div className="bg-white/20 px-3.5 py-1.5 rounded-full backdrop-blur-sm flex items-center gap-2 text-xs font-black text-white border border-white/15">
-            <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
-            Étape {step}/{totalSteps}
-          </div>
+    <div className="min-h-screen bg-[#F8F9FA] pb-20">
+      {/* En-tête clair avec l'étape en cours */}
+      <div className="mx-auto flex max-w-lg items-center justify-between px-4 pt-6 pb-4">
+        <div>
+          <p className="text-xs font-semibold text-gray-500">Devenir livreur</p>
+          <h1 className="text-2xl font-extrabold text-gray-900">Étape {step} sur {totalSteps}</h1>
+        </div>
+        <div className="flex w-28 gap-1" aria-hidden="true">
+          {Array.from({ length: totalSteps }).map((_, i) => (
+            <span key={i} className={`h-1.5 flex-1 rounded-full ${i < step ? 'bg-[#FF9800]' : 'bg-gray-200'}`} />
+          ))}
         </div>
       </div>
 
-      <div className="px-4 -mt-12 relative z-20 max-w-lg mx-auto">
+      <div className="px-4 relative z-20 max-w-lg mx-auto">
         <AnimatePresence mode="wait">
           {/* Étape 1 : Création de compte (affichée uniquement si non connecté) */}
           {!isLoggedIn && step === 1 && (
@@ -250,10 +261,10 @@ export default function InscriptionLivreur() {
 
         {/* Boutons de navigation */}
         <div className="flex gap-3 mt-6">
-          {step > 1 && (
+          {(
             <button
               type="button"
-              onClick={() => setStep(step - 1)}
+              onClick={() => (step > 1 ? setStep(step - 1) : setShowIntro(true))}
               disabled={submitting}
               className="flex-1 py-4 bg-white text-grey-900 rounded-2xl font-bold shadow-sm border border-grey-100 flex items-center justify-center gap-2 active:scale-95 transition-transform"
             >
