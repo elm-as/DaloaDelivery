@@ -96,7 +96,7 @@ export default function AffiliationsPage() {
                           className="w-12 h-12 rounded-xl object-cover border border-amber-200 flex-shrink-0"
                         />
                       ) : (
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-white font-bold text-lg flex items-center justify-center flex-shrink-0 shadow-sm">
+                        <div className="w-12 h-12 rounded-xl bg-[#FF9800] text-white font-bold text-lg flex items-center justify-center flex-shrink-0 shadow-sm">
                           {(seller?.shop_name || seller?.full_name || 'V')[0].toUpperCase()}
                         </div>
                       )}
@@ -181,7 +181,7 @@ export default function AffiliationsPage() {
                           className="w-12 h-12 rounded-xl object-cover border border-grey-200 flex-shrink-0 shadow-xs"
                         />
                       ) : (
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-white font-bold flex items-center justify-center text-lg flex-shrink-0 shadow-xs">
+                        <div className="w-12 h-12 rounded-xl bg-[#FF9800] text-white font-bold flex items-center justify-center text-lg flex-shrink-0 shadow-xs">
                           {(seller?.shop_name || seller?.full_name || 'V')[0].toUpperCase()}
                         </div>
                       )}

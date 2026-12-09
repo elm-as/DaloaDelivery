@@ -107,7 +107,7 @@ export default function LivreurDetailPage() {
 
             {/* Security Verification Badge */}
             {livreur.is_verified ? (
-              <div className="bg-gradient-to-br from-secondary-50 to-white rounded-3xl p-4 flex items-center gap-3.5 border border-secondary-200/60 shadow-sm">
+              <div className="bg-white rounded-3xl p-4 flex items-center gap-3.5 border border-secondary-200/60 shadow-sm">
                 <div className="w-11 h-11 bg-secondary-100 rounded-2xl flex items-center justify-center flex-shrink-0 text-secondary-600">
                   <Shield className="w-6 h-6" />
                 </div>

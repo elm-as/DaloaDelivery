@@ -29,7 +29,7 @@ export function LivreurHeaderCard({ livreur }: LivreurHeaderCardProps) {
         className={`px-4 pt-8 pb-12 rounded-b-[36px] lg:rounded-3xl relative overflow-hidden text-white shadow-sm transition-colors ${
           livreur.is_available
             ? 'bg-primary'
-            : 'bg-gradient-to-br from-gray-500 to-gray-600'
+            : 'bg-gray-500'
         }`}
       >
         <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />

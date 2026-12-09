@@ -133,11 +133,11 @@ export default function DashboardCommandes() {
           </div>
           
           <div className="grid grid-cols-2 gap-3">
-            <div className="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/60 rounded-3xl p-4 text-center shadow-sm">
+            <div className="bg-[#FFF4E6] border border-[#FFE0B2] rounded-3xl p-4 text-center shadow-sm">
               <p className="text-3xl font-black text-amber-600 leading-none">{inProgressOrders.length}</p>
               <p className="text-[10px] font-black text-amber-800 uppercase tracking-wider mt-1.5">En cours de livraison</p>
             </div>
-            <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/60 rounded-3xl p-4 text-center shadow-sm">
+            <div className="bg-emerald-50 border border-emerald-200/60 rounded-3xl p-4 text-center shadow-sm">
               <p className="text-3xl font-black text-emerald-600 leading-none">{deliveredOrders.length}</p>
               <p className="text-[10px] font-black text-emerald-800 uppercase tracking-wider mt-1.5">Courses terminées</p>
             </div>
