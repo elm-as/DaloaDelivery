@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Navigation, AlertTriangle, Moon, ShieldCheck, MapPin, Package, RotateCcw, Clock } from 'lucide-react';
+import { Phone, Navigation, AlertTriangle, Moon, ShieldCheck, Package, RotateCcw, Clock } from 'lucide-react';
 import { LoadingSpinner } from '../ui/LoadingSpinner';
 import { isCurfewActive } from '../../utils/security';
 import type { DeliveryRequest } from '../../services/deliveryOrderService';
@@ -61,199 +61,135 @@ export const CourseControlPanel: React.FC<CourseControlPanelProps> = ({
   );
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between pb-4 border-b border-grey-100">
-        <div>
-          <span className="text-xs font-bold text-grey-400 uppercase tracking-wider block mb-1">
-            Statut de la course
-          </span>
-          <h2 className="text-xl font-black text-grey-900">
-            {COURSE_STATUS_LABELS[order.status] ?? 'Course en attente'}
-          </h2>
+    <div className="space-y-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[13px] text-gray-500">Course #{order.id.slice(0, 6).toUpperCase()}</p>
+          <h2 className="text-xl font-extrabold text-gray-900">{COURSE_STATUS_LABELS[order.status] ?? 'Course en attente'}</h2>
         </div>
-
-        <div className="text-right">
-          <span className="text-xs font-bold text-grey-400 uppercase tracking-wider block mb-1">
-            Gains livreur
-          </span>
-          <div className="px-3.5 py-1.5 bg-primary-50 text-primary border border-primary-100 rounded-xl font-mono font-extrabold text-base tabular-nums">
-            {netEarnings.toLocaleString('fr-FR')} FCFA <span className="text-xs font-bold font-sans">net</span>
-          </div>
-        </div>
+        <span className="shrink-0 rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-bold tabular-nums text-emerald-700">
+          +{netEarnings.toLocaleString('fr-FR')} F
+        </span>
       </div>
-
-      {order.items_summary && !order.is_express && (
-        <div className="flex items-start gap-2.5 rounded-2xl border border-grey-200 bg-grey-50 px-3.5 py-2.5 text-xs text-grey-800">
-          <Package className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-          <div>
-            <span className="font-bold text-grey-500 uppercase tracking-wider block text-[10px]">
-              Contenu de la commande
-            </span>
-            <span className="font-semibold text-grey-900">{order.items_summary}</span>
-          </div>
-        </div>
-      )}
-
       <CourseV2Sections
         order={order}
         isLiveTracking={isLiveTracking}
         onOrderUpdated={onOrderUpdated || (() => {})}
       />
 
-      <div className="relative pl-6 border-l-2 border-grey-200 space-y-7 py-2">
-        <div className="relative">
-          <div
-            className={`absolute -left-[31px] w-5 h-5 rounded-full border-4 border-white ${
-              isAccepted ? 'bg-primary ring-4 ring-primary-100' : 'bg-grey-300'
-            }`}
-          />
+      {(() => {
+        const cash = order.payment_method === 'cod' && order.total_amount ? Number(order.total_amount) : 0;
+        const btn = 'flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-900 hover:bg-gray-50';
+        const primary = 'flex h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-[#FF9800] text-base font-bold text-white hover:bg-[#FB8C00] disabled:opacity-60';
+        const shop = order.shop_name || order.seller_name || (order.is_express ? order.sender_name : null) || 'Vendeur';
+        const client = (order.is_express ? order.recipient_name : order.buyer_name) || 'Client';
+        const clientPhone = order.is_express ? order.recipient_phone : order.buyer_phone;
+        const shopPhone = order.is_express ? order.sender_phone || order.seller_phone : order.seller_phone;
 
-          <div className="flex items-center gap-2 mb-1.5">
-            {order.seller_avatar ? (
-              <img
-                src={order.seller_avatar}
-                alt={order.seller_name || 'Vendeur'}
-                className="w-7 h-7 rounded-full object-cover border border-grey-200 shrink-0"
-              />
-            ) : (
-              <div className="w-7 h-7 rounded-full bg-primary-100 text-primary text-xs font-bold flex items-center justify-center border border-primary-200 shrink-0">
-                {(order.seller_name || 'V')[0].toUpperCase()}
+        // Avant d'accepter et après la course : les deux points du trajet.
+        if (!isAccepted && !isInTransit) {
+          return (
+            <div className="space-y-3">
+              <div className="rounded-2xl border border-gray-200 bg-white p-4">
+                <p className="text-xs font-bold tracking-wide text-gray-500">RÉCUPÉRER</p>
+                <p className="text-[15px] font-semibold text-gray-900">{shop}</p>
+                <p className="text-[13px] text-gray-600">{order.pickup_location}</p>
+                <p className="mt-3 text-xs font-bold tracking-wide text-gray-500">LIVRER</p>
+                <p className="text-[15px] font-semibold text-gray-900">{order.dropoff_location}</p>
+                {cash > 0 && (
+                  <p className="mt-3 text-[13px] text-gray-700">
+                    Espèces à encaisser : <span className="font-bold tabular-nums">{cash.toLocaleString('fr-FR')} F</span>
+                  </p>
+                )}
               </div>
-            )}
-            <div>
-              <span className="text-xs font-bold text-grey-900 block">
-                {order.seller_name || order.shop_name || 'Boutique Partenaire'}
-              </span>
-              <span className="text-[10px] text-grey-400 block font-medium">
-                {order.is_express ? "Point de départ expéditeur" : 'Point de retrait marchand'}
-              </span>
+              {isAwaitingPickup &&
+                (curfew ? (
+                  <div className="rounded-2xl border border-[#FFE0B2] bg-[#FFF4E6] p-4 text-center">
+                    <p className="flex items-center justify-center gap-2 text-sm font-bold text-[#E65100]">
+                      <Moon className="h-4 w-4" /> Pause de nuit (22 h 30 à 5 h 30)
+                    </p>
+                    <p className="mt-1 text-[13px] text-gray-700">Les nouvelles courses reprennent à 5 h 30.</p>
+                  </div>
+                ) : (
+                  <button onClick={onAccept} disabled={actionLoading} className={primary}>
+                    {actionLoading ? <LoadingSpinner size="sm" /> : 'Accepter la course'}
+                  </button>
+                ))}
             </div>
+          );
+        }
 
-            {order.seller_phone && (
-              <a
-                href={`tel:${order.seller_phone}`}
-                className="ml-auto inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1 rounded-full transition border border-emerald-200"
-              >
-                <Phone className="w-3.5 h-3.5" />
-                Appeler
-              </a>
-            )}
-          </div>
-
-          <p className="text-xs font-bold text-grey-500 uppercase tracking-wider mb-0.5 mt-2 flex items-center gap-1">
-            <MapPin className="w-3 h-3 text-grey-400" />
-            {order.is_express ? 'Adresse expéditeur' : 'Adresse vendeur'}
-          </p>
-          <p className="font-bold text-grey-900 text-sm">{order.pickup_location}</p>
-        </div>
-
-        <div className="relative">
-          <div
-            className={`absolute -left-[31px] w-5 h-5 rounded-full border-4 border-white ${
-              isInTransit ? 'bg-secondary ring-4 ring-secondary-100' : 'bg-grey-300'
-            }`}
-          />
-
-          <p className="text-xs font-bold text-grey-500 uppercase tracking-wider mb-0.5 flex items-center gap-1">
-            <MapPin className="w-3 h-3 text-grey-400" />
-            Destination destinataire
-          </p>
-          <p className="font-bold text-grey-900 text-sm">{order.dropoff_location}</p>
-          <div className="mt-2 inline-flex items-center gap-1 text-[11px] text-primary font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            Remise sécurisée au destinataire
-          </div>
-        </div>
-      </div>
-
-      <div className="pt-2 space-y-3">
-        {isAwaitingPickup && (
-          curfew ? (
-            <div className="relative overflow-hidden bg-[#FFF4E6] rounded-2xl p-4 text-center border border-[#FFE0B2] text-gray-900 shadow-sm">
-              <div className="flex items-center justify-center gap-2 mb-1.5 text-[#E65100]">
-                <Moon className="w-4 h-4" />
-                <span className="font-black text-xs uppercase tracking-wider">Couvre-feu Actif (22h30 à 05h30)</span>
-              </div>
-              <p className="text-xs text-gray-600 font-medium leading-relaxed">
-                L'acceptation des nouvelles courses est suspendue la nuit à Daloa pour votre sécurité. Reprise dès 05h30.
+        return (
+          <div className="space-y-3">
+            <div className="rounded-2xl border border-gray-200 bg-white p-4">
+              <p className="text-xs font-bold tracking-wide text-[#E65100]">
+                {isAccepted ? (order.is_express ? 'RÉCUPÉRER LE COLIS' : 'RÉCUPÉRER CHEZ LE VENDEUR') : 'LIVRER LE CLIENT'}
               </p>
-            </div>
-          ) : (
-            <button
-              onClick={onAccept}
-              disabled={actionLoading}
-              className="w-full h-14 bg-primary hover:bg-primary-600 text-white rounded-2xl font-black text-base active:scale-98 transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
-            >
-              {actionLoading ? <LoadingSpinner size="sm" /> : 'Accepter cette course'}
-            </button>
-          )
-        )}
+              <p className="mt-0.5 text-lg font-extrabold text-gray-900">{isAccepted ? shop : client}</p>
+              <p className="text-[13px] text-gray-600">{isAccepted ? order.pickup_location : order.dropoff_location}</p>
+              {isAccepted && order.items_summary && !order.is_express && (
+                <p className="mt-1 flex items-start gap-1.5 text-[13px] text-gray-700">
+                  <Package className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E65100]" /> À récupérer : {order.items_summary}
+                </p>
+              )}
 
-        {isAccepted && (
-          <>
-            <div className="flex items-center gap-2 px-3 py-2 bg-amber-50 border border-amber-200 rounded-xl text-[11px] font-bold text-amber-800">
-              <Clock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-              <span>Retrait chez le vendeur sous 3h30 max (remise en ligne auto au-delà)</span>
+              {isInTransit && cash > 0 && (
+                <div className="mt-3 rounded-xl border border-[#FFE0B2] bg-[#FFF4E6] p-3">
+                  <p className="text-[13px] text-gray-700">Encaisser en espèces</p>
+                  <p className="text-2xl font-black tabular-nums text-gray-900">{cash.toLocaleString('fr-FR')} F</p>
+                  <p className="text-xs text-gray-600">Laissez le client vérifier avant de prendre l’argent.</p>
+                </div>
+              )}
+
+              <div className="mt-3 flex gap-2">
+                {(isAccepted ? shopPhone : clientPhone) && (
+                  <a href={`tel:${isAccepted ? shopPhone : clientPhone}`} className={btn}>
+                    <Phone className="h-4 w-4 text-emerald-700" /> Appeler
+                  </a>
+                )}
+                <button type="button" onClick={onOpenNavigation} className={btn}>
+                  <Navigation className="h-4 w-4 text-[#E65100]" /> GPS
+                </button>
+              </div>
             </div>
-            <button
-              onClick={onOpenNavigation}
-              className="w-full h-13 bg-white border border-gray-200 hover:bg-gray-50 text-gray-900 rounded-2xl font-bold text-sm active:scale-98 transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <Navigation className="w-4 h-4 text-primary" />
-              Naviguer vers le point de retrait (GPS)
-            </button>
-            {!hasPendingGroupedStops && (
-              <button
-                onClick={onPickupClick}
-                disabled={actionLoading}
-                className="w-full h-14 bg-primary hover:bg-primary-600 text-white rounded-2xl font-black text-base active:scale-98 transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
-              >
-                {actionLoading ? <LoadingSpinner size="sm" /> : "J'ai récupéré le colis (OTP Retrait)"}
+
+            {isAccepted && !hasPendingGroupedStops && (
+              <button onClick={onPickupClick} disabled={actionLoading} className={primary}>
+                {actionLoading ? <LoadingSpinner size="sm" /> : 'Je suis arrivé : code du vendeur'}
               </button>
             )}
-            {onReleaseCourse && (
-              <button
-                onClick={onReleaseCourse}
-                disabled={actionLoading}
-                className="w-full py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 rounded-2xl font-bold text-xs active:scale-98 transition flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5 text-amber-700" />
-                Se désister / Remettre la course en ligne
+            {isInTransit && (
+              <button onClick={onDeliveryClick} disabled={actionLoading} className={primary}>
+                {actionLoading ? <LoadingSpinner size="sm" /> : cash > 0 ? 'Argent reçu : code du client' : 'Code du client'}
               </button>
             )}
-          </>
-        )}
 
-        {isInTransit && (
-          <>
-            <button
-              onClick={onOpenNavigation}
-              className="w-full h-13 bg-white border border-gray-200 hover:bg-gray-50 text-gray-900 rounded-2xl font-bold text-sm active:scale-98 transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <Navigation className="w-4 h-4 text-[#0066CC]" />
-              Naviguer vers le client (GPS)
-            </button>
-            <button
-              onClick={onDeliveryClick}
-              disabled={actionLoading}
-              className="w-full h-14 bg-secondary hover:bg-secondary-600 text-white rounded-2xl font-black text-base active:scale-98 transition shadow-sm flex items-center justify-center gap-2 cursor-pointer"
-            >
-              {actionLoading ? <LoadingSpinner size="sm" /> : 'Confirmer la livraison'}
-            </button>
-          </>
-        )}
+            {isAccepted && (
+              <p className="flex items-center justify-center gap-1.5 text-xs text-gray-500">
+                <Clock className="h-3.5 w-3.5" /> Récupérez sous 3 h 30, sinon la course est remise en ligne.
+              </p>
+            )}
+            {isInTransit && (
+              <p className="flex items-center justify-center gap-1.5 text-xs text-gray-500">
+                <ShieldCheck className="h-3.5 w-3.5" /> Le client vous donne son code une fois le colis vérifié.
+              </p>
+            )}
 
-        {isActive && (
-          <button
-            onClick={onReportDispute}
-            disabled={actionLoading}
-            className="w-full py-3 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 rounded-2xl font-bold text-xs active:scale-98 transition flex items-center justify-center gap-2 cursor-pointer mt-2"
-          >
-            <AlertTriangle className="w-4 h-4 text-red-500" />
-            Signaler un problème ou litige sur la course
-          </button>
-        )}
-      </div>
+            <div className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+              {isActive && (
+                <button onClick={onReportDispute} disabled={actionLoading} className="flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-red-700">
+                  <AlertTriangle className="h-4 w-4" /> Signaler un problème
+                </button>
+              )}
+              {isAccepted && onReleaseCourse && (
+                <button onClick={onReleaseCourse} disabled={actionLoading} className="flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-gray-600">
+                  <RotateCcw className="h-4 w-4" /> Se désister
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, MapPin } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { deliveryOrderService, type DeliveryRequest } from '../services/deliveryOrderService';
 import { deliveryPersonService } from '../services/deliveryPersonService';
@@ -226,19 +226,15 @@ export default function CourseDetailPage() {
             </button>
             <div>
               <h1 className="text-base font-extrabold text-grey-900 flex items-center gap-2">
-                <span>Mission de Livraison</span>
+                <span>Course</span>
                 <span className="font-mono text-xs px-2.5 py-0.5 rounded-md bg-grey-100 text-grey-700 font-bold tabular-nums">
                   #{order.id.slice(0, 8).toUpperCase()}
                 </span>
               </h1>
-              <p className="text-xs text-grey-400">DaloaDelivery • Réseau de coursiers express</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-grey-500 font-medium">
-            <MapPin className="w-4 h-4 text-primary" />
-            Zone Daloa intra-muros
-          </div>
+          <span />
         </header>
 
         <main className="flex-1 grid grid-cols-12 gap-6 p-6 overflow-hidden max-w-7xl mx-auto w-full">
