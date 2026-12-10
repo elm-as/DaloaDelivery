@@ -7,6 +7,7 @@ import {
   Navigation, RefreshCw, LogOut
 } from 'lucide-react';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
+import { FestiveGreetingCard } from '../components/livreur/FestiveGreetingCard';
 import { DeliveryMap } from '../components/ui/DeliveryMap';
 import { supabase } from '../lib/supabase';
 import { deliveryPersonService } from '../services/deliveryPersonService';
@@ -387,6 +388,7 @@ export default function DashboardLivreur() {
       </div>
 
       <div className="px-4 pt-4 space-y-4 max-w-4xl mx-auto">
+        <FestiveGreetingCard firstName={profile.name.split(' ')[0]} />
         {(!profile.payout_network || !profile.payout_number) && (
           <button
             type="button"
