@@ -82,8 +82,9 @@ export const CourseControlPanel: React.FC<CourseControlPanelProps> = ({
         const btn = 'flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-900 hover:bg-gray-50';
         const primary = 'flex h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-[#FF9800] text-base font-bold text-white hover:bg-[#FB8C00] disabled:opacity-60';
         const shop = order.shop_name || order.seller_name || (order.is_express ? order.sender_name : null) || 'Vendeur';
-        const client = (order.is_express ? order.recipient_name : order.buyer_name) || 'Client';
-        const clientPhone = order.is_express ? order.recipient_phone : order.buyer_phone;
+        // Express ou cadeau : le destinataire, sinon l'acheteur.
+        const client = order.recipient_name || order.buyer_name || 'Client';
+        const clientPhone = order.recipient_phone || order.buyer_phone;
         const shopPhone = order.is_express ? order.sender_phone || order.seller_phone : order.seller_phone;
 
         // Avant d'accepter et après la course : les deux points du trajet.
@@ -123,7 +124,7 @@ export const CourseControlPanel: React.FC<CourseControlPanelProps> = ({
           <div className="space-y-3">
             <div className="rounded-2xl border border-gray-200 bg-white p-4">
               <p className="text-xs font-bold tracking-wide text-[#E65100]">
-                {isAccepted ? (order.is_express ? 'RÉCUPÉRER LE COLIS' : 'RÉCUPÉRER CHEZ LE VENDEUR') : 'LIVRER LE CLIENT'}
+                {isAccepted ? (order.is_express ? 'RÉCUPÉRER LE COLIS' : 'RÉCUPÉRER CHEZ LE VENDEUR') : order.is_gift ? 'LIVRER LE CADEAU' : 'LIVRER LE CLIENT'}
               </p>
               <p className="mt-0.5 text-lg font-extrabold text-gray-900">{isAccepted ? shop : client}</p>
               <p className="text-[13px] text-gray-600">{isAccepted ? order.pickup_location : order.dropoff_location}</p>
@@ -131,6 +132,13 @@ export const CourseControlPanel: React.FC<CourseControlPanelProps> = ({
                 <p className="mt-1 flex items-start gap-1.5 text-[13px] text-gray-700">
                   <Package className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E65100]" /> À récupérer : {order.items_summary}
                 </p>
+              )}
+
+              {order.is_gift && (
+                <div className="mt-3 rounded-xl border border-[#FFE0B2] bg-[#FFF4E6] p-3">
+                  <p className="text-[14px] font-bold text-gray-900">🎁 C’est un cadeau pour {client}</p>
+                  <p className="text-[13px] text-gray-700">Déjà payé. Ne parlez pas du prix. Appelez {client}, pas l’acheteur.</p>
+                </div>
               )}
 
               {isInTransit && cash > 0 && (

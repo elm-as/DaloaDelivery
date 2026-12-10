@@ -44,6 +44,8 @@ export interface DeliveryRequest {
   dropoff_lat?: number;
   dropoff_lng?: number;
   is_express?: boolean;
+  /** Cadeau (« Offrir ») : livré au destinataire, déjà payé, ne pas parler du prix. */
+  is_gift?: boolean;
   package_description?: string | null;
   package_type?: string | null;
   sender_name?: string | null;
@@ -89,7 +91,7 @@ const ASSIGNMENT_WITH_ORDER_SELECT = `
   grouped_stops, created_at, accepted_at, delivered_at,
   orders (
     buyer_id, listing_id, seller_id, delivery_address, delivery_fee,
-    delivery_lat, delivery_lng, payment_method, total_amount, quantity,
+    delivery_lat, delivery_lng, payment_method, total_amount, quantity, is_gift,
     listings:listing_id(title, photos),
     order_items(id, quantity, listings:listing_id(title))
   )
@@ -131,8 +133,9 @@ function mapAssignmentToRequest(
     seller_phone: isExpress ? (assignment.sender_phone || sellerInfo?.phone) : sellerInfo?.phone,
     seller_avatar: sellerInfo?.avatarUrl,
     shop_name: sellerInfo?.shopName,
-    buyer_name: isExpress ? (assignment.recipient_name || buyerInfo?.name) : buyerInfo?.name,
-    buyer_phone: isExpress ? (assignment.recipient_phone || buyerInfo?.phone) : buyerInfo?.phone,
+    // Express ou cadeau : on livre et on appelle le destinataire, pas l'acheteur.
+    buyer_name: assignment.recipient_name || buyerInfo?.name,
+    buyer_phone: assignment.recipient_phone || buyerInfo?.phone,
     payment_method: order.payment_method,
     total_amount: order.total_amount,
     items_summary: buildItemsSummary(order),
@@ -150,6 +153,7 @@ function mapAssignmentToRequest(
     dropoff_lat: order.delivery_lat || undefined,
     dropoff_lng: order.delivery_lng || undefined,
     is_express: isExpress,
+    is_gift: Boolean(order.is_gift),
     package_description: assignment.package_description || null,
     package_type: assignment.package_type || null,
     sender_name: assignment.sender_name || null,
