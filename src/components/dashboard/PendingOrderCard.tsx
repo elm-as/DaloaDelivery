@@ -28,6 +28,11 @@ export const PendingOrderCard = ({
             <span>Commande Privée (Vendeur Affilié)</span>
           </div>
         )}
+        {(order as any).package_type === 'food' && (
+          <div className="mb-3 px-3 py-1.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
+            Repas, à livrer vite
+          </div>
+        )}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 bg-primary-50 rounded-xl flex items-center justify-center">
