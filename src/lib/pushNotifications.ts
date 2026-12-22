@@ -6,8 +6,8 @@ import { supabase } from './supabase';
  * Le service worker (`public/service-worker.js`) sait déjà afficher une
  * notification `push` ; il manquait l'abonnement : aucun livreur web n'avait de
  * ligne dans `push_subscriptions`, donc rien ne pouvait lui être envoyé quand
- * l'onglet était fermé. Les alertes existantes (`useDriverCourseNotifications`)
- * ne fonctionnent que tant que la page est ouverte.
+ * l'onglet était fermé. La veille `CourseAlertWatcher` ne fonctionne que tant
+ * que la page est ouverte.
  *
  * La clé VAPID publique doit être celle du serveur d'envoi (Railway), sinon les
  * abonnements produits ici sont inutilisables.
@@ -39,12 +39,87 @@ export function isPushSupported(): boolean {
 }
 
 /**
+ * - active : ce téléphone recevra les courses ; off : il reste à autoriser ;
+ * - blocked : refusé dans le navigateur ; install : iPhone, icône à ajouter d'abord ;
+ * - unsupported : navigateur sans notifications (navigateur intégré à WhatsApp par exemple).
+ */
+export type PushState = 'active' | 'off' | 'blocked' | 'install' | 'unsupported';
+
+const isIOS = () =>
+  /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+const isStandalone = () =>
+  window.matchMedia('(display-mode: standalone)').matches ||
+  (navigator as Navigator & { standalone?: boolean }).standalone === true;
+
+export async function getPushState(): Promise<PushState> {
+  if (!isPushSupported()) return isIOS() && !isStandalone() ? 'install' : 'unsupported';
+  if (Notification.permission === 'denied') return 'blocked';
+  if (Notification.permission !== 'granted') return 'off';
+  const registration = await navigator.serviceWorker.getRegistration();
+  const subscription = await registration?.pushManager.getSubscription();
+  return subscription ? 'active' : 'off';
+}
+
+/** À appeler depuis un appui : la demande d'autorisation est refusée sans geste. */
+export const enableDeliveryWebPush = (userId: string) => registerDeliveryWebPush(userId);
+
+/** Au chargement : remet l'abonnement à jour si l'autorisation existe déjà, sans rien demander. */
+export async function refreshDeliveryWebPush(userId: string): Promise<void> {
+  if (isPushSupported() && Notification.permission === 'granted') await registerDeliveryWebPush(userId);
+}
+
+/**
+ * Essai d'alerte. Le serveur l'envoie quelques secondes plus tard, le temps de
+ * verrouiller l'écran. S'il ne répond pas, une notification locale vérifie au
+ * moins l'affichage.
+ */
+export async function sendTestAlert(): Promise<'server' | 'local' | 'failed'> {
+  try {
+    const { data } = await supabase.auth.getSession();
+    const response = await fetch(`${PUSH_API_URL}/push/test`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${data.session?.access_token ?? ''}`,
+      },
+      body: JSON.stringify({ app_type: 'delivery' }),
+    });
+    if (response.ok) return 'server';
+    if (response.status === 429) return 'failed';
+  } catch {
+    // Serveur injoignable : essai local ci-dessous.
+  }
+  try {
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (!registration) return 'failed';
+    await registration.showNotification('Alerte d’essai', {
+      body: 'Vos notifications s’affichent bien.',
+      icon: '/android-chrome-192x192.png',
+      badge: '/notification-badge.png',
+      tag: 'delivery-test',
+      data: { url: '/dashboard/alertes' },
+    });
+    return 'local';
+  } catch {
+    return 'failed';
+  }
+}
+
+async function readyRegistration(): Promise<ServiceWorkerRegistration> {
+  return Promise.race([
+    navigator.serviceWorker.ready,
+    new Promise<never>((_, reject) => window.setTimeout(() => reject(new Error('Service worker absent')), 8000)),
+  ]);
+}
+
+/**
  * Abonne le navigateur et enregistre le jeton en base via le serveur Railway
  * (qui écrit avec la clé service_role, donc sans buter sur les RLS).
  *
  * Retourne `true` si un jeton actif existe en base à la sortie.
  */
-export async function registerDeliveryWebPush(userId: string): Promise<boolean> {
+async function registerDeliveryWebPush(userId: string): Promise<boolean> {
   if (!userId || !isPushSupported()) return false;
 
   try {
@@ -58,7 +133,7 @@ export async function registerDeliveryWebPush(userId: string): Promise<boolean> 
       return false;
     }
 
-    const registration = await navigator.serviceWorker.ready;
+    const registration = await readyRegistration();
     let subscription = await registration.pushManager.getSubscription();
 
     // Un abonnement signé avec une ancienne clé VAPID est rejeté à l'envoi :
@@ -120,7 +195,6 @@ export async function registerDeliveryWebPush(userId: string): Promise<boolean> 
       return false;
     }
 
-    console.log('[Push Livreur] Jeton enregistré pour', userId);
     return true;
   } catch (err) {
     console.error('[Push Livreur] Échec de l’abonnement:', err);

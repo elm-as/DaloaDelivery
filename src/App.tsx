@@ -17,6 +17,7 @@ import MentionsLegalesPage from './pages/MentionsLegalesPage';
 import CourseDetailPage from './pages/CourseDetailPage';
 import PayoutSetupPage from './pages/PayoutSetupPage';
 import VerificationPage from './pages/VerificationPage';
+import AlertesPage from './pages/AlertesPage';
 import AffiliationsPage from './pages/AffiliationsPage';
 import BannedPage from './pages/BannedPage';
 import MaintenancePage from './pages/MaintenancePage';
@@ -75,6 +76,7 @@ export default function App() {
         <Route path="/dashboard/profil" element={<DashboardProfil />} />
         <Route path="/dashboard/profil/payout" element={<PayoutSetupPage />} />
         <Route path="/dashboard/profil/verification" element={<VerificationPage />} />
+        <Route path="/dashboard/alertes" element={<AlertesPage />} />
         <Route path="/affiliations" element={<AffiliationsPage />} />
         <Route path="/dashboard/commandes" element={<DashboardCommandes />} />
         <Route path="/livraisons" element={<Navigate to="/dashboard/commandes" replace />} />

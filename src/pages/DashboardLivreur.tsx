@@ -1,10 +1,10 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Star, User, ToggleLeft, ToggleRight, AlertTriangle,
   MapPin, Package, Clock, ChevronRight, Moon,
-  Navigation, RefreshCw, LogOut
+  Navigation, RefreshCw, LogOut, BellRing, ShieldCheck
 } from 'lucide-react';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { FestiveGreetingCard } from '../components/livreur/FestiveGreetingCard';
@@ -13,13 +13,13 @@ import { supabase } from '../lib/supabase';
 import { deliveryPersonService } from '../services/deliveryPersonService';
 import { deliveryOrderService, type DeliveryRequest } from '../services/deliveryOrderService';
 import { useSupabase } from '../hooks/useSupabase';
-import { useDriverCourseNotifications } from '../hooks/useDriverCourseNotifications';
-import { registerDeliveryWebPush } from '../lib/pushNotifications';
+import { enableDeliveryWebPush, getPushState, type PushState } from '../lib/pushNotifications';
+import { DRIVER_COURSES_CHANGED, DRIVER_STATUS_CHANGED } from '../lib/driverEvents';
 import type { DeliveryPerson } from '../types/livreur';
 import toast from 'react-hot-toast';
 import { isCurfewActive } from '../utils/security';
 import { friendlyError } from '../lib/messages';
-import { getNetAmount } from '../lib/formatUtils';
+import { formatPrice, getNetAmount } from '../lib/formatUtils';
 import { distanceKm, driverGainFor, runMinutes } from '../lib/pricing';
 
 const GOAL_KEY = 'driver_daily_goal';
@@ -35,20 +35,6 @@ export default function DashboardLivreur() {
   const { user, userProfile, loading: authLoading } = useSupabase();
   const [profile, setProfile] = useState<DeliveryPerson | null>(null);
 
-  // Activate real-time PWA Push, Audio Synth Beep & Vibration alerts for new available courses
-  useDriverCourseNotifications({
-    isAvailable: !!profile?.is_available,
-    driverZone: profile?.coverage_zones,
-  });
-  /* Création du jeton push à la connexion : tant qu'un livreur n'a pas de ligne
-     dans `push_subscriptions`, aucune course ne peut lui être poussée hors de
-     l'onglet ouvert. Déclenché une seule fois par profil livreur chargé. */
-  const pushRegisteredRef = useRef(false);
-  useEffect(() => {
-    if (!user?.id || !profile?.id || pushRegisteredRef.current) return;
-    pushRegisteredRef.current = true;
-    registerDeliveryWebPush(user.id).catch(() => undefined);
-  }, [user?.id, profile?.id]);
 
   const [pendingOrders, setPendingOrders] = useState<DeliveryRequest[]>([]);
   const [todayEarnings, setTodayEarnings] = useState(0);
@@ -60,7 +46,7 @@ export default function DashboardLivreur() {
   const [locating, setLocating] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [activeTab, setActiveTab] = useState<'commandes' | 'map'>('commandes');
-  const pendingOrderIdsRef = useRef<Set<string>>(new Set());
+  const [pushState, setPushState] = useState<PushState | null>(null);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -116,30 +102,6 @@ export default function DashboardLivreur() {
 
       setPendingOrders(sortedOrders);
 
-      // Alert with beep and vibration on new order if online
-      const newOrders = sortedOrders.filter(o => !pendingOrderIdsRef.current.has(o.id));
-      if (pendingOrderIdsRef.current.size > 0 && newOrders.length > 0 && profileData.is_available) {
-        // Dual-tone Synth Beep (HTML5 Web Audio API)
-        try {
-          const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.15);
-          gain.gain.setValueAtTime(0.15, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
-          osc.start(ctx.currentTime);
-          osc.stop(ctx.currentTime + 0.35);
-        } catch (e) {
-          console.error("Audio beep failed:", e);
-        }
-        navigator.vibrate?.([200, 100, 200]);
-      }
-      pendingOrderIdsRef.current = new Set(sortedOrders.map(o => o.id));
-
       const delivered = myOrders.filter(o => o.status === 'delivered');
 
 
@@ -181,6 +143,20 @@ export default function DashboardLivreur() {
     };
   }, [profile?.is_available, fetchData]);
 
+  const refreshPushState = useCallback(() => {
+    void getPushState().then(setPushState);
+  }, []);
+
+  useEffect(() => {
+    refreshPushState();
+    window.addEventListener('focus', refreshPushState);
+    window.addEventListener(DRIVER_COURSES_CHANGED, fetchData);
+    return () => {
+      window.removeEventListener('focus', refreshPushState);
+      window.removeEventListener(DRIVER_COURSES_CHANGED, fetchData);
+    };
+  }, [refreshPushState, fetchData]);
+
   const handleRefresh = () => {
     setRefreshing(true);
     fetchData();
@@ -189,10 +165,16 @@ export default function DashboardLivreur() {
   const handleToggleAvailability = async () => {
     if (!profile) return;
     setToggling(true);
+    // Se mettre en ligne, c'est vouloir des courses : l'autorisation se demande ici,
+    // dans le geste, seul moment où le navigateur accepte de la montrer.
+    if (!profile.is_available && pushState === 'off' && user) {
+      void enableDeliveryWebPush(user.id).then(refreshPushState);
+    }
     try {
       const updated = await deliveryPersonService.toggleAvailability(profile.id, !profile.is_available);
       setProfile(updated);
-      toast.success(updated.is_available ? 'Vous êtes en ligne ! 🟢' : 'Vous êtes hors ligne');
+      window.dispatchEvent(new Event(DRIVER_STATUS_CHANGED));
+      toast.success(updated.is_available ? 'Vous êtes en ligne' : 'Vous êtes hors ligne');
     } catch {
       toast.error('Erreur lors du changement de disponibilité');
     } finally {
@@ -402,6 +384,35 @@ export default function DashboardLivreur() {
         )}
 
 
+        {!profile.is_verified && (
+          <button
+            type="button"
+            onClick={() => navigate('/dashboard/profil/verification')}
+            className="w-full flex items-center gap-3 rounded-2xl border border-[#FFE0B2] bg-[#FFF4E6] px-4 py-3 text-left"
+          >
+            <ShieldCheck className="w-5 h-5 shrink-0 text-[#E65100]" />
+            <span className="flex-1 text-sm text-gray-800">
+              <strong className="block text-gray-900">Dossier pas encore validé</strong>
+              Vous recevrez et accepterez des courses après la validation. Vérifiez que votre pièce est bien envoyée.
+            </span>
+            <ChevronRight className="w-4 h-4 shrink-0 text-[#E65100]" />
+          </button>
+        )}
+        {profile.is_verified && pushState && pushState !== 'active' && (
+          <button
+            type="button"
+            onClick={() => navigate('/dashboard/alertes')}
+            className="w-full flex items-center gap-3 rounded-2xl border border-[#FFE0B2] bg-[#FFF4E6] px-4 py-3 text-left"
+          >
+            <BellRing className="w-5 h-5 shrink-0 text-[#E65100]" />
+            <span className="flex-1 text-sm text-gray-800">
+              <strong className="block text-gray-900">Activez les alertes de courses</strong>
+              Votre téléphone sonnera même quand cette page est fermée.
+            </span>
+            <ChevronRight className="w-4 h-4 shrink-0 text-[#E65100]" />
+          </button>
+        )}
+
         {/* Gains, note et GPS sur une seule bande */}
         <div className="grid grid-cols-3 divide-x divide-gray-100 rounded-2xl border border-gray-100 bg-white">
           <button type="button" onClick={() => navigate('/dashboard/gains')} className="px-3 py-3 text-left hover:bg-gray-50 rounded-l-2xl">
@@ -543,7 +554,13 @@ export default function DashboardLivreur() {
                         </div>
                         <h3 className="font-black text-gray-900 text-base mb-1">Pas de course pour l’instant</h3>
                         <p className="text-xs text-gray-500 max-w-sm mx-auto leading-relaxed">
-                          On vous prévient dès qu’une arrive.
+                          {!profile.is_verified
+                            ? 'Les courses arrivent après la validation de votre dossier.'
+                            : !profile.is_available
+                              ? 'Passez en ligne pour recevoir les courses.'
+                              : pushState === 'active'
+                                ? 'Votre téléphone sonne dès qu’une arrive.'
+                                : 'Gardez cette page ouverte, ou activez les alertes.'}
                         </p>
                         <button
                           onClick={handleRefresh}
@@ -642,7 +659,7 @@ export default function DashboardLivreur() {
                                 onClick={(e) => { e.stopPropagation(); handleAcceptOrder(order.id); }}
                                 className="w-full py-3 bg-primary hover:bg-primary-600 text-white rounded-2xl text-xs sm:text-sm font-black active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm"
                               >
-                                Accepter pour {getNetAmount(order.proposed_price)} FCFA net
+                                Accepter pour {formatPrice(getNetAmount(order.proposed_price))}
                                 <ChevronRight className="w-4 h-4" />
                               </button>
                             </div>

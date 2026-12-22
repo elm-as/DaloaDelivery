@@ -55,9 +55,9 @@ export function getStatusIcon(status: string): LucideIcon {
   return icons[status] || Clock;
 }
 
-// Formatage prix FCFA avec séparateur de milliers
+// Prix affiché partout de la même façon : « 38 500 F », sans coupure de ligne.
 export function formatPrice(amount: number): string {
-  return Math.round(amount).toLocaleString('fr-FR') + ' FCFA';
+  return Math.round(amount).toLocaleString('fr-FR').replace(/\s/g, '\u00A0') + '\u00A0F';
 }
 
 // Part du livreur : prix − arrondi(prix × 10 %), exactement comme le versement

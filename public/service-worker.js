@@ -110,7 +110,8 @@ self.addEventListener('push', (event) => {
 
   const options = {
     body: data.body || 'Une nouvelle course est disponible à Daloa !',
-    icon: data.icon || '/android-chrome-192x192.png',
+    // L'icône envoyée par le serveur est un fichier de DaloaMarket, absent de ce site.
+    icon: '/android-chrome-192x192.png',
     // Silhouette blanche sur fond transparent, seule forme lisible par Android.
     badge: '/notification-badge.png',
     data: { url: data.url || '/dashboard' },
@@ -118,8 +119,10 @@ self.addEventListener('push', (event) => {
     vibrate: [500, 200, 500, 200, 500],
     tag: data.tag || 'daloadelivery-course-alert',
     renotify: true,
+    // L'alerte reste affichée tant que le livreur n'a pas répondu.
+    requireInteraction: (data.tag || '').startsWith('delivery-'),
     actions: [
-      { action: 'open', title: '⚡ Voir la course' },
+      { action: 'open', title: 'Voir la course' },
       { action: 'dismiss', title: 'Fermer' },
     ],
   };
@@ -140,9 +143,11 @@ self.addEventListener('notificationclick', (event) => {
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
       for (const client of clientList) {
         if (client.url.includes(self.location.origin) && 'focus' in client) {
-          client.focus();
-          client.navigate(urlToOpen);
-          return;
+          // Page pas encore prise en charge par ce service worker : on ouvre un nouvel onglet.
+          return client
+            .focus()
+            .then(() => client.navigate(urlToOpen))
+            .catch(() => self.clients.openWindow(urlToOpen));
         }
       }
       return self.clients.openWindow(urlToOpen);

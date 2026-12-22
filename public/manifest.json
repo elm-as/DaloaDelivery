@@ -3,11 +3,11 @@
   "name": "DaloaDelivery : Service de Livraison à Daloa",
   "short_name": "DaloaDelivery",
   "description": "Trouvez un livreur fiable ou gérez vos courses de livraison à Daloa (Côte d'Ivoire).",
-  "start_url": "/",
+  "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#FF6B00",
-  "theme_color": "#FF6B00",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FF9800",
   "orientation": "portrait",
   "categories": ["business", "food", "logistics"],
   "icons": [
@@ -30,6 +30,12 @@
     }
   ],
   "shortcuts": [
+    {
+      "name": "Alertes de courses",
+      "short_name": "Alertes",
+      "description": "Régler les alertes de nouvelles courses",
+      "url": "/dashboard/alertes"
+    },
     {
       "name": "Annuaire des livreurs",
       "short_name": "Livreurs",

@@ -3,6 +3,7 @@ import { AppBar } from './AppBar';
 import { BottomNavBar } from './BottomNavBar';
 import { InstallPrompt } from '../InstallPrompt';
 import { FooterDelivery } from './FooterDelivery';
+import { CourseAlertWatcher } from '../livreur/CourseAlertWatcher';
 
 export function Layout() {
   const location = useLocation();
@@ -31,6 +32,7 @@ export function Layout() {
       <FooterDelivery />
       {!hideBottomNav && <BottomNavBar />}
       <InstallPrompt />
+      <CourseAlertWatcher />
     </div>
   );
 }

@@ -270,7 +270,7 @@ export default function DeliveryVerificationModal({
                   <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
                     <p className="font-bold">Encaissement espèces à la remise</p>
                     <p className="mt-0.5">
-                      Encaissez {(groupItems.length ? keptAmount : cashAmount).toLocaleString('fr-FR')} FCFA auprès du destinataire.
+                      Encaissez {(groupItems.length ? keptAmount : cashAmount).toLocaleString('fr-FR')} F auprès du destinataire.
                     </p>
                   </div>
                 )}

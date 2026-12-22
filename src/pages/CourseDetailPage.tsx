@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase';
 import { deliveryOrderService, type DeliveryRequest } from '../services/deliveryOrderService';
 import { deliveryPersonService } from '../services/deliveryPersonService';
 import { useSupabase } from '../hooks/useSupabase';
+import { useWakeLock } from '../hooks/useWakeLock';
 import toast from 'react-hot-toast';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { friendlyError } from '../lib/messages';
@@ -25,6 +26,9 @@ export default function CourseDetailPage() {
   const [pickupModalOpen, setPickupModalOpen] = useState(false);
   const [deliveryModalOpen, setDeliveryModalOpen] = useState(false);
   const [isLiveTracking, setIsLiveTracking] = useState(false);
+
+  // Écran éteint, le site ne peut plus envoyer la position : on le garde allumé pendant la course.
+  useWakeLock(!!order && ['accepted', 'picked_up', 'in_transit'].includes(order.status));
 
   const fetchOrder = useCallback(async () => {
     if (!id) return;

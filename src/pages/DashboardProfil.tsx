@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   User, Star, MapPin, Phone, Mail, Shield, Camera,
   ChevronRight, LogOut, Bike, Car, Truck,
-  Wallet, TrendingUp, Users
+  Wallet, TrendingUp, Users, BellRing
 } from 'lucide-react';
 import { ZonesModal, ProfileModal, PhoneModal } from '../components/profile/ProfileModals';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
@@ -193,6 +193,12 @@ export default function DashboardProfil() {
       action: () => openModal('zones'),
     },
     {
+      icon: BellRing,
+      label: 'Alertes de courses',
+      subtitle: 'Notifications, sonnerie et écran allumé',
+      action: () => navigate('/dashboard/alertes'),
+    },
+    {
       icon: Wallet,
       label: 'Moyen de réception des fonds',
       subtitle: profile.payout_network ? `${profile.payout_network.replace('-ci', '').toUpperCase()} - ${profile.payout_number}` : 'Non défini',
@@ -201,7 +207,7 @@ export default function DashboardProfil() {
     {
       icon: TrendingUp,
       label: 'Historique des gains',
-      subtitle: `${totalEarnings.toLocaleString('fr-FR')} FCFA cumulés (net)`,
+      subtitle: `${totalEarnings.toLocaleString('fr-FR')} F cumulés (net)`,
       action: () => setShowEarningsModal(true),
     },
     {

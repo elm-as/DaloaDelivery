@@ -57,7 +57,7 @@ export const PendingOrderCard = ({
           </div>
           <div className="bg-primary text-white px-3 py-2 rounded-xl text-center">
             <span className="text-lg font-black leading-none block">{netAmount}</span>
-            <span className="text-[9px] font-bold opacity-80 uppercase">FCFA net</span>
+            <span className="text-[9px] font-bold opacity-80 uppercase">F net</span>
           </div>
         </div>
 
@@ -109,7 +109,7 @@ export const PendingOrderCard = ({
           onClick={(e) => { e.stopPropagation(); handleAcceptOrder(order.id); }}
           className="w-full py-3.5 bg-primary text-white rounded-xl text-sm font-bold active:scale-[0.97] transition-transform flex items-center justify-center gap-2"
         >
-          Accepter pour {netAmount} FCFA net
+          Accepter pour {netAmount} F net
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>

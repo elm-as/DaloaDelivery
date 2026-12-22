@@ -182,7 +182,7 @@ export function DeliveryMap({ livreurs, orders = [], className = '' }: DeliveryM
             <Marker key={order.id} position={[lat, lng]} icon={orderIcon}>
               <Popup>
                 <div className="p-1">
-                  <div className="font-semibold text-grey-900">Commande {getNetAmount(order.proposed_price)} FCFA net</div>
+                  <div className="font-semibold text-grey-900">Commande {getNetAmount(order.proposed_price)} F net</div>
                   <div className="text-xs text-grey-600 mb-1">De: {order.pickup_location}</div>
                   <div className="text-xs text-grey-600">À: {order.dropoff_location}</div>
                 </div>
