@@ -20,7 +20,7 @@ export const reviewService = {
 
     // 1. Vérifier si l'utilisateur est le livreur lui-même (interdiction d'auto-évaluation)
     const { data: driverRecord } = await supabase
-      .from('delivery_persons')
+      .from('delivery_persons_directory')
       .select('user_id')
       .eq('id', deliveryPersonId)
       .maybeSingle();
@@ -134,7 +134,7 @@ export const reviewService = {
 
   async getAverageRating(deliveryPersonId: string) {
     const { data, error } = await supabase
-      .from('delivery_persons')
+      .from('delivery_persons_directory')
       .select('rating, total_reviews')
       .eq('id', deliveryPersonId)
       .single();

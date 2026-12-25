@@ -211,7 +211,7 @@ export function AppBar() {
   return (
     <>
       <header className="bg-white sticky top-0 z-40 border-b border-grey-100">
-        <FestiveGarland />
+        {isHome && <FestiveGarland />}
         <div className="flex items-center justify-between h-14 px-4 max-w-6xl mx-auto">
           {/* Left side */}
           <div className="flex items-center gap-3 min-w-0">
