@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Clock, MapPin, Store, Wallet } from 'lucide-react';
 import { DRIVER_COMMISSION_RATE, driverGainFor, runMinutes } from '../../lib/pricing';
 
@@ -77,6 +78,9 @@ export function RegistrationIntro({ onStart, onLogin, skipAccount }: { onStart: 
       <button type="button" onClick={onStart} className="h-[54px] w-full rounded-2xl bg-[#FF9800] text-base font-bold text-white active:scale-[0.99]">
         Devenir livreur
       </button>
+      <Link to="/essai" className="flex h-[54px] w-full items-center justify-center rounded-2xl border border-gray-200 bg-white text-base font-semibold text-gray-900 hover:bg-gray-50">
+        Essayer une course{skipAccount ? '' : ', sans compte'}
+      </Link>
       {!skipAccount && (
         <button type="button" onClick={onLogin} className="h-11 w-full text-sm font-semibold text-[#E65100]">
           J’ai déjà un compte

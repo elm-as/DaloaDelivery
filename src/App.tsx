@@ -18,6 +18,7 @@ import CourseDetailPage from './pages/CourseDetailPage';
 import PayoutSetupPage from './pages/PayoutSetupPage';
 import VerificationPage from './pages/VerificationPage';
 import AlertesPage from './pages/AlertesPage';
+import EssaiPage from './pages/EssaiPage';
 import AffiliationsPage from './pages/AffiliationsPage';
 import BannedPage from './pages/BannedPage';
 import MaintenancePage from './pages/MaintenancePage';
@@ -81,6 +82,7 @@ export default function App() {
         <Route path="/dashboard/commandes" element={<DashboardCommandes />} />
         <Route path="/livraisons" element={<Navigate to="/dashboard/commandes" replace />} />
         <Route path="/course/:id" element={<CourseDetailPage />} />
+        <Route path="/essai" element={<EssaiPage />} />
         
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/banned" element={<BannedPage />} />

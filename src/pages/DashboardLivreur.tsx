@@ -501,6 +501,9 @@ export default function DashboardLivreur() {
                 <p className="text-xs text-gray-600 font-medium leading-relaxed max-w-md mx-auto">
                   Les courses reprennent à 5 h 30.
                 </p>
+                <button onClick={() => navigate('/essai')} className="mt-3 min-h-[44px] px-5 text-sm font-semibold text-[#E65100]">
+                  Faire une course d’essai
+                </button>
               </div>
             </div>
           ) : (
@@ -562,6 +565,12 @@ export default function DashboardLivreur() {
                                 ? 'Votre téléphone sonne dès qu’une arrive.'
                                 : 'Gardez cette page ouverte, ou activez les alertes.'}
                         </p>
+                        <button
+                          onClick={() => navigate('/essai')}
+                          className="mt-4 mr-2 min-h-[44px] rounded-xl bg-[#FF9800] px-5 text-sm font-bold text-white hover:bg-[#FB8C00]"
+                        >
+                          Faire une course d’essai
+                        </button>
                         <button
                           onClick={handleRefresh}
                           className="mt-4 px-5 py-2.5 bg-gray-100 hover:bg-gray-200/70 text-gray-800 rounded-xl text-xs font-bold active:scale-95 transition-all inline-flex items-center gap-2"

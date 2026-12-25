@@ -17,11 +17,12 @@ export function Layout() {
     location.pathname === '/terms' ||
     location.pathname === '/privacy' ||
     location.pathname === '/mentions-legales' ||
+    location.pathname === '/essai' ||
     location.pathname.startsWith('/livreur/') ||
     location.pathname.startsWith('/course/');
 
   // Pages where we hide the AppBar (like the fullscreen map view)
-  const hideAppBar = location.pathname.startsWith('/course/');
+  const hideAppBar = location.pathname === '/essai' || location.pathname.startsWith('/course/');
 
   return (
     <div className="flex flex-col min-h-screen bg-grey-50">
