@@ -89,7 +89,7 @@ export default function PickupVerificationModal({
                     <Phone className="w-4 h-4 text-green-600" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[10px] font-bold text-green-500 uppercase tracking-wider">Vendeur à contacter</p>
+                    <p className="text-[11px] font-bold text-green-500 uppercase tracking-wider">Vendeur à contacter</p>
                     <a href={`tel:${sellerPhone}`} className="text-[15px] font-bold text-green-800 hover:underline">
                       {sellerPhone}
                     </a>

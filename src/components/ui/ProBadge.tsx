@@ -19,9 +19,9 @@ export interface ProBadgeProps {
 }
 
 const SIZES: Record<ProBadgeSize, { box: string; iconSize: number; dotSize: number }> = {
-  xs: { box: 'h-[18px] gap-1 px-1.5 text-[9px]', iconSize: 11, dotSize: 15 },
-  sm: { box: 'h-[22px] gap-1.5 px-2 text-[10.5px]', iconSize: 13, dotSize: 18 },
-  md: { box: 'h-[26px] gap-1.5 px-2.5 text-[11.5px]', iconSize: 15, dotSize: 22 },
+  xs: { box: 'h-[18px] gap-1 px-1.5 text-[10px]', iconSize: 11, dotSize: 15 },
+  sm: { box: 'h-[22px] gap-1.5 px-2 text-[11px]', iconSize: 13, dotSize: 18 },
+  md: { box: 'h-[26px] gap-1.5 px-2.5 text-[12px]', iconSize: 15, dotSize: 22 },
 };
 
 const cx = (...parts: (string | false | undefined)[]) => parts.filter(Boolean).join(' ');

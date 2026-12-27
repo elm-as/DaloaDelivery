@@ -6,6 +6,7 @@ import { SupabaseProvider } from './contexts/SupabaseContext';
 import App from './App';
 import { ErrorBoundary } from './components/layout/ErrorBoundary';
 import StatusPill from './components/layout/StatusPill';
+import '@fontsource-variable/figtree/index.css';
 import 'leaflet/dist/leaflet.css';
 import './index.css';
 

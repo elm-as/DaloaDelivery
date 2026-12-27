@@ -63,7 +63,7 @@ export const EarningsModal = ({
                       </div>
                       <div className="text-right">
                         <p className="text-lg font-black text-success">{net} F</p>
-                        <p className="text-[10px] font-bold text-success/70 uppercase">net</p>
+                        <p className="text-[11px] font-bold text-success/70 uppercase">net</p>
                       </div>
                     </div>
                   );

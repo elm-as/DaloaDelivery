@@ -137,7 +137,7 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
             <Radio className="h-4 w-4 text-emerald-600 animate-pulse" />
             <span>Position GPS partagée en temps réel avec le client</span>
           </div>
-          <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-black text-white uppercase">
+          <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] font-black text-white uppercase">
             Live
           </span>
         </div>
@@ -147,7 +147,7 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
       {order.is_express && (
         <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-3.5 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 px-2.5 py-0.5 text-[10px] font-black text-white uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 px-2.5 py-0.5 text-[11px] font-black text-white uppercase">
               <Zap className="h-3 w-3" /> Course Express Directe
             </span>
             <span className="text-[11px] font-bold text-amber-900">
@@ -216,11 +216,11 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
                         </a>
                       )}
                       {isPicked ? (
-                        <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2 py-1 text-[10px] font-black text-emerald-700">
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2 py-1 text-[11px] font-black text-emerald-700">
                           <CheckCircle2 className="h-3 w-3" /> Récupéré
                         </span>
                       ) : isRemoved ? (
-                        <span className="inline-flex items-center rounded-lg bg-gray-100 px-2 py-1 text-[10px] font-black text-gray-500">
+                        <span className="inline-flex items-center rounded-lg bg-gray-100 px-2 py-1 text-[11px] font-black text-gray-500">
                           Retirée
                         </span>
                       ) : null}

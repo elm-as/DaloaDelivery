@@ -139,7 +139,7 @@ export const InstallPrompt: React.FC = () => {
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <h4 className="font-black text-sm text-gray-900 leading-tight">DaloaDelivery</h4>
-                    <span className="bg-[#FF9800]/20 text-[#FF9800] text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-[#FF9800]/30">
+                    <span className="bg-[#FF9800]/20 text-[#FF9800] text-[11px] font-bold px-1.5 py-0.5 rounded-full border border-[#FF9800]/30">
                       Livreur
                     </span>
                   </div>

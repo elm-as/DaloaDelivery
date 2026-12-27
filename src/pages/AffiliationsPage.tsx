@@ -190,7 +190,7 @@ export default function AffiliationsPage() {
                           {seller?.shop_name || seller?.full_name || 'Vendeur Pro'}
                         </h3>
                         <p className="text-xs text-grey-500 mt-0.5">{seller?.phone}</p>
-                        <span className="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-800">
+                        <span className="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-green-100 text-green-800">
                           ✓ Partenaire affilié
                         </span>
                       </div>

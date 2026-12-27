@@ -72,7 +72,7 @@ export default function HomePage() {
         
         <div className="relative z-10 max-w-4xl mx-auto flex justify-between items-start">
           <div>
-            <div className="inline-flex items-center gap-1.5 bg-white backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider text-gray-900 mb-2">
+            <div className="inline-flex items-center gap-1.5 bg-white backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider text-gray-900 mb-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               Service Express Daloa
             </div>
@@ -219,7 +219,7 @@ export default function HomePage() {
                               <span>{livreur.rating.toFixed(1)}</span>
                             </div>
                           ) : (
-                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-gray-100 text-gray-600">
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-gray-100 text-gray-600">
                               Nouveau
                             </span>
                           )}
@@ -296,7 +296,7 @@ export default function HomePage() {
             <Truck className="w-36 h-36 -mb-8 -mr-8 text-[#E65100]" />
           </div>
           <div className="relative z-10">
-            <div className="inline-block bg-white text-[#E65100] px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider mb-2 border border-[#FFE0B2]">
+            <div className="inline-block bg-white text-[#E65100] px-2 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider mb-2 border border-[#FFE0B2]">
               Opportunité
             </div>
             <h3 className="font-black text-base sm:text-lg mb-1 text-gray-900">Vous êtes coursier à Daloa ?</h3>

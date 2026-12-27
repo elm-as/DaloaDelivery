@@ -114,7 +114,7 @@ export function LivreurHeaderCard({ livreur }: LivreurHeaderCardProps) {
                 <span>Nouveau</span>
               </div>
             )}
-            <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider mt-0.5">
+            <p className="text-[11px] text-gray-500 font-bold uppercase tracking-wider mt-0.5">
               {livreur.total_reviews > 0 ? 'Note' : '0 avis'}
             </p>
           </motion.div>
@@ -128,7 +128,7 @@ export function LivreurHeaderCard({ livreur }: LivreurHeaderCardProps) {
             <p className="text-xl font-black text-[#0066CC] leading-tight tabular-nums">
               {livreur.total_reviews}
             </p>
-            <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider mt-0.5">Avis</p>
+            <p className="text-[11px] text-gray-500 font-bold uppercase tracking-wider mt-0.5">Avis</p>
           </motion.div>
 
           <motion.div
@@ -140,7 +140,7 @@ export function LivreurHeaderCard({ livreur }: LivreurHeaderCardProps) {
             <p className="text-xl font-black text-primary leading-tight tabular-nums">
               {livreur.total_deliveries || 0}
             </p>
-            <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider mt-0.5">Courses</p>
+            <p className="text-[11px] text-gray-500 font-bold uppercase tracking-wider mt-0.5">Courses</p>
           </motion.div>
         </div>
       </div>

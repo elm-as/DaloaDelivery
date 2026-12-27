@@ -306,7 +306,7 @@ export default function DashboardProfil() {
             className="bg-white rounded-3xl p-4 text-center shadow-sm border border-gray-100 flex flex-col items-center justify-center"
           >
             <p className="text-2xl font-black text-primary leading-none">{profile.rating.toFixed(1)}</p>
-            <p className="text-[10px] text-gray-500 font-bold mt-1 uppercase tracking-wider">Note globale</p>
+            <p className="text-[11px] text-gray-500 font-bold mt-1 uppercase tracking-wider">Note globale</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -315,7 +315,7 @@ export default function DashboardProfil() {
             className="bg-white rounded-3xl p-4 text-center shadow-sm border border-gray-100 flex flex-col items-center justify-center"
           >
             <p className="text-2xl font-black text-gray-900 leading-none">{deliveredOrders.length}</p>
-            <p className="text-[10px] text-gray-500 font-bold mt-1 uppercase tracking-wider">Livraisons</p>
+            <p className="text-[11px] text-gray-500 font-bold mt-1 uppercase tracking-wider">Livraisons</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -324,7 +324,7 @@ export default function DashboardProfil() {
             className="bg-white rounded-3xl p-4 text-center shadow-sm border border-gray-100 flex flex-col items-center justify-center"
           >
             <p className="text-2xl font-black text-emerald-600 leading-none">{profile.coverage_zones.length}</p>
-            <p className="text-[10px] text-gray-500 font-bold mt-1 uppercase tracking-wider">Quartiers</p>
+            <p className="text-[11px] text-gray-500 font-bold mt-1 uppercase tracking-wider">Quartiers</p>
           </motion.div>
         </div>
       </div>

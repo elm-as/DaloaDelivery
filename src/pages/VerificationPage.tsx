@@ -163,7 +163,7 @@ const VerificationPage: React.FC = () => {
               <FileText className="w-5 h-5 text-emerald-600 flex-shrink-0" />
               <div>
                 <p className="text-xs font-bold text-gray-800">Pièces justificatives</p>
-                <p className="text-[10px] text-emerald-600 font-semibold mt-0.5">Documents vérifiés et validés</p>
+                <p className="text-[11px] text-emerald-600 font-semibold mt-0.5">Documents vérifiés et validés</p>
               </div>
             </div>
           </div>
@@ -398,7 +398,7 @@ const VerificationPage: React.FC = () => {
             </div>
             <div className="space-y-3 text-left">
               <div className="flex items-center gap-2.5">
-                <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${
                   submissionStep === 'uploading' 
                     ? 'bg-primary text-white animate-pulse' 
                     : 'bg-emerald-100 text-emerald-600'
@@ -410,7 +410,7 @@ const VerificationPage: React.FC = () => {
                 </span>
               </div>
               <div className="flex items-center gap-2.5">
-                <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${
                   submissionStep === 'ai_checking' 
                     ? 'bg-primary text-white animate-pulse' 
                     : submissionStep === 'uploading' 
@@ -424,7 +424,7 @@ const VerificationPage: React.FC = () => {
                 </span>
               </div>
               <div className="flex items-center gap-2.5">
-                <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${
                   submissionStep === 'saving' 
                     ? 'bg-primary text-white animate-pulse' 
                     : 'bg-gray-100 text-gray-400'

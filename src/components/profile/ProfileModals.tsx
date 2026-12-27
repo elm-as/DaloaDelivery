@@ -223,7 +223,7 @@ export const PayoutModal = ({ active, onClose, updating, editPayoutNetwork, setE
                     </div>
                     <span className="text-xs font-bold text-grey-800 truncate">{net.label}</span>
                     {isSelected && (
-                      <div className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-primary text-white flex items-center justify-center text-[9px] font-bold">
+                      <div className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-primary text-white flex items-center justify-center text-[10px] font-bold">
                         ✓
                       </div>
                     )}

@@ -135,11 +135,11 @@ export default function DashboardCommandes() {
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-[#FFF4E6] border border-[#FFE0B2] rounded-3xl p-4 text-center shadow-sm">
               <p className="text-3xl font-black text-amber-600 leading-none">{inProgressOrders.length}</p>
-              <p className="text-[10px] font-black text-amber-800 uppercase tracking-wider mt-1.5">En cours de livraison</p>
+              <p className="text-[11px] font-black text-amber-800 uppercase tracking-wider mt-1.5">En cours de livraison</p>
             </div>
             <div className="bg-emerald-50 border border-emerald-200/60 rounded-3xl p-4 text-center shadow-sm">
               <p className="text-3xl font-black text-emerald-600 leading-none">{deliveredOrders.length}</p>
-              <p className="text-[10px] font-black text-emerald-800 uppercase tracking-wider mt-1.5">Courses terminées</p>
+              <p className="text-[11px] font-black text-emerald-800 uppercase tracking-wider mt-1.5">Courses terminées</p>
             </div>
           </div>
         </div>
@@ -164,7 +164,7 @@ export default function DashboardCommandes() {
                 <Icon className="w-4 h-4" />
                 <span>{tab.label}</span>
                 {tab.count > 0 && (
-                  <span className={`text-[10px] font-black px-2 py-0.2 rounded-full ${
+                  <span className={`text-[11px] font-black px-2 py-0.2 rounded-full ${
                     isCurrent ? 'bg-primary text-white' : 'bg-gray-300 text-gray-700'
                   }`}>
                     {tab.count}
@@ -186,7 +186,7 @@ export default function DashboardCommandes() {
                 <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mx-auto mb-3 text-[#E65100] border border-[#FFE0B2]">
                   <Moon className="w-7 h-7" />
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#FFE0B2] text-[#E65100] text-[10px] font-black uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#FFE0B2] text-[#E65100] text-[11px] font-black uppercase tracking-wider mb-2">
                   <span className="w-2 h-2 rounded-full bg-[#FF9800] animate-pulse" />
                   Sécurité Nocturne Active
                 </div>

@@ -68,17 +68,29 @@ export default {
           800: '#92400E',
         },
       },
+      // Mêmes règles que l'app : le gras est rare, donc « bold » vaut 600 et rien ne dépasse 700.
+      fontWeight: {
+        bold: '600',
+        extrabold: '700',
+        black: '700',
+      },
       borderRadius: {
-        'card': '16px',
+        'card': '14px',
+        '2xl': '14px',
+        '3xl': '18px',
       },
       boxShadow: {
+        // Ombres très légères : seules les fenêtres au-dessus de la page (xl, 2xl) en gardent une vraie.
+        'sm': '0 1px 2px rgba(0, 0, 0, 0.04)',
+        'md': '0 1px 3px rgba(0, 0, 0, 0.06)',
+        'lg': '0 2px 10px rgba(0, 0, 0, 0.07)',
         'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
         'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
         'strong': '0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
       },
       fontFamily: {
         sans: [
-          'Inter',
+          'Figtree Variable',
           'SF Pro Display',
           'Roboto',
           'system-ui',

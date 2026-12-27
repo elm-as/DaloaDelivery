@@ -48,7 +48,7 @@ export const PendingOrderCard = ({
                 order.pickup_location?.toLowerCase().includes(z.toLowerCase()) || 
                 order.dropoff_location?.toLowerCase().includes(z.toLowerCase())
               ) && (
-                <div className="mt-1 inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded text-[10px] font-bold">
+                <div className="mt-1 inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded text-[11px] font-bold">
                   <MapPin className="w-3 h-3" />
                   Zone prioritaire
                 </div>
@@ -57,7 +57,7 @@ export const PendingOrderCard = ({
           </div>
           <div className="bg-primary text-white px-3 py-2 rounded-xl text-center">
             <span className="text-lg font-black leading-none block">{netAmount}</span>
-            <span className="text-[9px] font-bold opacity-80 uppercase">F net</span>
+            <span className="text-[10px] font-bold opacity-80 uppercase">F net</span>
           </div>
         </div>
 
@@ -75,7 +75,7 @@ export const PendingOrderCard = ({
                     className="w-6 h-6 rounded-full object-cover border border-grey-200 flex-shrink-0"
                   />
                 ) : (
-                  <div className="w-6 h-6 rounded-full bg-primary-100 text-primary text-[10px] font-bold flex items-center justify-center border border-primary-200 flex-shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-primary-100 text-primary text-[11px] font-bold flex items-center justify-center border border-primary-200 flex-shrink-0">
                     {(order.seller_name || 'V')[0].toUpperCase()}
                   </div>
                 )}
@@ -83,7 +83,7 @@ export const PendingOrderCard = ({
                   {order.seller_name || order.shop_name || 'Vendeur'}
                 </span>
               </div>
-              <p className="text-[10px] font-bold text-grey-400 uppercase tracking-wider">Récupération</p>
+              <p className="text-[11px] font-bold text-grey-400 uppercase tracking-wider">Récupération</p>
               <p className="text-sm font-medium text-grey-900 mt-0.5">{order.pickup_location}</p>
               {order.seller_phone && (
                 <a href={`tel:${order.seller_phone}`} onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 mt-1 text-[12px] font-semibold text-green-600 hover:text-green-800 hover:underline">
@@ -97,7 +97,7 @@ export const PendingOrderCard = ({
           <div className="flex items-start gap-3 relative">
             <div className="w-3 h-3 rounded-full bg-secondary ring-4 ring-white relative z-10 flex-shrink-0 mt-0.5" />
             <div className="flex-1">
-              <p className="text-[10px] font-bold text-grey-400 uppercase tracking-wider">Livraison</p>
+              <p className="text-[11px] font-bold text-grey-400 uppercase tracking-wider">Livraison</p>
               <p className="text-sm font-medium text-grey-900 mt-0.5">{order.dropoff_location}</p>
             </div>
           </div>

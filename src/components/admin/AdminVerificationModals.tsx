@@ -185,7 +185,7 @@ export const AdminVerificationModals = ({
                               <div key={key} className="bg-white/70 rounded-xl p-3 border border-grey-100">
                                 <div className="flex items-center justify-between mb-1">
                                   <span className="text-xs font-bold text-grey-800">{label}</span>
-                                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
+                                  <span className={`text-[11px] font-black px-2 py-0.5 rounded-full ${
                                     prob >= 50 ? 'bg-red-100 text-red-700' : prob >= 20 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'
                                   }`}>
                                     {prob >= 0 ? `${prob}% IA` : 'N/A'}
@@ -196,7 +196,7 @@ export const AdminVerificationModals = ({
                                     <div className={`h-full rounded-full transition-all ${barColor}`} style={{ width: `${Math.max(prob, 2)}%` }} />
                                   </div>
                                 )}
-                                <p className="text-[10px] text-grey-500 leading-relaxed">{result.details}</p>
+                                <p className="text-[11px] text-grey-500 leading-relaxed">{result.details}</p>
                               </div>
                             );
                           })}

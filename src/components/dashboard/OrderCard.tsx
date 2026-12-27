@@ -67,7 +67,7 @@ export const OrderCard = ({ order, idx, handleAcceptOrder, handlePickupVerificat
             <div>
               <p className="text-sm font-black text-gray-900 leading-tight">Course #{order.id.slice(0, 6)}</p>
               <div className="flex items-center gap-2 mt-1">
-                <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${statusColor}`}>
+                <span className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${statusColor}`}>
                   {statusLabel}
                 </span>
                 <span className="text-[11px] text-gray-500 font-medium flex items-center gap-1">
@@ -79,7 +79,7 @@ export const OrderCard = ({ order, idx, handleAcceptOrder, handlePickupVerificat
           </div>
           <div className="bg-primary text-white px-3.5 py-1.5 rounded-2xl text-center shadow-sm">
             <span className="text-base font-black leading-none block">{formatPrice(getNetAmount(order.delivery_price))}</span>
-            <span className="text-[9px] font-bold opacity-90 mt-0.5 uppercase tracking-wider leading-none">Net</span>
+            <span className="text-[10px] font-bold opacity-90 mt-0.5 uppercase tracking-wider leading-none">Net</span>
           </div>
         </div>
 
@@ -89,7 +89,7 @@ export const OrderCard = ({ order, idx, handleAcceptOrder, handlePickupVerificat
           <div className="flex items-start gap-3 relative">
             <div className="w-3 h-3 rounded-full bg-primary ring-4 ring-primary-50 relative z-10 flex-shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
-              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Récupération</p>
+              <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Récupération</p>
               <p className="text-xs sm:text-sm font-semibold text-gray-900 truncate mt-0.5">{order.pickup_location}</p>
               {isPrePickup && order.seller_phone && (
                 <a 
@@ -107,7 +107,7 @@ export const OrderCard = ({ order, idx, handleAcceptOrder, handlePickupVerificat
           <div className="flex items-start gap-3 relative">
             <div className="w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-50 relative z-10 flex-shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
-              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Livraison</p>
+              <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Livraison</p>
               <p className="text-xs sm:text-sm font-semibold text-gray-900 truncate mt-0.5">{order.dropoff_location}</p>
               {isPostPickup && order.buyer_phone && (
                 <a 

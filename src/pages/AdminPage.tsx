@@ -241,25 +241,25 @@ export default function AdminPage() {
     switch (status) {
       case 'approved':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-success-50 text-success-700 rounded-lg text-[10px] font-bold border border-success-100">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-success-50 text-success-700 rounded-lg text-[11px] font-bold border border-success-100">
             <CheckCircle className="w-3 h-3" /> Vérifié
           </span>
         );
       case 'rejected':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-danger-50 text-danger-700 rounded-lg text-[10px] font-bold border border-danger-100">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-danger-50 text-danger-700 rounded-lg text-[11px] font-bold border border-danger-100">
             <XCircle className="w-3 h-3" /> Refusé
           </span>
         );
       case 'pending':
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-warning-50 text-warning-700 rounded-lg text-[10px] font-bold border border-warning-100">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-warning-50 text-warning-700 rounded-lg text-[11px] font-bold border border-warning-100">
             <Clock className="w-3 h-3" /> En attente
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-grey-100 text-grey-500 rounded-lg text-[10px] font-bold">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-grey-100 text-grey-500 rounded-lg text-[11px] font-bold">
             <FileText className="w-3 h-3" /> Aucun doc
           </span>
         );
@@ -375,7 +375,7 @@ export default function AdminPage() {
                 {tab.label}
                 {tab.count > 0 && (
                   <span
-                    className={`absolute -top-1.5 -right-1 min-w-[18px] rounded-full px-1 text-center text-[10px] font-bold leading-[18px] ring-2 ring-grey-50 ${
+                    className={`absolute -top-1.5 -right-1 min-w-[18px] rounded-full px-1 text-center text-[11px] font-bold leading-[18px] ring-2 ring-grey-50 ${
                       selected ? 'bg-grey-900 text-white' : 'bg-primary text-white'
                     }`}
                   >

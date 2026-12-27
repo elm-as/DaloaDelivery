@@ -231,7 +231,7 @@ export default function DeliveryVerificationModal({
                       <Phone className="w-4 h-4 text-[#0066CC]" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[10px] font-bold text-[#0066CC] uppercase tracking-wider">Destinataire à contacter</p>
+                      <p className="text-[11px] font-bold text-[#0066CC] uppercase tracking-wider">Destinataire à contacter</p>
                       <a href={`tel:${buyerPhone}`} className="text-[15px] font-bold text-[#0066CC] hover:underline">
                         {buyerPhone}
                       </a>

@@ -158,7 +158,7 @@ const PayoutSetupPage: React.FC = () => {
                     <span className="text-xs font-bold text-gray-800">{net.label}</span>
                     
                     {isSelected && (
-                      <div className="absolute top-2 right-2 w-4 h-4 bg-primary text-white rounded-full flex items-center justify-center text-[10px] font-bold">
+                      <div className="absolute top-2 right-2 w-4 h-4 bg-primary text-white rounded-full flex items-center justify-center text-[11px] font-bold">
                         ✓
                       </div>
                     )}
@@ -190,7 +190,7 @@ const PayoutSetupPage: React.FC = () => {
             {payoutNumberError && (
               <p className="text-red-500 text-xs mt-1 pl-1 font-semibold">{payoutNumberError}</p>
             )}
-            <p className="text-[10px] text-gray-400 mt-1.5 pl-1">
+            <p className="text-[11px] text-gray-400 mt-1.5 pl-1">
               Entrez votre numéro de compte Mobile Money actif à 10 chiffres.
             </p>
           </div>

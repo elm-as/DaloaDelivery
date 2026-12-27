@@ -87,10 +87,10 @@ export function LivreurCard({ livreur, index = 0 }: LivreurCardProps) {
               <div className="flex items-center gap-0.5 text-amber-600 font-bold tabular-nums">
                 <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
                 <span>{livreur.rating.toFixed(1)}</span>
-                <span className="text-[10px] text-gray-400 font-normal">({livreur.total_reviews})</span>
+                <span className="text-[11px] text-gray-400 font-normal">({livreur.total_reviews})</span>
               </div>
             ) : (
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-gray-100 text-gray-600">
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-gray-100 text-gray-600">
                 Nouveau
               </span>
             )}
@@ -107,7 +107,7 @@ export function LivreurCard({ livreur, index = 0 }: LivreurCardProps) {
             {livreur.coverage_zones && livreur.coverage_zones.length > 0 && (
               <>
                 <span className="hidden xs:inline">·</span>
-                <span className="hidden xs:inline-block px-1.5 py-0.2 bg-gray-100 text-gray-600 text-[10px] rounded-md truncate max-w-[90px]">
+                <span className="hidden xs:inline-block px-1.5 py-0.2 bg-gray-100 text-gray-600 text-[11px] rounded-md truncate max-w-[90px]">
                   {livreur.coverage_zones[0]}
                 </span>
               </>

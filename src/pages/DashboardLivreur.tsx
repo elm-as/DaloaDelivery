@@ -491,7 +491,7 @@ export default function DashboardLivreur() {
                 <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mx-auto mb-3 text-[#E65100] border border-[#FFE0B2]">
                   <Moon className="w-7 h-7" />
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#FFE0B2] text-[#E65100] text-[10px] font-black uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#FFE0B2] text-[#E65100] text-[11px] font-black uppercase tracking-wider mb-2">
                   <span className="w-2 h-2 rounded-full bg-[#FF9800] animate-pulse" />
                   22 h 30 à 5 h 30
                 </div>
@@ -613,17 +613,17 @@ export default function DashboardLivreur() {
                                     <div className="flex flex-wrap items-center gap-1.5">
                                       <p className="font-black text-gray-900 text-sm">Course #{order.id.slice(0, 6)}</p>
                                       {order.is_express && (
-                                        <span className="inline-flex items-center gap-1 bg-orange-500 text-white px-2 py-0.5 rounded-full text-[10px] font-black uppercase">
+                                        <span className="inline-flex items-center gap-1 bg-orange-500 text-white px-2 py-0.5 rounded-full text-[11px] font-black uppercase">
                                           ⚡ Express
                                         </span>
                                       )}
                                       {order.is_grouped && (
-                                        <span className="inline-flex items-center gap-1 bg-[#E5F0FF] text-[#0066CC] px-2 py-0.5 rounded-full text-[10px] font-black border border-blue-200">
+                                        <span className="inline-flex items-center gap-1 bg-[#E5F0FF] text-[#0066CC] px-2 py-0.5 rounded-full text-[11px] font-black border border-blue-200">
                                           📦 Groupée ({order.group_total_stops || 2} arrêts)
                                         </span>
                                       )}
                                       {inDriverZone && (
-                                        <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full text-[10px] font-black border border-amber-200">
+                                        <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full text-[11px] font-black border border-amber-200">
                                           ★ Prioritaire
                                         </span>
                                       )}
@@ -647,7 +647,7 @@ export default function DashboardLivreur() {
                                 <div className="flex items-start gap-3 relative">
                                   <div className="w-3 h-3 rounded-full bg-primary ring-4 ring-primary-50 relative z-10 flex-shrink-0 mt-0.5" />
                                   <div className="flex-1 min-w-0">
-                                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Récupération</p>
+                                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Récupération</p>
                                     <p className="text-xs sm:text-sm font-semibold text-gray-900 truncate mt-0.5">{order.pickup_location}</p>
                                   </div>
                                 </div>
@@ -655,7 +655,7 @@ export default function DashboardLivreur() {
                                 <div className="flex items-start gap-3 relative">
                                   <div className="w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-50 relative z-10 flex-shrink-0 mt-0.5" />
                                   <div className="flex-1 min-w-0">
-                                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Livraison</p>
+                                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Livraison</p>
                                     <p className="text-xs sm:text-sm font-semibold text-gray-900 truncate mt-0.5">{order.dropoff_location}</p>
                                   </div>
                                 </div>

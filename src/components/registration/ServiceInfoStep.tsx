@@ -74,10 +74,10 @@ export const ServiceInfoStep = ({ formData, updateField, setShowZonesModal }: an
           {formData.coverage_zones.length > 0 && (
             <div className="flex flex-wrap gap-1 mt-2">
               {formData.coverage_zones.slice(0, 5).map((z: string) => (
-                <span key={z} className="text-[10px] bg-primary-50 text-primary-700 font-bold px-2 py-1 rounded-md">{z}</span>
+                <span key={z} className="text-[11px] bg-primary-50 text-primary-700 font-bold px-2 py-1 rounded-md">{z}</span>
               ))}
               {formData.coverage_zones.length > 5 && (
-                <span className="text-[10px] bg-grey-100 text-grey-600 font-bold px-2 py-1 rounded-md">+{formData.coverage_zones.length - 5}</span>
+                <span className="text-[11px] bg-grey-100 text-grey-600 font-bold px-2 py-1 rounded-md">+{formData.coverage_zones.length - 5}</span>
               )}
             </div>
           )}
