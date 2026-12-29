@@ -13,6 +13,8 @@ export type HapticKind = keyof typeof PATTERNS;
 
 export function haptic(kind: HapticKind = 'light'): void {
   if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+  // Le navigateur refuse (et le signale en erreur) tant que l'utilisateur n'a rien touché.
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
   try {
     navigator.vibrate(PATTERNS[kind] as number | number[]);
   } catch {

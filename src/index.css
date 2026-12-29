@@ -29,3 +29,21 @@
   margin-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* Zone tactile de 44 px autour d'un petit bouton, sans changer son dessin.
+   Ne pas poser sur un élément en overflow-hidden, ni sur deux boutons collés. */
+:where(.tap-target) {
+  position: relative;
+}
+.tap-target::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+/* La zone tactile ne doit pas créer de défilement vertical dans une rangée défilante. */
+.overflow-x-auto:has(> .tap-target) {
+  overflow-y: hidden;
+}

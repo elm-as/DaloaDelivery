@@ -49,7 +49,7 @@ export function NotificationsSheet({
               </div>
               <button
                 onClick={onClose}
-                className="w-10 h-10 bg-grey-100 rounded-full flex items-center justify-center text-grey-600 active:scale-95 transition-transform"
+                className="tap-target w-10 h-10 bg-grey-100 rounded-full flex items-center justify-center text-grey-600 active:scale-95 transition-transform"
               >
                 <X className="w-6 h-6" />
               </button>

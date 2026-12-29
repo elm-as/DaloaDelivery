@@ -68,6 +68,11 @@ export default {
           800: '#92400E',
         },
       },
+      // Texte et liens orange : #E65100. Le #FF9800 n'est lisible sur fond clair
+      // qu'en aplat de bouton (contraste de 2,2 pour 4,5 demandés).
+      textColor: {
+        primary: { DEFAULT: '#E65100' },
+      },
       // Mêmes règles que l'app : le gras est rare, donc « bold » vaut 600 et rien ne dépasse 700.
       fontWeight: {
         bold: '600',

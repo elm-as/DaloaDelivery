@@ -75,7 +75,7 @@ export default function PickupVerificationModal({
               </div>
               <button
                 onClick={onClose}
-                className="w-10 h-10 bg-grey-50 rounded-full flex items-center justify-center text-grey-500 active:scale-95 transition-transform"
+                className="tap-target w-10 h-10 bg-grey-50 rounded-full flex items-center justify-center text-grey-500 active:scale-95 transition-transform"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -98,10 +98,10 @@ export default function PickupVerificationModal({
               )}
               <form onSubmit={handleOtpSubmit}>
                 <div className="mb-6">
-                  <label className="block text-sm font-bold text-grey-900 mb-2">
+                  <label htmlFor="pickup-verification-modal-1" className="block text-sm font-bold text-grey-900 mb-2">
                     Code OTP du vendeur
                   </label>
-                  <input
+                  <input id="pickup-verification-modal-1"
                     type="text"
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}

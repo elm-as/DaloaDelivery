@@ -70,6 +70,8 @@ export function startRinging() {
 
 export function stopRinging() {
   if (ringTimer !== null) window.clearInterval(ringTimer);
+  // Rien à arrêter si rien ne sonne : le navigateur signalait une erreur à chaque page.
+  if (ringTimer === null) return;
   ringTimer = null;
   navigator.vibrate?.(0);
 }

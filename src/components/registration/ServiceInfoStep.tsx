@@ -84,10 +84,10 @@ export const ServiceInfoStep = ({ formData, updateField, setShowZonesModal }: an
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-grey-900 mb-2 pl-1">
+          <label htmlFor="service-info-step-1" className="block text-sm font-bold text-grey-900 mb-2 pl-1">
             Détails véhicule & Tarifs <span className="font-normal text-grey-400">(opt.)</span>
           </label>
-          <input
+          <input id="service-info-step-1"
             type="text"
             value={formData.vehicle_details}
             onChange={(e) => updateField('vehicle_details', e.target.value)}

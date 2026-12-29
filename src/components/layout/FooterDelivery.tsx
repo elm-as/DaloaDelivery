@@ -36,10 +36,10 @@ export function FooterDelivery() {
           <div>
             <h4 className="text-sm font-bold text-grey-900 mb-3">Écosystème Daloa</h4>
             <ul className="space-y-2 text-sm text-grey-600">
-              <li><a href="https://daloamarket.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">🛍️ DaloaMarket</a></li>
-              <li><a href="https://tuto.daloamarket.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">💡 Centre Tutoriels</a></li>
-              <li><a href="https://docs.daloamarket.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">📖 Documentation & API</a></li>
-              <li><a href="https://status.daloamarket.ci" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">🟢 Statut Système</a></li>
+              <li><a href="https://daloamarket.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">DaloaMarket</a></li>
+              <li><a href="https://tuto.daloamarket.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Centre tutoriels</a></li>
+              <li><a href="https://docs.daloamarket.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Documentation et API</a></li>
+              <li><a href="https://status.daloamarket.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Statut du service</a></li>
             </ul>
           </div>
 
@@ -73,7 +73,7 @@ export function FooterDelivery() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4 text-xs text-grey-400">
+          <div className="flex items-center gap-4 text-xs text-grey-500">
             <p>© {new Date().getFullYear()} ElmasCore, DaloaDelivery. Tous droits réservés.</p>
             <p>Daloa, Côte d'Ivoire</p>
           </div>

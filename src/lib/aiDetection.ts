@@ -1,14 +1,11 @@
+import { supabase } from './supabase';
+
 /**
- * AI Image Detection Service
- * 
- * In PRODUCTION: calls the Netlify Function /.netlify/functions/ai-detect
- *   which proxies to HuggingFace Inference API server-side (no CORS issues).
- * 
- * In DEV: calls HuggingFace directly (may fail due to CORS/DNS).
- *   Falls back gracefully if unavailable.
- * 
- * Model: umm-maybe/AI-image-detector
- * Detects: GAN, Stable Diffusion, Midjourney, DALL-E generated images
+ * Détection d'images générées par IA sur les photos de vérification livreur.
+ *
+ * Passe par la fonction Netlify `analyze-image`, qui garde la clé Hugging Face
+ * côté serveur. En local, il faut `netlify dev` (port 8888). Si l'analyse n'est
+ * pas disponible, le dossier part quand même et l'équipe l'examine à la main.
  */
 
 export interface AIDetectionResult {
@@ -34,84 +31,47 @@ function getEndpoint(): string {
   return '/.netlify/functions/analyze-image';
 }
 
-/**
- * Analyze a single image file for AI generation
- */
+/** Côté le plus long envoyé : le modèle travaille en 224 px, inutile d'envoyer 5 Mo en 3G. */
+const MAX_SIDE = 1024;
+
+async function toSmallDataUrl(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return canvas.toDataURL('image/jpeg', 0.9);
+}
+
+/** Analyse une photo. Ne bloque jamais l'envoi du dossier. */
 async function analyzeImage(file: File): Promise<AIDetectionResult> {
   try {
-    const endpoint = getEndpoint();
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) return fallbackResult('Session expirée : photo à examiner à la main.');
 
-    // Convert file to base64
-    const base64Data = await new Promise<string>((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-
-    let response: Response;
-    try {
-      response = await fetch(endpoint, {
+    const body = JSON.stringify({ imageBase64: await toSmallDataUrl(file) });
+    const send = () =>
+      fetch(getEndpoint(), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ imageBase64: base64Data }),
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body,
+        signal: AbortSignal.timeout(20_000),
       });
-    } catch (err) {
-      // If Netlify function fails (e.g. not running Netlify CLI locally), try HF directly in DEV
-      if (import.meta.env.DEV) {
-        const hfToken = import.meta.env.VITE_HF_TOKEN;
-        if (!hfToken) {
-           console.error('[AI Detection] Fetch error & no token for fallback:', err);
-           return fallbackResult('Erreur réseau. Fonction serverless indisponible et pas de token HF local.');
-        }
-        
-        // Need to convert to array buffer for direct HF call
-        const arrayBuffer = await file.arrayBuffer();
-        try {
-          response = await fetch(
-            'https://api-inference.huggingface.co/models/umm-maybe/AI-image-detector',
-            {
-              method: 'POST',
-              headers: {
-                Authorization: `Bearer ${hfToken}`,
-                'Content-Type': 'application/octet-stream',
-              },
-              body: arrayBuffer,
-            }
-          );
-        } catch (hfErr) {
-           console.error('[AI Detection] Fallback fetch error:', hfErr);
-           return fallbackResult('Erreur réseau. Impossible de contacter le serveur HF.');
-        }
-      } else {
-        console.error('[AI Detection] Fetch error:', err);
-        return fallbackResult('Erreur réseau. Impossible de contacter le serveur de détection.');
-      }
-    }
 
-    if (!response.ok) {
-      if (response.status === 503) {
-        console.warn('[AI Detection] Model loading, waiting 15s…');
-        await new Promise(r => setTimeout(r, 15_000));
-        const retry = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ imageBase64: base64Data }),
-        });
-        if (!retry.ok) {
-          return fallbackResult(`API IA temporairement indisponible (${retry.status}).`);
-        }
-        const retryData = await retry.json();
-        return parseHFResponse(retryData);
-      }
-      return fallbackResult(`Erreur API IA (${response.status}).`);
+    let response = await send();
+    if (response.status === 503) {
+      // Le modèle se réveille : un seul nouvel essai.
+      await new Promise((r) => setTimeout(r, 8_000));
+      response = await send();
     }
-
-    const data = await response.json();
-    return parseHFResponse(data);
+    if (!response.ok) return fallbackResult(`Analyse indisponible (${response.status}) : photo à examiner à la main.`);
+    return parseHFResponse(await response.json());
   } catch (err) {
-    console.error('[AI Detection] Error analyzing image:', err);
-    return fallbackResult("Analyse IA indisponible. L'image sera examinée manuellement.");
+    console.error('[AI Detection]', err);
+    return fallbackResult('Analyse indisponible : photo à examiner à la main.');
   }
 }
 

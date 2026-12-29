@@ -117,14 +117,14 @@ const PayoutSetupPage: React.FC = () => {
         </button>
         <div>
           <h1 className="text-lg font-bold text-gray-900 leading-tight">Moyen de réception</h1>
-          <p className="text-xs text-gray-400">Coordonnées de paiement de vos courses</p>
+          <p className="text-xs text-gray-500">Coordonnées de paiement de vos courses</p>
         </div>
       </div>
 
       <div className="px-4 pt-6">
         <form onSubmit={onSubmit} className="space-y-6">
           <div className="bg-amber-50/50 border border-amber-200/60 rounded-2xl p-4 flex gap-3">
-            <ShieldCheck className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+            <ShieldCheck className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
             <div className="text-xs text-amber-800 leading-relaxed">
               <p className="font-bold">Coordonnées confidentielles</p>
               <p className="mt-0.5">Ces informations sont strictement personnelles et sécurisées. C'est ici que vous recevrez automatiquement les reversements de vos livraisons effectuées sur la plateforme.</p>
@@ -190,7 +190,7 @@ const PayoutSetupPage: React.FC = () => {
             {payoutNumberError && (
               <p className="text-red-500 text-xs mt-1 pl-1 font-semibold">{payoutNumberError}</p>
             )}
-            <p className="text-[11px] text-gray-400 mt-1.5 pl-1">
+            <p className="text-[11px] text-gray-500 mt-1.5 pl-1">
               Entrez votre numéro de compte Mobile Money actif à 10 chiffres.
             </p>
           </div>

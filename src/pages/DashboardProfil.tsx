@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { payoutNetworkLabel } from '../utils/payoutNetwork';
+import { initialAvatar } from '../utils/initialAvatar';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -201,7 +203,7 @@ export default function DashboardProfil() {
     {
       icon: Wallet,
       label: 'Moyen de réception des fonds',
-      subtitle: profile.payout_network ? `${profile.payout_network.replace('-ci', '').toUpperCase()} - ${profile.payout_number}` : 'Non défini',
+      subtitle: profile.payout_network ? `${payoutNetworkLabel(profile.payout_network)}, ${profile.payout_number}` : 'Non défini',
       action: () => navigate('/dashboard/profil/payout'),
     },
     {
@@ -249,7 +251,7 @@ export default function DashboardProfil() {
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
-                    e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.name)}&background=ffffff&color=ea580c&size=128`;
+                    e.currentTarget.src = initialAvatar(profile.name);
                   }}
                 />
               ) : (
@@ -331,7 +333,7 @@ export default function DashboardProfil() {
 
       {/* Menu Items */}
       <div className="px-4 mt-6">
-        <p className="text-xs font-black text-gray-400 uppercase tracking-wider px-1 mb-3">Gestion & Paramètres</p>
+        <p className="text-xs font-black text-gray-500 uppercase tracking-wider px-1 mb-3">Gestion & Paramètres</p>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
           {menuItems.map((item, idx) => {
             const Icon = item.icon;

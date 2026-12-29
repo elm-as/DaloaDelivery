@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { payoutNetworkLabel } from '../utils/payoutNetwork';
 import { useNavigate } from 'react-router-dom';
 import { ArrowDownRight, Clock, Smartphone } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -48,6 +49,8 @@ export default function GainsPage() {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useSupabase();
   const [driver, setDriver] = useState<any>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [period, setPeriod] = useState<Period>('day');
   const [runs, setRuns] = useState<Run[] | null>(null);
   const [stats, setStats] = useState<{ balance: number; pending: number; inProgress: number; lifetime: number; count: number } | null>(null);
@@ -62,8 +65,8 @@ export default function GainsPage() {
     deliveryPersonService.getDeliveryPersonByUserId(user.id).then((d) => {
       if (!d) navigate('/devenir-livreur', { replace: true });
       else setDriver(d);
-    });
-  }, [user, authLoading, navigate]);
+    }).catch(() => setLoadFailed(true));
+  }, [user, authLoading, navigate, attempt]);
 
   // Solde et versements
   useEffect(() => {
@@ -119,6 +122,21 @@ export default function GainsPage() {
       });
   }, [driver, period]);
 
+  if (loadFailed && !driver) {
+    return (
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center">
+        <p className="text-base text-gray-700">Impossible de charger vos gains. Vérifiez votre connexion.</p>
+        <button
+          type="button"
+          onClick={() => { setLoadFailed(false); setAttempt((n) => n + 1); }}
+          className="min-h-[44px] rounded-2xl bg-primary px-5 text-sm font-semibold text-white"
+        >
+          Réessayer
+        </button>
+      </div>
+    );
+  }
+
   if (authLoading || !driver) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
@@ -132,7 +150,7 @@ export default function GainsPage() {
   const total = list.reduce((s, r) => s + r.net, 0);
   const bonus = list.reduce((s, r) => s + r.bonus, 0);
   const share = Math.round((1 - DRIVER_COMMISSION_RATE) * 100);
-  const network = driver.payout_network ? String(driver.payout_network).replace('-ci', '').toUpperCase() : null;
+  const network = payoutNetworkLabel(driver.payout_network);
 
   return (
     <div className="mx-auto max-w-xl space-y-4 bg-[#F8F9FA] px-4 pb-8 pt-4">
@@ -146,7 +164,7 @@ export default function GainsPage() {
             role="tab"
             aria-selected={period === p.key}
             onClick={() => setPeriod(p.key)}
-            className={`h-10 rounded-xl text-sm font-semibold ${period === p.key ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500'}`}
+            className={`h-10 rounded-xl text-sm font-semibold ${period === p.key ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600'}`}
           >
             {p.label}
           </button>
@@ -191,7 +209,7 @@ export default function GainsPage() {
             href={supportWhatsAppUrl(`Bonjour, j'ai ${fmt(stats.balance)} de gains de livraison non encore versés.`)}
             target="_blank"
             rel="noreferrer"
-            className="mt-2 block text-center text-xs text-gray-600"
+            className="tap-target mt-2 block text-center text-xs text-gray-600"
           >
             Rien reçu sous 24 h ? <span className="font-semibold text-[#E65100]">Prévenir le support</span>
           </a>

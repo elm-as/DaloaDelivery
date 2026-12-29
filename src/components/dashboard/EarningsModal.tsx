@@ -31,7 +31,7 @@ export const EarningsModal = ({
               <h3 className="text-xl font-bold text-grey-900">Historique des gains</h3>
               <button
                 onClick={onClose}
-                className="w-10 h-10 bg-grey-100 rounded-full flex items-center justify-center text-grey-600 active:scale-95 transition-transform"
+                className="tap-target w-10 h-10 bg-grey-100 rounded-full flex items-center justify-center text-grey-600 active:scale-95 transition-transform"
               >
                 <XCircle className="w-6 h-6" />
               </button>

@@ -68,7 +68,7 @@ const StatusPill: React.FC = () => {
                 <span>Nouvelle version disponible</span>
                 <button
                   onClick={reload}
-                  className="rounded-full bg-primary-600 px-3 py-1.5 text-[12px] font-semibold text-white active:scale-95 transition-transform"
+                  className="tap-target rounded-full bg-primary-600 px-3 py-1.5 text-[12px] font-semibold text-white active:scale-95 transition-transform"
                 >
                   Mettre à jour
                 </button>

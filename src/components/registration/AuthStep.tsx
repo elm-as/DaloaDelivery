@@ -61,16 +61,16 @@ export const AuthStep = ({ formData, updateField, showPassword, setShowPassword 
 
       <div className="flex items-center gap-3 mb-5">
         <div className="flex-1 h-px bg-grey-200" />
-        <span className="text-xs text-grey-400 font-medium">ou avec votre e-mail</span>
+        <span className="text-xs text-grey-500 font-medium">ou avec votre e-mail</span>
         <div className="flex-1 h-px bg-grey-200" />
       </div>
       
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-bold text-grey-900 mb-2 pl-1">Email</label>
+          <label htmlFor="auth-step-1" className="block text-sm font-bold text-grey-900 mb-2 pl-1">Email</label>
           <div className="relative">
             <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-grey-400" />
-            <input
+            <input id="auth-step-1"
               type="email"
               value={formData.email}
               onChange={(e) => updateField('email', e.target.value)}
@@ -80,10 +80,10 @@ export const AuthStep = ({ formData, updateField, showPassword, setShowPassword 
           </div>
         </div>
         <div>
-          <label className="block text-sm font-bold text-grey-900 mb-2 pl-1">Mot de passe</label>
+          <label htmlFor="auth-step-2" className="block text-sm font-bold text-grey-900 mb-2 pl-1">Mot de passe</label>
           <div className="relative">
             <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-grey-400" />
-            <input
+            <input id="auth-step-2"
               type={showPassword ? 'text' : 'password'}
               value={formData.password}
               onChange={(e) => updateField('password', e.target.value)}
@@ -93,17 +93,18 @@ export const AuthStep = ({ formData, updateField, showPassword, setShowPassword 
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-grey-400"
+              aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+              className="tap-target absolute right-4 top-1/2 -translate-y-1/2 text-grey-500"
             >
               {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
             </button>
           </div>
         </div>
         <div>
-          <label className="block text-sm font-bold text-grey-900 mb-2 pl-1">Confirmer mot de passe</label>
+          <label htmlFor="auth-step-3" className="block text-sm font-bold text-grey-900 mb-2 pl-1">Confirmer mot de passe</label>
           <div className="relative">
             <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-grey-400" />
-            <input
+            <input id="auth-step-3"
               type={showPassword ? 'text' : 'password'}
               value={formData.confirmPassword}
               onChange={(e) => updateField('confirmPassword', e.target.value)}

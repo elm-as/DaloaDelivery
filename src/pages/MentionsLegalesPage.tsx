@@ -192,7 +192,7 @@ export default function MentionsLegalesPage() {
         </div>
 
         {/* Footer note */}
-        <div className="mt-10 pt-6 border-t border-grey-200 text-center text-xs text-grey-400">
+        <div className="mt-10 pt-6 border-t border-grey-200 text-center text-xs text-grey-500">
           <p>© {new Date().getFullYear()} DaloaDelivery. Tous droits réservés.</p>
         </div>
       </div>

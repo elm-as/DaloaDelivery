@@ -210,7 +210,7 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
                       {stop.seller_phone && (
                         <a
                           href={`tel:${stop.seller_phone}`}
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"
+                          className="tap-target inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"
                         >
                           <Phone className="h-3.5 w-3.5" />
                         </a>
@@ -299,7 +299,7 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
           >
             <div className="flex items-center gap-1.5 font-bold">
               {isRiskyBuyer ? (
-                <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0" />
+                <ShieldAlert className="h-4 w-4 text-amber-700 shrink-0" />
               ) : (
                 <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
               )}
@@ -316,7 +316,7 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
               onClick={() => setShowRefusalBox(true)}
               className="w-full py-2.5 px-3 rounded-xl border border-amber-200 bg-amber-50/80 hover:bg-amber-100 text-amber-900 text-xs font-extrabold flex items-center justify-center gap-1.5 transition"
             >
-              <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
+              <AlertTriangle className="h-3.5 w-3.5 text-amber-700" />
               <span>Signaler un refus client / injoignable (Anti-Lapin)</span>
             </button>
           )}
@@ -354,7 +354,7 @@ export const CourseV2Sections: React.FC<CourseV2SectionsProps> = ({
                   type="button"
                   disabled={submittingRefusal}
                   onClick={handleReportCodRefusal}
-                  className="flex-1 h-9 rounded-lg bg-red-600 text-white text-xs font-extrabold flex items-center justify-center gap-1.5"
+                  className="tap-target flex-1 h-9 rounded-lg bg-red-600 text-white text-xs font-extrabold flex items-center justify-center gap-1.5"
                 >
                   {submittingRefusal ? <LoadingSpinner size="sm" /> : null}
                   <span>Confirmer le refus</span>

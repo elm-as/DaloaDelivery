@@ -153,14 +153,14 @@ export const InstallPrompt: React.FC = () => {
                 <button
                   onClick={handleInstall}
                   disabled={isInstalling}
-                  className="px-3.5 py-2 bg-[#FF9800] hover:bg-[#F57C00] active:scale-95 text-white font-black text-xs rounded-xl shadow-lg shadow-[#FF9800]/25 transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="tap-target px-3.5 py-2 bg-[#FF9800] hover:bg-[#F57C00] active:scale-95 text-white font-black text-xs rounded-xl shadow-lg shadow-[#FF9800]/25 transition-all flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>{isInstalling ? '...' : 'Installer'}</span>
                 </button>
                 <button
                   onClick={handleDismiss}
-                  className="p-1.5 rounded-full hover:bg-gray-100 text-gray-500 hover:text-gray-900 transition-colors"
+                  className="tap-target p-1.5 rounded-full hover:bg-gray-100 text-gray-500 hover:text-gray-900 transition-colors"
                   aria-label="Fermer"
                 >
                   <X className="w-4 h-4" />

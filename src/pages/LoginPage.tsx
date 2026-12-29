@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { supabase } from '../lib/supabase';
+import { safeRedirect } from '../lib/safeRedirect';
 import { LogIn, Mail, Lock, AlertCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -13,7 +14,7 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const redirectTo = searchParams.get('redirect') || '/dashboard';
+  const redirectTo = safeRedirect(searchParams.get('redirect'));
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -159,7 +160,7 @@ export default function LoginPage() {
               {/* Compte commun à tout DaloaMarket : la page du site principal sert à tous. */}
               <a
                 href="https://daloamarket.com/auth/reset-password"
-                className="mt-2 inline-block pl-1 text-xs font-semibold text-primary hover:underline"
+                className="tap-target mt-2 inline-block pl-1 text-sm font-semibold text-primary hover:underline"
               >
                 Mot de passe oublié ?
               </a>
@@ -218,8 +219,7 @@ export default function LoginPage() {
               setGoogleLoading(true);
               setError('');
               try {
-                const targetPath = redirectTo.startsWith('/') ? redirectTo : `/${redirectTo}`;
-                const callbackUrl = `${window.location.origin}${targetPath}`;
+                const callbackUrl = `${window.location.origin}${redirectTo}`;
                 const { error } = await supabase.auth.signInWithOAuth({
                   provider: 'google',
                   options: { redirectTo: callbackUrl },

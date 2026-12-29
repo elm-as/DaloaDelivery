@@ -34,8 +34,8 @@ export const PersonalInfoStep = ({ formData, updateField, handlePhotoChange }: a
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-grey-900 mb-2 pl-1">Nom complet *</label>
-          <input
+          <label htmlFor="personal-info-step-1" className="block text-sm font-bold text-grey-900 mb-2 pl-1">Nom complet *</label>
+          <input id="personal-info-step-1"
             type="text"
             value={formData.name}
             onChange={(e) => updateField('name', e.target.value)}
@@ -45,10 +45,10 @@ export const PersonalInfoStep = ({ formData, updateField, handlePhotoChange }: a
         </div>
 
         <div>
-          <label className="block text-sm font-bold text-grey-900 mb-2 pl-1">Numéro de téléphone *</label>
+          <label htmlFor="personal-info-step-2" className="block text-sm font-bold text-grey-900 mb-2 pl-1">Numéro de téléphone *</label>
           <div className="relative">
             <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-grey-400" />
-            <input
+            <input id="personal-info-step-2"
               type="tel"
               value={formData.phone}
               onChange={(e) => updateField('phone', e.target.value)}
@@ -91,7 +91,7 @@ export const PersonalInfoStep = ({ formData, updateField, handlePhotoChange }: a
                       </div>
                       <span className="text-xs font-bold text-grey-800 truncate">{net.label}</span>
                       {isSelected && (
-                        <div className="absolute top-1.5 right-1.5 w-3.5 h-3.5 rounded-full bg-primary text-white flex items-center justify-center text-[10px] font-bold">
+                        <div className="absolute top-1.5 right-1.5 w-3.5 h-3.5 rounded-full bg-primary text-white flex items-center justify-center text-[11px] font-bold">
                           ✓
                         </div>
                       )}

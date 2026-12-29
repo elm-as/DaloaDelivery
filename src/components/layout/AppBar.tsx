@@ -8,8 +8,6 @@ import { deliveryPersonService } from '../../services/deliveryPersonService';
 import { deliveryOrderService } from '../../services/deliveryOrderService';
 import { NotificationsSheet, type AppNotification } from './NotificationsSheet';
 import { LegalSheet } from './LegalSheet';
-import FestiveLogoAccent from './FestiveLogoAccent';
-import FestiveGarland from './FestiveGarland';
 
 export function AppBar() {
   const location = useLocation();
@@ -55,7 +53,7 @@ export function AppBar() {
             const { data: pendingDocs } = await supabase
               .from('delivery_persons')
               .select('id')
-              .or('verification_status.eq.pending,and(verification_status.is.null,cni_url.not.is.null)');
+              .or('verification_status.eq.pending,and(verification_status.is.null,cni_url.not.is.null),and(verification_status.eq.none,cni_url.not.is.null)');
 
             if (pendingDocs && pendingDocs.length > 0) {
               notifs.push({
@@ -72,7 +70,7 @@ export function AppBar() {
           try {
             const profile = await deliveryPersonService.getDeliveryPersonByUserId(user.id);
             if (profile) {
-              if (profile.verification_status === 'pending' || (!profile.verification_status && profile.cni_url)) {
+              if (profile.verification_status === 'pending' || ((!profile.verification_status || profile.verification_status === 'none') && profile.cni_url)) {
                 notifs.push({
                   id: 'doc-pending',
                   title: "Document en cours d'examen",
@@ -115,7 +113,7 @@ export function AppBar() {
                     'Un vendeur';
                   notifs.unshift({
                     id: 'pending-affiliations',
-                    title: "🤝 Demande d'affiliation reçue !",
+                    title: "Demande d'affiliation reçue !",
                     message:
                       affData.length === 1
                         ? `La boutique ${firstSeller} souhaite vous affilier comme livreur dédié.`
@@ -211,23 +209,22 @@ export function AppBar() {
   return (
     <>
       <header className="bg-white sticky top-0 z-40 border-b border-grey-100">
-        {isHome && <FestiveGarland />}
         <div className="flex items-center justify-between h-14 px-4 max-w-6xl mx-auto">
           {/* Left side */}
           <div className="flex items-center gap-3 min-w-0">
             {canGoBack && !isHome ? (
               <button
                 onClick={() => navigate(-1)}
-                className="w-9 h-9 rounded-full bg-grey-50 flex items-center justify-center text-grey-600 active:bg-grey-100 transition-colors flex-shrink-0"
+                aria-label="Retour"
+                className="w-11 h-11 -ml-1.5 rounded-full bg-grey-50 flex items-center justify-center text-grey-600 active:bg-grey-100 transition-colors flex-shrink-0"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
             ) : null}
 
-            <Link to="/" className="flex items-center gap-2 text-primary hover:text-primary-600 transition-colors">
+            <Link to="/" className="flex min-h-11 min-w-0 items-center gap-2 text-primary hover:text-primary-600 transition-colors">
               <span className="relative shrink-0">
                 <img src="/logo.png" alt="DaloaDelivery" className="w-6 h-6 object-contain" />
-                <FestiveLogoAccent />
               </span>
               {isHome || !title ? (
                 <span className="text-lg font-bold">DaloaDelivery</span>
@@ -260,7 +257,7 @@ export function AppBar() {
             {user && (
               <button
                 onClick={handleLogout}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition-all border border-red-100 active:scale-95 ml-1"
+                className="tap-target flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition-all border border-red-100 active:scale-95 ml-1"
                 title="Se déconnecter"
               >
                 <LogOut className="w-3.5 h-3.5" />
@@ -273,16 +270,15 @@ export function AppBar() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setShowNotifs(true)}
-              className="relative w-9 h-9 rounded-full bg-grey-50 flex items-center justify-center text-grey-600 active:bg-grey-100 transition-colors flex-shrink-0"
+              className="w-11 h-11 rounded-full bg-grey-50 flex items-center justify-center text-grey-600 active:bg-grey-100 transition-colors flex-shrink-0"
               title="Notifications"
               aria-label="Notifications"
             >
               <Bell className="w-5 h-5" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full ring-2 ring-white" />
             </button>
             <button
               onClick={() => setShowLegal(true)}
-              className="w-9 h-9 rounded-full bg-grey-50 flex items-center justify-center text-grey-600 active:bg-grey-100 transition-colors flex-shrink-0"
+              className="w-11 h-11 rounded-full bg-grey-50 flex items-center justify-center text-grey-600 active:bg-grey-100 transition-colors flex-shrink-0"
               title="Menu & Informations légales"
               aria-label="Menu et informations"
             >

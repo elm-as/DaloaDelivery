@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { initialAvatar } from '../utils/initialAvatar';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -295,7 +296,7 @@ export default function AdminPage() {
             onClick={handleRefresh}
             disabled={refreshing}
             aria-label="Actualiser"
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white hover:bg-white/25 active:scale-95"
+            className="tap-target flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white hover:bg-white/25 active:scale-95"
           >
             <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
           </button>
@@ -325,25 +326,25 @@ export default function AdminPage() {
               href={`${MARKET_ADMIN}/litiges`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2.5 rounded-2xl px-3 py-2.5 hover:bg-primary-50"
+              className="tap-target flex items-center gap-2 rounded-2xl px-2 py-2.5 hover:bg-primary-50"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-50 text-primary">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary">
                 <Scale className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1 text-sm font-semibold text-grey-900">Litiges</span>
-              <ExternalLink className="h-3.5 w-3.5 text-grey-400" />
+              <ExternalLink className="hidden h-3.5 w-3.5 shrink-0 text-grey-400 min-[400px]:block" />
             </a>
             <a
               href={`${MARKET_ADMIN}/livraisons`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2.5 rounded-2xl px-3 py-2.5 hover:bg-primary-50"
+              className="tap-target flex items-center gap-2 rounded-2xl px-2 py-2.5 hover:bg-primary-50"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-50 text-primary">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary">
                 <Truck className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1 text-sm font-semibold text-grey-900">Livraisons</span>
-              <ExternalLink className="h-3.5 w-3.5 text-grey-400" />
+              <ExternalLink className="hidden h-3.5 w-3.5 shrink-0 text-grey-400 min-[400px]:block" />
             </a>
           </div>
         )}
@@ -360,8 +361,8 @@ export default function AdminPage() {
           />
         </div>
 
-        {/* Onglets : 4 colonnes égales */}
-        <div className="grid grid-cols-4 gap-1.5">
+        {/* Onglets : 4 colonnes, 2 sur très petit écran */}
+        <div className="grid grid-cols-2 gap-1.5 min-[360px]:grid-cols-4">
           {tabs.map((tab) => {
             const selected = activeTab === tab.key;
             return (
@@ -428,7 +429,7 @@ export default function AdminPage() {
                             className="h-full w-full object-cover"
                             onError={(e) => {
                               e.currentTarget.onerror = null;
-                              e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(driver.name)}&background=f3f4f6&color=374151&size=96`;
+                              e.currentTarget.src = initialAvatar(driver.name);
                             }}
                           />
                         ) : (

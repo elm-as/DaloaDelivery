@@ -6,7 +6,6 @@ import { supabase } from '../../lib/supabase';
 import toast from 'react-hot-toast';
 import { friendlyError } from '../../lib/messages';
 import { haptic } from '../../lib/haptics';
-import { isFestiveSeason, festiveGreeting } from '../../lib/season';
 
 interface DeliveryVerificationModalProps {
   assignmentId: string;
@@ -145,8 +144,7 @@ export default function DeliveryVerificationModal({
       haptic('success');
       const back = result.returns.length ? ` À rapporter : ${result.returns.join(', ')}.` : '';
       const done = (cashAmount != null ? 'Livraison et encaissement validés !' : 'Livraison validée avec succès !') + back;
-      // Pendant les fêtes, un petit mot de l'équipe pour le livreur.
-      toast.success(isFestiveSeason() ? `${done} ${festiveGreeting()} et merci 🎄` : done);
+      toast.success(done);
       onSuccess();
       onClose();
       setOtp('');
@@ -201,7 +199,7 @@ export default function DeliveryVerificationModal({
               </div>
               <button
                 onClick={onClose}
-                className="w-8 h-8 rounded-full bg-grey-100 flex items-center justify-center text-grey-600"
+                className="tap-target w-8 h-8 rounded-full bg-grey-100 flex items-center justify-center text-grey-600"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -239,10 +237,10 @@ export default function DeliveryVerificationModal({
                   </div>
                 )}
                 <div className="mb-6">
-                  <label className="block text-sm font-bold text-grey-900 mb-2">
+                  <label htmlFor="delivery-verification-modal-1" className="block text-sm font-bold text-grey-900 mb-2">
                     Code OTP du destinataire
                   </label>
-                  <input
+                  <input id="delivery-verification-modal-1"
                     type="text"
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}

@@ -46,14 +46,14 @@ export function Header() {
               <div className="flex items-center gap-2">
                 <Link
                   to="/dashboard"
-                  className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-card font-medium hover:bg-primary-600 transition-colors"
+                  className="tap-target flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-card font-medium hover:bg-primary-600 transition-colors"
                 >
                   <User className="w-4 h-4" />
                   Tableau de bord
                 </Link>
                 <button
                   onClick={handleLogout}
-                  className="flex items-center gap-1.5 px-3 py-2 text-red-600 bg-red-50 hover:bg-red-100 rounded-card font-medium transition-colors text-sm"
+                  className="tap-target flex items-center gap-1.5 px-3 py-2 text-red-600 bg-red-50 hover:bg-red-100 rounded-card font-medium transition-colors text-sm"
                   title="Se déconnecter"
                 >
                   <LogOut className="w-4 h-4" />
@@ -64,14 +64,14 @@ export function Header() {
               <>
                 <Link
                   to="/login"
-                  className="flex items-center gap-1 px-4 py-2 text-grey-700 hover:text-primary transition-colors font-medium"
+                  className="tap-target flex items-center gap-1 px-4 py-2 text-grey-700 hover:text-primary transition-colors font-medium"
                 >
                   <LogIn className="w-4 h-4" />
                   Connexion
                 </Link>
                 <Link
                   to="/devenir-livreur"
-                  className="flex items-center gap-1 px-4 py-2 bg-primary text-white rounded-card font-medium hover:bg-primary-600 transition-colors"
+                  className="tap-target flex items-center gap-1 px-4 py-2 bg-primary text-white rounded-card font-medium hover:bg-primary-600 transition-colors"
                 >
                   <UserPlus className="w-4 h-4" />
                   Inscription
@@ -81,7 +81,7 @@ export function Header() {
           </div>
 
           <button
-            className="md:hidden p-2 text-grey-700 hover:text-primary transition-colors"
+            className="tap-target md:hidden p-2 text-grey-700 hover:text-primary transition-colors"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -104,7 +104,7 @@ export function Header() {
                 <div className="flex flex-col gap-2 pt-2 border-t border-grey-100">
                   <Link
                     to="/dashboard"
-                    className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-card font-medium hover:bg-primary-600 transition-colors w-fit"
+                    className="tap-target flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-card font-medium hover:bg-primary-600 transition-colors w-fit"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     <User className="w-4 h-4" />
@@ -125,7 +125,7 @@ export function Header() {
                 <div className="flex gap-3 pt-2">
                   <Link
                     to="/login"
-                    className="flex items-center gap-1 px-4 py-2 border border-grey-300 text-grey-700 rounded-card font-medium hover:border-primary hover:text-primary transition-colors"
+                    className="tap-target flex items-center gap-1 px-4 py-2 border border-grey-300 text-grey-700 rounded-card font-medium hover:border-primary hover:text-primary transition-colors"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     <LogIn className="w-4 h-4" />
@@ -133,7 +133,7 @@ export function Header() {
                   </Link>
                   <Link
                     to="/devenir-livreur"
-                    className="flex items-center gap-1 px-4 py-2 bg-primary text-white rounded-card font-medium hover:bg-primary-600 transition-colors"
+                    className="tap-target flex items-center gap-1 px-4 py-2 bg-primary text-white rounded-card font-medium hover:bg-primary-600 transition-colors"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     <UserPlus className="w-4 h-4" />

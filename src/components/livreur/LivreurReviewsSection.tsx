@@ -198,10 +198,10 @@ export function LivreurReviewsSection({ livreurId, onReviewAdded }: LivreurRevie
           </div>
 
           <div>
-            <label className="block text-xs font-black text-gray-900 uppercase tracking-wider mb-1.5">
+            <label htmlFor="livreur-reviews-section-1" className="block text-xs font-black text-gray-900 uppercase tracking-wider mb-1.5">
               Votre retour d'expérience
             </label>
-            <textarea
+            <textarea id="livreur-reviews-section-1"
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               rows={3}
@@ -222,7 +222,7 @@ export function LivreurReviewsSection({ livreurId, onReviewAdded }: LivreurRevie
             <button
               type="submit"
               disabled={submitting}
-              className="flex-[2] py-2.5 bg-primary hover:bg-primary-600 text-white rounded-xl text-xs font-black active:scale-95 transition-all disabled:opacity-50 shadow-sm"
+              className="tap-target flex-[2] py-2.5 bg-primary hover:bg-primary-600 text-white rounded-xl text-xs font-black active:scale-95 transition-all disabled:opacity-50 shadow-sm"
             >
               {submitting ? 'Envoi...' : 'Publier mon avis vérifié'}
             </button>
@@ -238,7 +238,7 @@ export function LivreurReviewsSection({ livreurId, onReviewAdded }: LivreurRevie
             <p className="text-xs text-gray-500 font-medium">
               Aucun avis pour le moment.
             </p>
-            <p className="text-[11px] text-gray-400 mt-0.5">
+            <p className="text-[11px] text-gray-500 mt-0.5">
               Les avis apparaîtront dès la première livraison terminée et validée.
             </p>
           </div>
@@ -251,7 +251,7 @@ export function LivreurReviewsSection({ livreurId, onReviewAdded }: LivreurRevie
               <button
                 type="button"
                 onClick={loadMoreReviews}
-                className="w-full py-2.5 mt-2 bg-gray-100 hover:bg-gray-200/70 text-gray-700 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-all"
+                className="tap-target w-full py-2.5 mt-2 bg-gray-100 hover:bg-gray-200/70 text-gray-700 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-all"
               >
                 <span>Afficher plus d'avis</span>
                 <ChevronDown className="w-3.5 h-3.5" />

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from 'react-leaflet';
 import L from 'leaflet';
+import { mapPin } from '../../lib/mapPin';
 import 'leaflet/dist/leaflet.css';
 import { Navigation } from 'lucide-react';
 import type { DeliveryRequest } from '../../services/deliveryOrderService';
@@ -21,29 +22,11 @@ L.Icon.Default.mergeOptions({
   shadowUrl: markerShadow,
 });
 
-const driverIcon = new L.Icon({
-  iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-blue.png',
-  shadowUrl: markerShadow,
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-});
+const driverIcon = mapPin('#0066CC');
 
-const sellerIcon = new L.Icon({
-  iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-orange.png',
-  shadowUrl: markerShadow,
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-});
+const sellerIcon = mapPin('#FF9800');
 
-const buyerIcon = new L.Icon({
-  iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-green.png',
-  shadowUrl: markerShadow,
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-});
+const buyerIcon = mapPin('#059669');
 
 const MAPBOX_TOKEN = (import.meta as any).env?.VITE_MAPBOX_TOKEN || '';
 const TILE_URL_STREET = MAPBOX_TOKEN
@@ -124,18 +107,18 @@ export const CourseMap: React.FC<CourseMapProps> = ({
 
         {/* Marqueur Livreur */}
         {['accepted', 'picked_up', 'in_transit'].includes(order.status) && (
-          <Marker position={driverCoords} icon={driverIcon}>
+          <Marker position={driverCoords} icon={driverIcon} title="Votre position">
             <Popup>Votre position (Livreur)</Popup>
           </Marker>
         )}
 
         {/* Marqueur Vendeur */}
-        <Marker position={sellerCoords} icon={sellerIcon}>
+        <Marker position={sellerCoords} icon={sellerIcon} title="Point de ramassage">
           <Popup>Point de ramassage : {order.pickup_location}</Popup>
         </Marker>
 
         {/* Marqueur Client */}
-        <Marker position={buyerCoords} icon={buyerIcon}>
+        <Marker position={buyerCoords} icon={buyerIcon} title="Point de livraison">
           <Popup>Point de livraison : {order.dropoff_location}</Popup>
         </Marker>
 
@@ -156,7 +139,7 @@ export const CourseMap: React.FC<CourseMapProps> = ({
         <div className="absolute top-4 right-4 z-[400]">
           <button
             onClick={onOpenNavigation}
-            className="px-4 py-2.5 bg-white hover:bg-gray-50 text-gray-900 border border-gray-200 rounded-xl font-bold text-xs shadow-lg backdrop-blur-xs flex items-center gap-2 active:scale-95 transition cursor-pointer"
+            className="tap-target px-4 py-2.5 bg-white hover:bg-gray-50 text-gray-900 border border-gray-200 rounded-xl font-bold text-xs shadow-lg backdrop-blur-xs flex items-center gap-2 active:scale-95 transition cursor-pointer"
           >
             <Navigation className="w-4 h-4 text-primary" />
             Lancer GPS (Moto)

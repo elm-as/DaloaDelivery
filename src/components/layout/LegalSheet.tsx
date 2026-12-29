@@ -36,7 +36,7 @@ export function LegalSheet({ isOpen, onClose, user, onLogout }: LegalSheetProps)
               </div>
               <button
                 onClick={onClose}
-                className="w-10 h-10 bg-grey-100 rounded-full flex items-center justify-center text-grey-600 active:scale-95 transition-transform"
+                className="tap-target w-10 h-10 bg-grey-100 rounded-full flex items-center justify-center text-grey-600 active:scale-95 transition-transform"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -111,7 +111,7 @@ export function LegalSheet({ isOpen, onClose, user, onLogout }: LegalSheetProps)
 
             {/* Branding */}
             <div className="flex-shrink-0 p-4 border-t border-grey-100 text-center">
-              <p className="text-xs text-grey-400">DaloaDelivery © {new Date().getFullYear()}</p>
+              <p className="text-xs text-grey-500">DaloaDelivery © {new Date().getFullYear()}</p>
             </div>
           </motion.div>
         </>

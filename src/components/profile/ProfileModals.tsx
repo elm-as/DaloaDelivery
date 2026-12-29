@@ -164,8 +164,8 @@ export const PhoneModal = ({ active, onClose, updating, editPhone, setEditPhone,
         </div>
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-bold text-grey-900 mb-2 pl-1">Nouveau numéro</label>
-            <input
+            <label htmlFor="profile-modals-1" className="block text-sm font-bold text-grey-900 mb-2 pl-1">Nouveau numéro</label>
+            <input id="profile-modals-1"
               type="tel"
               value={editPhone}
               onChange={(e) => setEditPhone(e.target.value)}
@@ -223,7 +223,7 @@ export const PayoutModal = ({ active, onClose, updating, editPayoutNetwork, setE
                     </div>
                     <span className="text-xs font-bold text-grey-800 truncate">{net.label}</span>
                     {isSelected && (
-                      <div className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-primary text-white flex items-center justify-center text-[10px] font-bold">
+                      <div className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-primary text-white flex items-center justify-center text-[11px] font-bold">
                         ✓
                       </div>
                     )}

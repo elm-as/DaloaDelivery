@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
+import { initialAvatar } from '../../utils/initialAvatar';
 import { CheckCircle, XCircle, Phone, MapPin, FileText, AlertTriangle, User, Bot, ShieldAlert } from 'lucide-react';
 
 const REJECTION_REASONS = [
@@ -26,6 +27,10 @@ export const AdminVerificationModals = ({
   getStatusBadge,
   signedUrls = {}
 }: any) => {
+  // Une analyse qui n'a pas pu tourner (-1) n'est pas une analyse rassurante.
+  const analysisMissing = Object.values(selectedDriver?.ai_verification_results ?? {}).some(
+    (r: any) => r?.probability == null || r.probability < 0
+  );
   return (
     <AnimatePresence>
       {(activeModal === 'review' || activeModal === 'reject') && selectedDriver && (
@@ -66,7 +71,7 @@ export const AdminVerificationModals = ({
                             className="w-full h-full object-cover"
                             onError={(e) => {
                               e.currentTarget.onerror = null;
-                              e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(selectedDriver.name)}&background=f3f4f6&color=374151&size=128`;
+                              e.currentTarget.src = initialAvatar(selectedDriver.name);
                             }}
                           />
                         ) : (
@@ -166,14 +171,16 @@ export const AdminVerificationModals = ({
                       <div className={`rounded-2xl p-4 border ${
                         selectedDriver.ai_flagged 
                           ? 'bg-red-50 border-red-200' 
-                          : 'bg-emerald-50/50 border-emerald-200'
+                          : analysisMissing ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50/50 border-emerald-200'
                       }`}>
                         <p className={`text-xs font-bold mb-2.5 flex items-center gap-1.5 ${
-                          selectedDriver.ai_flagged ? 'text-red-700' : 'text-emerald-700'
+                          selectedDriver.ai_flagged ? 'text-red-700' : analysisMissing ? 'text-amber-800' : 'text-emerald-700'
                         }`}>
                           {selectedDriver.ai_flagged 
-                            ? <><ShieldAlert className="w-4 h-4" /> ⚠️ Alerte : Contenu IA détecté</>
-                            : <><Bot className="w-4 h-4" /> ✅ Analyse IA : RAS</>
+                            ? <><ShieldAlert className="w-4 h-4" /> Image probablement générée par IA</>
+                            : analysisMissing
+                              ? <><Bot className="w-4 h-4" /> Analyse incomplète : examinez les photos à la main</>
+                              : <><Bot className="w-4 h-4" /> Aucune image générée par IA détectée</>
                           }
                         </p>
                         <div className="space-y-2">

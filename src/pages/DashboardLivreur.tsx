@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { initialAvatar } from '../utils/initialAvatar';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -7,7 +8,6 @@ import {
   Navigation, RefreshCw, LogOut, BellRing, ShieldCheck
 } from 'lucide-react';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
-import { FestiveGreetingCard } from '../components/livreur/FestiveGreetingCard';
 import { DeliveryMap } from '../components/ui/DeliveryMap';
 import { supabase } from '../lib/supabase';
 import { deliveryPersonService } from '../services/deliveryPersonService';
@@ -302,7 +302,7 @@ export default function DashboardLivreur() {
                       className="w-full h-full object-cover"
                       onError={(e) => {
                         e.currentTarget.onerror = null;
-                        e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.name)}&background=ffffff&color=ea580c&size=128`;
+                        e.currentTarget.src = initialAvatar(profile.name);
                       }}
                     />
                   ) : (
@@ -327,7 +327,7 @@ export default function DashboardLivreur() {
                 disabled={refreshing}
                 aria-label="Actualiser les courses"
                 title="Actualiser les courses"
-                className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-gray-200 active:scale-95"
+                className="tap-target w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-gray-200 active:scale-95"
               >
                 <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
               </button>
@@ -335,7 +335,7 @@ export default function DashboardLivreur() {
                 onClick={handleLogout}
                 aria-label="Se déconnecter"
                 title="Se déconnecter"
-                className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-red-50 hover:text-red-600 active:scale-95"
+                className="tap-target w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-red-50 hover:text-red-600 active:scale-95"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -370,14 +370,13 @@ export default function DashboardLivreur() {
       </div>
 
       <div className="px-4 pt-4 space-y-4 max-w-4xl mx-auto">
-        <FestiveGreetingCard firstName={profile.name.split(' ')[0]} />
         {(!profile.payout_network || !profile.payout_number) && (
           <button
             type="button"
             onClick={() => navigate('/dashboard/profil/payout')}
             className="w-full flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-left"
           >
-            <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
+            <AlertTriangle className="w-4 h-4 shrink-0 text-amber-700" />
             <span className="flex-1 text-sm text-amber-900">Ajoutez votre compte Wave ou MTN pour être payé.</span>
             <ChevronRight className="w-4 h-4 shrink-0 text-amber-700" />
           </button>
@@ -437,7 +436,7 @@ export default function DashboardLivreur() {
 
         {/* Objectif du jour : choisi par le livreur, gardé sur cet appareil */}
         <div className="rounded-2xl border border-gray-100 bg-white p-4">
-          <button type="button" onClick={() => setGoalOpen((v) => !v)} className="flex w-full items-center justify-between gap-3 text-left">
+          <button type="button" onClick={() => setGoalOpen((v) => !v)} className="tap-target flex w-full items-center justify-between gap-3 text-left">
             <span className="font-bold text-gray-900">Objectif du jour</span>
             <span className="text-sm text-gray-600 tabular-nums">{todayRuns} course{todayRuns > 1 ? 's' : ''} sur {goal}</span>
           </button>
@@ -512,7 +511,7 @@ export default function DashboardLivreur() {
               <div className="bg-gray-200/70 p-1 rounded-2xl flex items-center mb-4">
                 <button
                   onClick={() => setActiveTab('commandes')}
-                  className={`flex-1 flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl transition-all ${
+                  className={`flex-1 flex items-center justify-center gap-2 min-h-[44px] text-xs font-bold rounded-xl transition-all ${
                     activeTab === 'commandes' ? 'bg-white text-primary shadow-sm' : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
@@ -521,7 +520,7 @@ export default function DashboardLivreur() {
                 </button>
                 <button
                   onClick={() => setActiveTab('map')}
-                  className={`flex-1 flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl transition-all ${
+                  className={`flex-1 flex items-center justify-center gap-2 min-h-[44px] text-xs font-bold rounded-xl transition-all ${
                     activeTab === 'map' ? 'bg-white text-primary shadow-sm' : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
@@ -573,7 +572,7 @@ export default function DashboardLivreur() {
                         </button>
                         <button
                           onClick={handleRefresh}
-                          className="mt-4 px-5 py-2.5 bg-gray-100 hover:bg-gray-200/70 text-gray-800 rounded-xl text-xs font-bold active:scale-95 transition-all inline-flex items-center gap-2"
+                          className="tap-target mt-4 px-5 py-2.5 bg-gray-100 hover:bg-gray-200/70 text-gray-800 rounded-xl text-xs font-bold active:scale-95 transition-all inline-flex items-center gap-2"
                         >
                           <RefreshCw className="w-3.5 h-3.5" />
                           Actualiser
@@ -619,7 +618,7 @@ export default function DashboardLivreur() {
                                       )}
                                       {order.is_grouped && (
                                         <span className="inline-flex items-center gap-1 bg-[#E5F0FF] text-[#0066CC] px-2 py-0.5 rounded-full text-[11px] font-black border border-blue-200">
-                                          📦 Groupée ({order.group_total_stops || 2} arrêts)
+                                          Groupée ({order.group_total_stops || 2} arrêts)
                                         </span>
                                       )}
                                       {inDriverZone && (
@@ -635,7 +634,7 @@ export default function DashboardLivreur() {
                                   </div>
                                 </div>
                                 <div className="text-right">
-                                  <span className="block text-xl font-black leading-none text-emerald-700 tabular-nums">+{getNetAmount(order.proposed_price).toLocaleString('fr-FR')} F</span>
+                                  <span className="block whitespace-nowrap text-xl font-black leading-none text-emerald-700 tabular-nums">+{getNetAmount(order.proposed_price).toLocaleString('fr-FR')} F</span>
                                   <span className="text-[11px] font-semibold text-gray-500">pour vous</span>
                                 </div>
                               </div>
@@ -647,7 +646,7 @@ export default function DashboardLivreur() {
                                 <div className="flex items-start gap-3 relative">
                                   <div className="w-3 h-3 rounded-full bg-primary ring-4 ring-primary-50 relative z-10 flex-shrink-0 mt-0.5" />
                                   <div className="flex-1 min-w-0">
-                                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Récupération</p>
+                                    <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Récupération</p>
                                     <p className="text-xs sm:text-sm font-semibold text-gray-900 truncate mt-0.5">{order.pickup_location}</p>
                                   </div>
                                 </div>
@@ -655,7 +654,7 @@ export default function DashboardLivreur() {
                                 <div className="flex items-start gap-3 relative">
                                   <div className="w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-50 relative z-10 flex-shrink-0 mt-0.5" />
                                   <div className="flex-1 min-w-0">
-                                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Livraison</p>
+                                    <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Livraison</p>
                                     <p className="text-xs sm:text-sm font-semibold text-gray-900 truncate mt-0.5">{order.dropoff_location}</p>
                                   </div>
                                 </div>

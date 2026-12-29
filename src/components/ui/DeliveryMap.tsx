@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
+import { mapPin } from '../../lib/mapPin';
 import 'leaflet/dist/leaflet.css';
 import { Layers } from 'lucide-react';
 import type { DeliveryPerson } from '../../types/livreur';
@@ -24,14 +25,7 @@ L.Icon.Default.mergeOptions({
 });
 
 // Custom icon for orders
-const orderIcon = new L.Icon({
-  iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-orange.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41]
-});
+const orderIcon = mapPin('#FF9800');
 
 /**
  * `delivery_persons.current_location` est une colonne **text** qui contient du
@@ -134,7 +128,7 @@ export function DeliveryMap({ livreurs, orders = [], className = '' }: DeliveryM
         className="absolute top-3 right-3 z-[1000] pointer-events-auto flex items-center gap-1.5 rounded-xl bg-white/95 px-3 py-1.5 text-xs font-extrabold text-grey-900 shadow-lg backdrop-blur border border-grey-200 active:scale-95 transition-all hover:bg-white cursor-pointer"
       >
         <Layers className="w-3.5 h-3.5 text-primary-500" />
-        <span>{mapMode === 'street' ? '🛰️ Satellite' : '🗺️ Plan HD'}</span>
+        <span>{mapMode === 'street' ? 'Satellite' : 'Plan'}</span>
       </button>
 
       <MapContainer
@@ -156,7 +150,7 @@ export function DeliveryMap({ livreurs, orders = [], className = '' }: DeliveryM
           const { lat, lng } = point;
 
           return (
-            <Marker key={livreur.id} position={[lat, lng]}>
+            <Marker key={livreur.id} position={[lat, lng]} title={livreur.name}>
               <Popup>
                 <div className="p-1">
                   <div className="font-semibold text-grey-900">{livreur.name}</div>
@@ -179,7 +173,7 @@ export function DeliveryMap({ livreurs, orders = [], className = '' }: DeliveryM
           if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
 
           return (
-            <Marker key={order.id} position={[lat, lng]} icon={orderIcon}>
+            <Marker key={order.id} position={[lat, lng]} icon={orderIcon} title="Commande à livrer">
               <Popup>
                 <div className="p-1">
                   <div className="font-semibold text-grey-900">Commande {getNetAmount(order.proposed_price)} F net</div>

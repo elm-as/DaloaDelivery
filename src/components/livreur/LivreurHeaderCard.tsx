@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { initialAvatar } from '../../utils/initialAvatar';
 import { Star, User, Truck, Bike, Car } from 'lucide-react';
 import ProBadge from '../ui/ProBadge';
 import { getOptimizedImageUrl } from '../../utils/imageOptimizer';
@@ -53,9 +54,7 @@ export function LivreurHeaderCard({ livreur }: LivreurHeaderCardProps) {
                     onError={(e) => {
                       const target = e.currentTarget;
                       target.onerror = null;
-                      target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                        livreur.name || 'Livreur'
-                      )}&background=ea580c&color=ffffff&bold=true&size=256`;
+                      target.src = initialAvatar(livreur.name);
                     }}
                   />
                 ) : (
@@ -105,7 +104,7 @@ export function LivreurHeaderCard({ livreur }: LivreurHeaderCardProps) {
             className="bg-white rounded-2xl p-3 text-center shadow-sm border border-gray-100 hover:shadow-md transition-all"
           >
             {livreur.total_reviews > 0 ? (
-              <div className="flex items-center justify-center gap-0.5 text-xl font-black text-amber-600 tabular-nums">
+              <div className="flex items-center justify-center gap-0.5 text-xl font-black text-amber-700 tabular-nums">
                 <span>{livreur.rating.toFixed(1)}</span>
                 <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
               </div>

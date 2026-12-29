@@ -187,10 +187,10 @@ export default function BannedPage() {
                   onSubmit={handleSubmitAppeal}
                   className="bg-grey-50 border border-grey-200 rounded-2xl p-4 space-y-3"
                 >
-                  <label className="block text-xs font-bold text-grey-700 uppercase tracking-wide">
+                  <label htmlFor="banned-page-1" className="block text-xs font-bold text-grey-700 uppercase tracking-wide">
                     Explication de votre contestation
                   </label>
-                  <textarea
+                  <textarea id="banned-page-1"
                     rows={4}
                     value={appealInput}
                     onChange={(e) => setAppealInput(e.target.value)}
@@ -209,7 +209,7 @@ export default function BannedPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="px-4 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                      className="tap-target px-4 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl transition-colors flex items-center gap-1.5 disabled:opacity-50"
                     >
                       <Send size={14} />
                       {submitting ? 'Envoi...' : 'Envoyer la contestation'}
@@ -226,7 +226,7 @@ export default function BannedPage() {
           <button
             onClick={handleManualCheck}
             disabled={checkingStatus}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-primary-600 hover:underline disabled:opacity-50"
+            className="tap-target inline-flex items-center gap-2 text-xs font-semibold text-primary-600 hover:underline disabled:opacity-50"
           >
             <RefreshCw size={14} className={checkingStatus ? 'animate-spin' : ''} />
             {checkingStatus ? 'Vérification...' : 'Vérifier si j\'ai été débanni'}

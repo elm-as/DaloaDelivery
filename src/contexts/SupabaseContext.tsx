@@ -1,4 +1,5 @@
 import { createContext, useState, useEffect, type ReactNode } from 'react';
+import { keepSame } from '../lib/keepSame';
 import { supabase } from '../lib/supabase';
 import type { User, Session } from '@supabase/supabase-js';
 
@@ -64,7 +65,7 @@ export function SupabaseProvider({ children }: { children: ReactNode }) {
               } catch (err) { console.error('Error auto-filling Google profile:', err); }
             }
           }
-          setUserProfile(data);
+          setUserProfile((prev) => keepSame(prev, data));
         } else if (active && (!data || error)) {
           // Auto-create initial profile for Google / OAuth user if not found in public.users
           const { data: { user: currentUser } } = await supabase.auth.getUser();
@@ -102,7 +103,7 @@ export function SupabaseProvider({ children }: { children: ReactNode }) {
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
-      setUser(session?.user ?? null);
+      setUser((prev) => keepSame(prev, session?.user ?? null));
       if (session?.user) {
         loadProfile(session.user.id);
       }
@@ -113,7 +114,7 @@ export function SupabaseProvider({ children }: { children: ReactNode }) {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
-      setUser(session?.user ?? null);
+      setUser((prev) => keepSame(prev, session?.user ?? null));
       if (session?.user) {
         loadProfile(session.user.id);
       } else {

@@ -87,13 +87,15 @@ export default function AnnuairePage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                placeholder="Chercher un livreur, quartier (Tazibouo, Soleil...)"
-                className="w-full pl-10 pr-8 py-2.5 bg-gray-100/90 rounded-2xl text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all border border-transparent focus:border-primary/30"
+                aria-label="Chercher un livreur ou un quartier"
+                placeholder="Chercher un livreur, un quartier"
+                className="w-full h-11 pl-10 pr-8 bg-gray-100/90 rounded-2xl text-[15px] sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all border border-transparent focus:border-primary/30"
               />
               {search && (
                 <button
                   onClick={() => { setSearch(''); setFilters(prev => ({ ...prev, search: undefined })); }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-0.5"
+                  aria-label="Effacer la recherche"
+                  className="tap-target absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 p-0.5"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -102,7 +104,8 @@ export default function AnnuairePage() {
 
             <button
               onClick={openFilters}
-              className="h-10 px-3.5 bg-gray-100 hover:bg-gray-200/70 text-gray-700 rounded-2xl flex items-center justify-center gap-1.5 flex-shrink-0 relative active:scale-95 transition-all text-xs font-bold"
+              aria-label="Filtres"
+              className="h-11 px-3.5 bg-gray-100 hover:bg-gray-200/70 text-gray-700 rounded-2xl flex items-center justify-center gap-1.5 flex-shrink-0 relative active:scale-95 transition-all text-xs font-bold"
               title="Filtres avancés"
             >
               <SlidersHorizontal className="w-4 h-4 text-gray-600" />
@@ -116,19 +119,21 @@ export default function AnnuairePage() {
             <div className="flex p-0.5 bg-gray-100 rounded-2xl flex-shrink-0">
               <button
                 onClick={() => setViewMode('list')}
-                className={`p-2 rounded-xl transition-all ${
+                className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all ${
                   viewMode === 'list' ? 'bg-white text-primary shadow-sm' : 'text-gray-500 hover:text-gray-800'
                 }`}
-                title="Affichage Liste"
+                aria-label="Afficher en liste"
+                aria-pressed={viewMode === 'list'}
               >
                 <List className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setViewMode('map')}
-                className={`p-2 rounded-xl transition-all ${
+                className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all ${
                   viewMode === 'map' ? 'bg-white text-primary shadow-sm' : 'text-gray-500 hover:text-gray-800'
                 }`}
-                title="Affichage Carte"
+                aria-label="Afficher sur la carte"
+                aria-pressed={viewMode === 'map'}
               >
                 <MapIcon className="w-4 h-4" />
               </button>
@@ -142,7 +147,7 @@ export default function AnnuairePage() {
                 setFilters(prev => ({ ...prev, vehicle_type: undefined }));
                 setLocalFilters(prev => ({ ...prev, vehicle_type: undefined }));
               }}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+              className={`h-10 px-3.5 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all ${
                 !filters.vehicle_type ? 'bg-primary text-white shadow-sm' : 'bg-gray-100 text-gray-600 hover:bg-gray-200/70'
               }`}
             >
@@ -155,7 +160,7 @@ export default function AnnuairePage() {
                   setFilters(prev => ({ ...prev, vehicle_type: type }));
                   setLocalFilters(prev => ({ ...prev, vehicle_type: type }));
                 }}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                className={`h-10 px-3.5 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all ${
                   filters.vehicle_type === type ? 'bg-primary text-white shadow-sm' : 'bg-gray-100 text-gray-600 hover:bg-gray-200/70'
                 }`}
               >
@@ -198,8 +203,8 @@ export default function AnnuairePage() {
         ) : (
           <div className="h-full flex flex-col">
             <div className="flex items-center justify-between mb-3 px-1">
-              <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">
-                {livreurs.length} coursier{livreurs.length > 1 ? 's' : ''} disponible{livreurs.length > 1 ? 's' : ''}
+              <p className="text-[13px] font-medium text-gray-600">
+                {livreurs.length} livreur{livreurs.length > 1 ? 's' : ''}
               </p>
             </div>
 
@@ -220,8 +225,11 @@ export default function AnnuairePage() {
                     {Array.from({ length: totalPages }).map((_, i) => (
                       <button
                         key={i}
+                        type="button"
+                        aria-label={`Page ${i + 1}`}
+                        aria-current={page === i + 1 ? 'page' : undefined}
                         onClick={() => setPage(i + 1)}
-                        className={`w-9 h-9 rounded-xl text-xs font-bold transition-all ${
+                        className={`h-11 w-11 rounded-xl text-sm font-bold transition-all ${
                           page === i + 1 ? 'bg-primary text-white shadow-md' : 'bg-white text-gray-600 shadow-sm border border-gray-200'
                         }`}
                       >
@@ -291,8 +299,8 @@ export default function AnnuairePage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black text-gray-900 uppercase tracking-wider mb-2">Zone de couverture</label>
-                  <select
+                  <label htmlFor="annuaire-page-1" className="block text-xs font-black text-gray-900 uppercase tracking-wider mb-2">Zone de couverture</label>
+                  <select id="annuaire-page-1"
                     value={localFilters.zone || ''}
                     onChange={(e) => handleFilterChange('zone', e.target.value || undefined)}
                     className="w-full px-4 py-3 bg-gray-50 border border-gray-200/80 rounded-2xl focus:ring-2 focus:ring-primary outline-none text-xs font-medium"

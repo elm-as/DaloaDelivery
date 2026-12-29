@@ -142,7 +142,7 @@ const VerificationPage: React.FC = () => {
             <Shield className="w-5 h-5 text-primary" />
             Vérification d'identité
           </h1>
-          <p className="text-xs text-gray-400">Statut de certification de votre compte livreur</p>
+          <p className="text-xs text-gray-500">Statut de certification de votre compte livreur</p>
         </div>
       </div>
 
@@ -233,7 +233,7 @@ const VerificationPage: React.FC = () => {
                     <p className="text-sm font-bold text-gray-800 truncate">
                       {verifyCniFile ? verifyCniFile.name : "Importer le recto de votre pièce"}
                     </p>
-                    <p className="text-xs text-gray-400 mt-0.5">
+                    <p className="text-xs text-gray-500 mt-0.5">
                       {verifyCniFile ? 'Fichier sélectionné' : 'Format image ou PDF (max 5 Mo)'}
                     </p>
                   </div>
@@ -268,7 +268,7 @@ const VerificationPage: React.FC = () => {
                     <p className="text-sm font-bold text-gray-800 truncate">
                       {verifySelfieFile ? verifySelfieFile.name : "Prendre un selfie avec la pièce"}
                     </p>
-                    <p className="text-xs text-gray-400 mt-0.5">
+                    <p className="text-xs text-gray-500 mt-0.5">
                       {verifySelfieFile ? 'Fichier sélectionné' : 'Votre visage et les écritures de la pièce doivent être lisibles'}
                     </p>
                   </div>
@@ -303,7 +303,7 @@ const VerificationPage: React.FC = () => {
                     <p className="text-sm font-bold text-gray-800 truncate">
                       {verifyPortraitFile ? verifyPortraitFile.name : "Photo de portrait de face"}
                     </p>
-                    <p className="text-xs text-gray-400 mt-0.5">
+                    <p className="text-xs text-gray-500 mt-0.5">
                       {verifyPortraitFile ? 'Fichier sélectionné' : 'Pour la photo affichée aux clients (fond uni conseillé)'}
                     </p>
                   </div>
@@ -343,7 +343,7 @@ const VerificationPage: React.FC = () => {
                       <p className="text-sm font-bold text-gray-800 truncate">
                         {verifyLicenceFile ? verifyLicenceFile.name : 'Importer votre permis de conduire'}
                       </p>
-                      <p className="text-xs text-gray-400 mt-0.5">
+                      <p className="text-xs text-gray-500 mt-0.5">
                         {verifyLicenceFile ? 'Fichier sélectionné' : 'Format image ou PDF (max 5 Mo)'}
                       </p>
                     </div>

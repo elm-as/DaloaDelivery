@@ -28,7 +28,7 @@ export function AvisLivreur({ review, index = 0 }: AvisLivreurProps) {
           </div>
           <div>
             <h4 className="font-medium text-grey-900 text-sm">{review.reviewer_name}</h4>
-            <p className="text-xs text-grey-400">{formattedDate}</p>
+            <p className="text-xs text-grey-500">{formattedDate}</p>
           </div>
         </div>
         <div className="flex items-center gap-0.5">

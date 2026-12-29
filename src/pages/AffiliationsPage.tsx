@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { whatsappUrl } from '../utils/whatsapp';
 import { Store, Check, X, Clock, Shield, Phone, MessageCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
@@ -201,16 +202,16 @@ export default function AffiliationsPage() {
                         <>
                           <a
                             href={`tel:${seller.phone}`}
-                            className="w-9 h-9 rounded-xl bg-grey-50 flex items-center justify-center text-primary hover:bg-grey-100 transition-colors"
+                            className="tap-target w-9 h-9 rounded-xl bg-grey-50 flex items-center justify-center text-primary hover:bg-grey-100 transition-colors"
                             title="Appeler le vendeur"
                           >
                             <Phone className="w-4 h-4" />
                           </a>
                           <a
-                            href={`https://wa.me/225${seller.phone.replace(/\D/g, '')}`}
+                            href={whatsappUrl(seller.phone) ?? undefined}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-9 h-9 rounded-xl bg-green-50 flex items-center justify-center text-success hover:bg-green-100 transition-colors"
+                            className="tap-target w-9 h-9 rounded-xl bg-green-50 flex items-center justify-center text-success hover:bg-green-100 transition-colors"
                             title="WhatsApp"
                           >
                             <MessageCircle className="w-4 h-4" />

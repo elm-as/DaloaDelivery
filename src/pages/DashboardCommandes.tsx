@@ -126,7 +126,7 @@ export default function DashboardCommandes() {
               onClick={handleRefresh}
               disabled={refreshing}
               aria-label="Actualiser les commandes"
-              className="w-10 h-10 rounded-2xl bg-gray-50 hover:bg-gray-100 flex items-center justify-center text-gray-700 active:scale-90 transition-all border border-gray-200/70 shadow-sm"
+              className="tap-target w-10 h-10 rounded-2xl bg-gray-50 hover:bg-gray-100 flex items-center justify-center text-gray-700 active:scale-90 transition-all border border-gray-200/70 shadow-sm"
             >
               <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
             </button>
@@ -134,7 +134,7 @@ export default function DashboardCommandes() {
           
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-[#FFF4E6] border border-[#FFE0B2] rounded-3xl p-4 text-center shadow-sm">
-              <p className="text-3xl font-black text-amber-600 leading-none">{inProgressOrders.length}</p>
+              <p className="text-3xl font-black text-amber-700 leading-none">{inProgressOrders.length}</p>
               <p className="text-[11px] font-black text-amber-800 uppercase tracking-wider mt-1.5">En cours de livraison</p>
             </div>
             <div className="bg-emerald-50 border border-emerald-200/60 rounded-3xl p-4 text-center shadow-sm">
@@ -155,7 +155,7 @@ export default function DashboardCommandes() {
               <button
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key)}
-                className={`flex-1 flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl transition-all ${
+                className={`flex-1 flex items-center justify-center gap-2 min-h-[44px] text-xs font-bold rounded-xl transition-all ${
                   isCurrent 
                     ? 'bg-white text-primary shadow-sm' 
                     : 'text-gray-600 hover:text-gray-900'
@@ -197,7 +197,7 @@ export default function DashboardCommandes() {
                   Les nouvelles livraisons sont suspendues durant la nuit pour votre sécurité. Vous pouvez toujours clôturer vos courses en cours.
                 </p>
                 <div className="mt-4 pt-3 border-t border-[#FFE0B2] flex items-center justify-center gap-2 text-[11px] text-[#E65100] font-bold">
-                  <span>✨ Rentrez en sécurité et reprenez dès 05h30.</span>
+                  <span>Rentrez en sécurité et reprenez dès 05h30.</span>
                 </div>
               </div>
             </div>
@@ -228,7 +228,7 @@ export default function DashboardCommandes() {
                   </p>
                   <button
                     onClick={handleRefresh}
-                    className="mt-4 px-5 py-2.5 bg-gray-100 hover:bg-gray-200/70 text-gray-800 rounded-xl text-xs font-bold active:scale-95 transition-all inline-flex items-center gap-2"
+                    className="tap-target mt-4 px-5 py-2.5 bg-gray-100 hover:bg-gray-200/70 text-gray-800 rounded-xl text-xs font-bold active:scale-95 transition-all inline-flex items-center gap-2"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     Actualiser

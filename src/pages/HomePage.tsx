@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { initialAvatar } from '../utils/initialAvatar';
+import { Link } from 'react-router-dom';
 import { Search, Bike, Car, Truck, ChevronRight, Star, MapPin, User, ShieldCheck } from 'lucide-react';
 import { deliveryPersonService, rotateDeliveryPersonsEquitably } from '../services/deliveryPersonService';
 import type { DeliveryPerson } from '../types/livreur';
@@ -9,14 +9,13 @@ import { useSEO } from '../hooks/useSEO';
 import { getOptimizedImageUrl } from '../utils/imageOptimizer';
 
 const CATEGORIES = [
-  { id: 'Moto', label: 'Moto', icon: Bike, color: 'bg-primary-50 text-primary', delay: 0.1 },
-  { id: 'Vélo', label: 'Vélo', icon: Bike, color: 'bg-secondary-50 text-secondary', delay: 0.2 },
-  { id: 'Voiture', label: 'Voiture', icon: Car, color: 'bg-success-50 text-success', delay: 0.3 },
-  { id: 'Triporteur', label: 'Triporteur', icon: Truck, color: 'bg-warning-50 text-warning', delay: 0.4 },
+  { id: 'Moto', label: 'Moto', icon: Bike, color: 'bg-primary-50 text-primary' },
+  { id: 'Vélo', label: 'Vélo', icon: Bike, color: 'bg-secondary-50 text-secondary' },
+  { id: 'Voiture', label: 'Voiture', icon: Car, color: 'bg-success-50 text-success-700' },
+  { id: 'Triporteur', label: 'Triporteur', icon: Truck, color: 'bg-warning-50 text-warning-700' },
 ];
 
 export default function HomePage() {
-  const navigate = useNavigate();
   const [topLivreurs, setTopLivreurs] = useState<DeliveryPerson[]>([]);
   const [totalAvailableCount, setTotalAvailableCount] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -67,65 +66,55 @@ export default function HomePage() {
     <div className="pb-12 bg-gray-50 min-h-screen">
       {/* App Header Background */}
       <div className="bg-[#FFF4E6] border-b border-[#FFE0B2] px-4 pt-6 pb-20 rounded-b-[36px] relative overflow-hidden text-gray-900">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-white rounded-full -translate-y-1/2 translate-x-1/3 blur-2xl pointer-events-none hidden" />
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-black/10 rounded-full translate-y-1/2 -translate-x-1/4 blur-xl pointer-events-none hidden" />
-        
         <div className="relative z-10 max-w-4xl mx-auto flex justify-between items-start">
           <div>
-            <div className="inline-flex items-center gap-1.5 bg-white backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider text-gray-900 mb-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Service Express Daloa
-            </div>
             <h1 className="text-2xl sm:text-3xl font-black text-gray-900 leading-tight">
               Que souhaitez-vous<br />faire livrer ?
             </h1>
-            <p className="text-gray-600 text-xs font-medium mt-1">Trouvez un livreur disponible à Daloa en quelques secondes.</p>
+            <p className="text-gray-700 text-[15px] mt-1">Trouvez un livreur disponible à Daloa en quelques secondes.</p>
           </div>
 
-          <button 
-            onClick={() => navigate('/login')}
-            className="w-10 h-10 bg-white hover:bg-white rounded-2xl flex items-center justify-center text-gray-900 backdrop-blur-md active:scale-95 transition-all border border-[#FFE0B2] shadow-md"
-            title="Espace compte"
+          <Link
+            to="/login"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#FFE0B2] bg-white text-gray-900 active:scale-95"
+            aria-label="Mon compte"
           >
             <User className="w-5 h-5" />
-          </button>
+          </Link>
         </div>
       </div>
 
       <div className="px-4 -mt-10 relative z-20 space-y-6 max-w-4xl mx-auto">
         {/* Search Bar */}
-        <div 
-          onClick={() => navigate('/annuaire')}
-          className="bg-white rounded-2xl p-3.5 shadow-xl shadow-gray-200/60 border border-gray-100 flex items-center gap-3 cursor-pointer hover:border-primary-200 transition-all group"
+        <Link
+          to="/annuaire"
+          className="flex min-h-[54px] items-center gap-3 rounded-2xl border border-gray-200 bg-white p-3.5 transition-colors hover:border-primary-200 group"
         >
           <div className="w-9 h-9 rounded-xl bg-primary-50 text-primary flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
             <Search className="w-4 h-4" />
           </div>
-          <span className="text-gray-400 text-xs sm:text-sm font-medium">Rechercher un livreur, un quartier à Daloa...</span>
-        </div>
+          <span className="text-[15px] text-gray-500">Chercher un livreur, un quartier</span>
+        </Link>
 
         {/* Categories */}
         <div>
           <div className="flex items-center justify-between mb-3 px-1">
-            <h2 className="text-sm font-black text-gray-900 uppercase tracking-wider">Moyens de transport</h2>
+            <h2 className="text-[17px] font-bold text-gray-900">Moyens de transport</h2>
           </div>
           <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
             {CATEGORIES.map((cat) => {
               const Icon = cat.icon;
               return (
-                <motion.div
+                <Link
                   key={cat.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: cat.delay }}
-                  onClick={() => navigate(`/annuaire?type=${cat.id}`)}
-                  className="flex flex-col items-center gap-1.5 p-2.5 bg-white rounded-2xl border border-gray-100 shadow-sm hover:border-primary-200 hover:shadow-md active:scale-95 transition-all cursor-pointer group"
+                  to={`/annuaire?type=${encodeURIComponent(cat.id)}`}
+                  className="tap-target flex min-w-0 flex-col items-center gap-1.5 rounded-2xl border border-gray-200 bg-white p-2.5 transition-colors hover:border-primary-200 active:scale-95 group"
                 >
-                  <div className={`w-11 h-11 rounded-xl flex items-center justify-center shadow-inner ${cat.color} group-hover:scale-110 transition-transform`}>
+                  <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${cat.color}`}>
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-xs font-bold text-gray-800 tracking-tight">{cat.label}</span>
-                </motion.div>
+                  <span className="max-w-full truncate text-[13px] font-medium text-gray-800">{cat.label}</span>
+                </Link>
               );
             })}
           </div>
@@ -135,21 +124,18 @@ export default function HomePage() {
         <div>
           <div className="flex items-center justify-between mb-3 px-1">
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-black text-gray-900 uppercase tracking-wider">Livreurs en ligne</h2>
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <h2 className="text-[17px] font-bold text-gray-900">Livreurs en ligne</h2>
+              <span aria-hidden className="w-2 h-2 rounded-full bg-emerald-500" />
               {totalAvailableCount > 0 && (
                 <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full text-[11px] font-bold border border-emerald-200/60">
                   {totalAvailableCount}
                 </span>
               )}
             </div>
-            <button 
-              onClick={() => navigate('/annuaire')}
-              className="text-xs font-bold text-primary hover:text-primary-700 flex items-center gap-0.5"
-            >
-              <span>Voir tout ({totalAvailableCount})</span>
+            <Link to="/annuaire" className="tap-target flex items-center gap-0.5 text-[13px] font-bold text-primary">
+              Voir tout
               <ChevronRight className="w-3.5 h-3.5" />
-            </button>
+            </Link>
           </div>
 
           <div className="space-y-2.5 sm:space-y-3">
@@ -171,11 +157,10 @@ export default function HomePage() {
             ) : (
               <>
                 {topLivreurs.map((livreur) => (
-                  <motion.div
+                  <Link
                     key={livreur.id}
-                    whileTap={{ scale: 0.99 }}
-                    onClick={() => navigate(`/livreur/${livreur.id}`)}
-                    className="bg-white rounded-2xl p-3 shadow-sm border border-gray-100 flex items-center justify-between gap-3 cursor-pointer hover:border-primary-200 hover:shadow-md transition-all group"
+                    to={`/livreur/${livreur.id}`}
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-3 transition-colors hover:border-primary-200 group"
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       {/* Avatar */}
@@ -189,7 +174,7 @@ export default function HomePage() {
                               onError={(e) => {
                                 const target = e.currentTarget;
                                 target.onerror = null;
-                                target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(livreur.name || 'Livreur')}&background=ea580c&color=ffffff&bold=true&size=128`;
+                                target.src = initialAvatar(livreur.name);
                               }}
                             />
                           ) : (
@@ -214,7 +199,7 @@ export default function HomePage() {
                         
                         <div className="flex items-center gap-2 mt-0.5 text-xs text-gray-500">
                           {livreur.total_reviews > 0 ? (
-                            <div className="flex items-center gap-0.5 text-amber-600 font-bold tabular-nums">
+                            <div className="flex items-center gap-0.5 text-amber-700 font-bold tabular-nums">
                               <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
                               <span>{livreur.rating.toFixed(1)}</span>
                             </div>
@@ -242,17 +227,17 @@ export default function HomePage() {
                         <ChevronRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
-                  </motion.div>
+                  </Link>
                 ))}
 
                 {totalAvailableCount > topLivreurs.length && (
-                  <button
-                    onClick={() => navigate('/annuaire')}
-                    className="w-full mt-2 py-3 bg-white hover:bg-gray-50 text-primary border border-primary-200 rounded-2xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm active:scale-98"
+                  <Link
+                    to="/annuaire"
+                    className="mt-2 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-2xl border border-primary-200 bg-white text-[15px] font-bold text-primary hover:bg-gray-50"
                   >
                     <span>Explorer tous les {totalAvailableCount} livreurs disponibles</span>
                     <ChevronRight className="w-4 h-4" />
-                  </button>
+                  </Link>
                 )}
               </>
             )}
@@ -304,18 +289,18 @@ export default function HomePage() {
               Rejoignez le réseau DaloaDelivery, recevez des courses directement sur votre téléphone et touchez 90% des frais de livraison.
             </p>
             <div className="flex gap-2.5">
-              <button 
-                onClick={() => navigate('/devenir-livreur')}
-                className="flex-1 bg-primary hover:bg-primary-600 text-white py-2.5 rounded-xl text-xs font-bold active:scale-95 transition-all text-center shadow-md"
+              <Link
+                to="/devenir-livreur"
+                className="flex min-h-11 flex-1 items-center justify-center rounded-2xl bg-primary px-2 text-center text-[15px] font-bold text-white transition-colors hover:bg-primary-600"
               >
                 Devenir livreur
-              </button>
-              <button 
-                onClick={() => navigate('/login')}
-                className="flex-1 bg-white hover:bg-gray-50 text-gray-900 py-2.5 rounded-xl text-xs font-bold active:scale-95 transition-all text-center border border-gray-200"
+              </Link>
+              <Link
+                to="/login"
+                className="flex min-h-11 flex-1 items-center justify-center rounded-2xl border border-gray-200 bg-white px-2 text-center text-[15px] font-bold text-gray-900 transition-colors hover:bg-gray-50"
               >
                 Espace livreur
-              </button>
+              </Link>
             </div>
           </div>
         </div>

@@ -190,7 +190,7 @@ export default function InscriptionLivreur() {
         (window as any).fbq('track', 'CompleteRegistration', { content_name: 'LivreurProfile' });
       }
 
-      toast.success('Profil livreur créé avec succès ! 🎉');
+      toast.success('Profil livreur créé avec succès !');
       navigate('/dashboard');
     } catch (err: unknown) {
       console.error('Erreur inscription livreur:', err);

@@ -267,6 +267,7 @@ export default function CourseDetailPage() {
         <div className="absolute top-4 left-4 z-[400]">
           <button
             onClick={() => navigate(-1)}
+            aria-label="Retour"
             className="w-12 h-12 rounded-full bg-white shadow-md flex items-center justify-center text-grey-900 active:scale-95 cursor-pointer"
           >
             <ArrowLeft className="w-6 h-6" />
